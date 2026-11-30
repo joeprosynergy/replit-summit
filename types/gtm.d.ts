@@ -1,3 +1,3 @@
 interface Window {
-  dataLayer?: Record<string, unknown>[]
+  dataLayer?: Array<Record<string, unknown> | IArguments>
 }

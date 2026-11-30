@@ -321,7 +321,7 @@ export const Step5ContactPage = ({ exportMode }: PageProps) => (
           <p className="text-sm text-foreground/80">
             <strong>Website:</strong>{" "}
             <a 
-              href="https://summitbuildings.com" 
+              href="https://www.summitbuildings.com" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-secondary hover:underline"

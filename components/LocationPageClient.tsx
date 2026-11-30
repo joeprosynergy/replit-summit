@@ -16,7 +16,9 @@ import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableLink from '@/components/admin/InlineEditableLink';
 import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
-import { LocationContent } from '@/data/defaults/locationDefaults';
+import { LocationCityText } from '@/components/LocationCityText';
+import { farmingtonDefaults, LocationContent } from '@/data/defaults/locationDefaults';
+import { resolveFarmingtonHeroHeading } from '@/lib/seo-overrides';
 
 // Icon mapping for CMS content
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -74,7 +76,11 @@ export default function LocationPageClient({ slug, defaults }: LocationPageClien
                     />
                     <div className="mb-6 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
                       <InlineEditable
-                        value={c.heroHeading}
+                        value={
+                          slug === 'farmington-mo' && !isEditMode
+                            ? resolveFarmingtonHeroHeading(c.heroHeading, farmingtonDefaults.heroHeading)
+                            : c.heroHeading
+                        }
                         fieldName="heroHeading"
                         onChange={(v) => updateField('heroHeading', v)}
                         isEditMode={isEditMode}
@@ -252,8 +258,8 @@ export default function LocationPageClient({ slug, defaults }: LocationPageClien
                         {c.serviceAreaCities.map((city, index) => (
                           <div key={index} className="flex items-center gap-2">
                             <Check className="w-4 h-4 text-secondary flex-shrink-0" />
-                            <InlineEditable
-                              value={city}
+                            <LocationCityText
+                              city={city}
                               fieldName={`Service area city ${index + 1}`}
                               onChange={(v) => {
                                 const updated = [...c.serviceAreaCities];
@@ -261,8 +267,9 @@ export default function LocationPageClient({ slug, defaults }: LocationPageClien
                                 updateField('serviceAreaCities', updated as unknown as string);
                               }}
                               isEditMode={isEditMode}
+                              currentSlug={slug}
                               className="text-primary-foreground/80 text-sm"
-                              as="span"
+                              linkClassName="text-primary-foreground/90 hover:text-secondary text-sm underline-offset-4 hover:underline transition-colors"
                             />
                           </div>
                         ))}

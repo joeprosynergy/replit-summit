@@ -3,6 +3,7 @@ import { OG_IMAGE } from "@/lib/seo";
 import { fetchPageContent } from "@/lib/supabase/server";
 import { garagesCarportsDefaults } from "@/data/defaults/garagesCarportsDefaults";
 import { getCategoryJsonLd, getBreadcrumbJsonLd, JsonLdScript } from "@/lib/structuredData";
+import { mergeCategoryInitialContent } from "@/lib/seo-overrides";
 import GaragesCarportsPageClient from "./GaragesCarportsPageClient";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,9 +29,10 @@ export default async function GaragesCarportsPage() {
   const data = await fetchPageContent("garages-carports");
   const cmsContent = data?.mainContent as Record<string, any> | null;
 
-  const initialContent = cmsContent
-    ? { ...garagesCarportsDefaults, ...cmsContent }
-    : garagesCarportsDefaults;
+  const initialContent = mergeCategoryInitialContent(
+    garagesCarportsDefaults,
+    cmsContent
+  );
 
   return (
     <>

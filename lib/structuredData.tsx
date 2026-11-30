@@ -3,7 +3,8 @@
  * Provides schema.org structured data for Google rich results.
  */
 
-const SITE_URL = "https://www.summitbuildings.com";
+import { SITE_URL } from "@/lib/seo";
+
 const LOGO_URL = "https://res.cloudinary.com/dwhwbbbev/image/upload/f_auto,q_auto,w_200/summit-buildings/summit-logo";
 
 const BUSINESS_INFO = {
@@ -29,55 +30,70 @@ const BUSINESS_INFO = {
   priceRange: "$$",
 };
 
+function buildLocalBusinessJsonLd(overrides?: {
+  url?: string;
+  description?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${SITE_URL}/#business`,
+    name: BUSINESS_INFO.name,
+    description: overrides?.description || BUSINESS_INFO.description,
+    url: overrides?.url ? absoluteUrl(overrides.url) : SITE_URL,
+    logo: LOGO_URL,
+    image: LOGO_URL,
+    telephone: BUSINESS_INFO.phone,
+    email: BUSINESS_INFO.email,
+    foundingDate: `${BUSINESS_INFO.foundingYear}`,
+    priceRange: BUSINESS_INFO.priceRange,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: BUSINESS_INFO.address.street,
+      addressLocality: BUSINESS_INFO.address.city,
+      addressRegion: BUSINESS_INFO.address.state,
+      postalCode: BUSINESS_INFO.address.zip,
+      addressCountry: BUSINESS_INFO.address.country,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: BUSINESS_INFO.geo.latitude,
+      longitude: BUSINESS_INFO.geo.longitude,
+    },
+    areaServed: BUSINESS_INFO.areaServed.map((state) => ({
+      "@type": "State",
+      name: state,
+    })),
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "17:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: "Saturday",
+        opens: "09:00",
+        closes: "15:00",
+      },
+    ],
+    sameAs: [],
+  };
+}
+
+/** LocalBusiness schema for dedicated local sales-lot pages */
+export function getLocationLocalBusinessJsonLd(opts: {
+  url: string;
+  description?: string;
+}) {
+  return buildLocalBusinessJsonLd(opts);
+}
+
 /** LocalBusiness + Organization schema for homepage */
 export function getHomepageJsonLd() {
   return [
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": `${SITE_URL}/#business`,
-      name: BUSINESS_INFO.name,
-      description: BUSINESS_INFO.description,
-      url: SITE_URL,
-      logo: LOGO_URL,
-      image: LOGO_URL,
-      telephone: BUSINESS_INFO.phone,
-      email: BUSINESS_INFO.email,
-      foundingDate: `${BUSINESS_INFO.foundingYear}`,
-      priceRange: BUSINESS_INFO.priceRange,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: BUSINESS_INFO.address.street,
-        addressLocality: BUSINESS_INFO.address.city,
-        addressRegion: BUSINESS_INFO.address.state,
-        postalCode: BUSINESS_INFO.address.zip,
-        addressCountry: BUSINESS_INFO.address.country,
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: BUSINESS_INFO.geo.latitude,
-        longitude: BUSINESS_INFO.geo.longitude,
-      },
-      areaServed: BUSINESS_INFO.areaServed.map((state) => ({
-        "@type": "State",
-        name: state,
-      })),
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "08:00",
-          closes: "17:00",
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: "Saturday",
-          opens: "09:00",
-          closes: "15:00",
-        },
-      ],
-      sameAs: [],
-    },
+    buildLocalBusinessJsonLd(),
     {
       "@context": "https://schema.org",
       "@type": "Organization",

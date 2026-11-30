@@ -11,6 +11,7 @@ import { Send, Upload, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { usePathname } from 'next/navigation';
 import { trackFormSubmit } from '@/lib/ghl-track';
+import { recordFormSubmission } from '@/lib/ga4-events';
 import { notifyLotlineLead } from '@/lib/lotline-lead';
 import { getTrackingParams, getLandingUrl } from '@/lib/tracking-params';
 import { getHomepageVariant } from '@/lib/abTest';
@@ -556,8 +557,8 @@ const ContactForm = () => {
         }).catch(() => {});
       }, 1500);
 
-      // GTM dataLayer event for conversion tracking
-      window.dataLayer?.push({ event: 'form_submit', form_type: isShedMove ? 'shed_move' : 'contact' });
+      // GTM dataLayer event for Google Ads conversion + additive GA4 contact_form
+      recordFormSubmission(isShedMove ? 'shed_move' : 'contact');
 
       toast({
         title: 'Request Submitted!',

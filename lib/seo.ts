@@ -9,4 +9,4 @@ export const OG_IMAGE = {
   alt: "Summit Portable Buildings - Storage sheds, barns, and cabins hand-crafted in Missouri",
 };
 
-export const SITE_URL = "https://summitbuildings.com";
+export const SITE_URL = "https://www.summitbuildings.com";

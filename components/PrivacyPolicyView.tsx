@@ -6,12 +6,18 @@
  */
 
 import { PrivacyPolicyContent } from '@/data/defaults/privacyPolicyDefaults';
+import { formatDisplayWebsiteUrl, normalizeWebsiteUrl } from '@/lib/seo-overrides';
 
 interface PrivacyPolicyViewProps {
   content: PrivacyPolicyContent;
 }
 
 export function PrivacyPolicyView({ content }: PrivacyPolicyViewProps) {
+  const websiteUrl = normalizeWebsiteUrl(
+    content.contactWebsiteUrl,
+    'https://www.summitbuildings.com'
+  );
+  const displayWebsiteUrl = formatDisplayWebsiteUrl(websiteUrl) || websiteUrl;
   return (
     <>
       <div className="min-h-screen">
@@ -45,7 +51,7 @@ export function PrivacyPolicyView({ content }: PrivacyPolicyViewProps) {
                 <li><strong>Service</strong> {content.serviceDef}</li>
                 <li><strong>Service Provider</strong> {content.serviceProviderDef}</li>
                 <li><strong>Usage Data</strong> {content.usageDataDef}</li>
-                <li><strong>Website</strong> refers to {content.websiteDef}, accessible from <a href={content.contactWebsiteUrl} className="text-secondary hover:underline">{content.contactWebsiteUrl?.replace('https://', 'www.') || content.contactWebsiteUrl}</a></li>
+                <li><strong>Website</strong> refers to {content.websiteDef}, accessible from <a href={websiteUrl} className="text-secondary hover:underline">{displayWebsiteUrl}</a></li>
                 <li><strong>You</strong> {content.youDef}</li>
               </ul>
 
@@ -188,7 +194,7 @@ export function PrivacyPolicyView({ content }: PrivacyPolicyViewProps) {
               <p>{content.contactText}</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>By email: {content.contactEmail}</li>
-                <li>By visiting this page on our website: {content.contactWebsiteUrl}</li>
+                <li>By visiting this page on our website: {websiteUrl}</li>
               </ul>
             </div>
           </div>

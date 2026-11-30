@@ -19,6 +19,7 @@
  */
 
 import { getTrackingParams, getLandingUrl } from '@/lib/tracking-params';
+import { trackGa4ClickNumber } from '@/lib/ga4-events';
 
 const VISITOR_COOKIE = 'summit_visitor_id';
 
@@ -126,6 +127,15 @@ export function initPhoneClickCapture(): () => void {
       }).catch(() => {
         /* swallow — attribution is best-effort */
       });
+
+      // Additive GA4 key event (`click_number` -> G-5EGJYGFPNK) in its own try
+      // AFTER the /api/phone-click beacon so any analytics throw never affects
+      // first-party phone attribution or the dialer.
+      try {
+        trackGa4ClickNumber(link.getAttribute('href'));
+      } catch {
+        /* swallow — never block the dialer */
+      }
     } catch {
       /* never break the dialer */
     }

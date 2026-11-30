@@ -27,7 +27,7 @@ export function stylesPath(slug: ProductSlug): string {
 }
 
 export function absoluteStylesUrl(slug: ProductSlug): string {
-  return `https://summitbuildings.com/styles/${slug}`;
+  return `https://www.summitbuildings.com/styles/${slug}`;
 }
 
 export function stylesPathForTypesPath(typesPath: string): string {

@@ -80,8 +80,8 @@ export async function GET(req: NextRequest) {
       headers: {
         "User-Agent": "SummitImageProxy/1.0",
         Accept: "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-        Referer: "https://summitbuildings.com/",
-        Origin: "https://summitbuildings.com",
+        Referer: "https://www.summitbuildings.com/",
+        Origin: "https://www.summitbuildings.com",
       },
     });
 

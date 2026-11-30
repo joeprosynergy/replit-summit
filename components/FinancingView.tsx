@@ -67,6 +67,23 @@ export const FinancingView = ({ content, mode = "full" }: FinancingViewProps) =>
         </div>
       </section>
 
+      {/* Existing-customer RTO payment helper (data-no-dni keeps payment lookups on main IVR) */}
+      <section className="bg-muted/70 border-b border-border py-3.5" data-no-dni>
+        <div className="container-custom">
+          <p className="text-sm text-foreground text-center max-w-4xl mx-auto">
+            <strong className="font-semibold">Making a Rent-to-Own payment?</strong>{' '}
+            Existing Summit Portable Buildings RTO contracts are serviced through SmartPay — use the online payment link on your rental agreement, or call{' '}
+            <a href="tel:5737474700" className="font-semibold underline hover:text-primary">
+              (573) 747-4700
+            </a>{' '}
+            and press option 4 for payment info.{' '}
+            <span className="text-muted-foreground">
+              Looking for Summit Management Group? That is a separate company not affiliated with Summit Portable Buildings.
+            </span>
+          </p>
+        </div>
+      </section>
+
       {/* How It Works Section */}
       <section className="py-16 bg-background">
         <div className="container-custom">

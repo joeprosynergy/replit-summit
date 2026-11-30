@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import { InlineEditable } from '@/components/admin/InlineEditable';
+import { normalizeProductHeroTitle } from '@/lib/seo-overrides';
 
 interface CTAButton {
   text: string;
@@ -118,20 +119,25 @@ const ProductHero = ({
   
   const renderEditableTitle = () => {
     if (!isEditMode || !onUpdateField) {
-      // Non-edit mode - render normally
-      if (titlePosition === 'only') {
-        return <span className="text-secondary">{titleHighlight}</span>;
+      // Non-edit mode - normalize legacy garbled CMS titles while keeping styling identical
+      const resolved = normalizeProductHeroTitle({
+        title,
+        titleHighlight,
+        titlePosition,
+      });
+      if (resolved.titlePosition === 'only') {
+        return <span className="text-secondary">{resolved.titleHighlight}</span>;
       }
-      if (titlePosition === 'before') {
+      if (resolved.titlePosition === 'before') {
         return (
           <>
-            <span className="text-secondary">{titleHighlight}</span> {title}
+            <span className="text-secondary">{resolved.titleHighlight}</span> {resolved.title}
           </>
         );
       }
       return (
         <>
-          {title} <span className="text-secondary">{titleHighlight}</span>
+          {resolved.title} <span className="text-secondary">{resolved.titleHighlight}</span>
         </>
       );
     }

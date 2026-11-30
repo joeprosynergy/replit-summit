@@ -31,12 +31,12 @@ export const proLoftedBarnDefaults: ProductPageContent = {
   // === META & SEO ===
   metaTitle: 'Pro - Lofted Barn | Summit Portable Buildings',
   metaDescription: 'The Pro Lofted Barn is our best seller - the most versatile building for all purposes. Features 2 lofts for extra storage, windows for natural light, and classic barn styling. Sizes 8×8 to 14×40. Free delivery within 50 miles.',
-  canonicalUrl: 'https://summitbuildings.com/styles/pro-lofted-barn',
+  canonicalUrl: 'https://www.summitbuildings.com/styles/pro-lofted-barn',
 
   // === HERO SECTION ===
-  title: 'PRO -',
-  titleHighlight: 'LOFTED BARN',
-  titlePosition: 'before',
+  title: 'Pro',
+  titleHighlight: 'Lofted Barn',
+  titlePosition: 'after',
   description: 'Our BEST SELLER is the most versatile building for all purposes. The doors can be conveniently located on the front or side for great access. Features 2 lofts for extra storage, windows to add light, and classic country barn styling that fits any property.',
   subtitle: 'Sizes: 8×8 to 14×40',
   heroImage: cloudinaryImages.sideLoftedBarn1,

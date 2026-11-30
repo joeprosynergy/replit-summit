@@ -161,11 +161,11 @@ export const cabinDefaults: CabinContent = {
   // === META & SEO ===
   metaTitle: 'Summit Cabin | Summit Portable Buildings',
   metaDescription: 'The Summit Cabin is perfect for your lake lot, hunting cabin, or tiny home. Features 7/12 pitch roof, 6\' treated wood porch, LED lighting, electrical package, and double pane windows. Starting at $29,717.89. Free delivery within 50 miles.',
-  canonicalUrl: 'https://summitbuildings.com/styles/cabin',
+  canonicalUrl: 'https://www.summitbuildings.com/styles/cabin',
 
   // === HERO SECTION ===
-  title: 'SUMMIT',
-  titleHighlight: 'CABIN',
+  title: 'Summit',
+  titleHighlight: 'Cabin',
   description: 'The Summit Cabin is a great building for your lake lot, hunting cabin, or kid\'s play house! The windows let in extra light so that you don\'t need electricity during the daytime. The porch is the perfect place to sit and enjoy the sunset after a long day.',
   secondaryDescription: 'Rather than taking the time to build something permanent, consider this building because it can be moved if necessary. There are so many sizing and siding options that you can find something to fit your hunting property or back yard!',
   subtitle: 'Starting at $29,717.89',

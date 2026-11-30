@@ -9,6 +9,7 @@
 import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import { PrivacyPolicyContent } from '@/data/defaults/privacyPolicyDefaults';
+import { formatDisplayWebsiteUrl } from '@/lib/seo-overrides';
 
 interface PrivacyPolicyEditableProps {
   initialContent: PrivacyPolicyContent;
@@ -72,7 +73,7 @@ export default function PrivacyPolicyEditable({ initialContent }: PrivacyPolicyE
                       <li><strong>Service</strong> <InlineEditable value={content.serviceDef} fieldName="Service def" onChange={(v) => updateField('serviceDef', v)} isEditMode={isEditMode} as="span" /></li>
                       <li><strong>Service Provider</strong> <InlineEditable value={content.serviceProviderDef} fieldName="Service Provider def" onChange={(v) => updateField('serviceProviderDef', v)} isEditMode={isEditMode} as="span" /></li>
                       <li><strong>Usage Data</strong> <InlineEditable value={content.usageDataDef} fieldName="Usage Data def" onChange={(v) => updateField('usageDataDef', v)} isEditMode={isEditMode} as="span" /></li>
-                      <li><strong>Website</strong> refers to <InlineEditable value={content.websiteDef} fieldName="Website def" onChange={(v) => updateField('websiteDef', v)} isEditMode={isEditMode} as="span" />, accessible from <a href={content.contactWebsiteUrl} className="text-secondary hover:underline">{content.contactWebsiteUrl.replace('https://', 'www.')}</a></li>
+                      <li><strong>Website</strong> refers to <InlineEditable value={content.websiteDef} fieldName="Website def" onChange={(v) => updateField('websiteDef', v)} isEditMode={isEditMode} as="span" />, accessible from <a href={content.contactWebsiteUrl} className="text-secondary hover:underline">{formatDisplayWebsiteUrl(content.contactWebsiteUrl) || content.contactWebsiteUrl}</a></li>
                       <li><strong>You</strong> <InlineEditable value={content.youDef} fieldName="You def" onChange={(v) => updateField('youDef', v)} isEditMode={isEditMode} as="span" /></li>
                     </ul>
 

@@ -3,6 +3,11 @@ import { OG_IMAGE } from "@/lib/seo";
 import { fetchPageContent } from "@/lib/supabase/server";
 import LocationPageClient from "@/components/LocationPageClient";
 import { farmingtonDefaults } from "@/data/defaults/locationDefaults";
+import {
+  getBreadcrumbJsonLd,
+  getLocationLocalBusinessJsonLd,
+  JsonLdScript,
+} from "@/lib/structuredData";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await fetchPageContent("farmington-mo");
@@ -27,5 +32,21 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function FarmingtonPage() {
-  return <LocationPageClient slug="farmington-mo" defaults={farmingtonDefaults} />;
+  return (
+    <>
+      <JsonLdScript
+        data={[
+          getLocationLocalBusinessJsonLd({
+            url: "/farmington-mo",
+            description: farmingtonDefaults.metaDescription,
+          }),
+          getBreadcrumbJsonLd([
+            { name: "Home", url: "/" },
+            { name: "Farmington, MO", url: "/farmington-mo" },
+          ]),
+        ]}
+      />
+      <LocationPageClient slug="farmington-mo" defaults={farmingtonDefaults} />
+    </>
+  );
 }

@@ -100,12 +100,12 @@ export const budgetProUtilityDefaults: ProductPageContent = {
   // === META & SEO ===
   metaTitle: 'Budget Pro - Utility Shed | Summit Portable Buildings',
   metaDescription: 'The Budget Pro Utility Shed offers maximum headroom with 7 foot 9 inch walls at an affordable price. Features double doors with T-handle lock. Sizes 8x8 to 14x40. Free delivery within 50 miles.',
-  canonicalUrl: 'https://summitbuildings.com/styles/budget-pro-utility',
+  canonicalUrl: 'https://www.summitbuildings.com/styles/budget-pro-utility',
 
   // === HERO SECTION ===
-  title: 'BUDGET PRO -',
-  titleHighlight: 'UTILITY',
-  titlePosition: 'before',
+  title: 'Budget Pro',
+  titleHighlight: 'Utility Shed',
+  titlePosition: 'after',
   description: 'Get MAXIMUM HEADROOM at an affordable price. The Budget Pro Utility features tall 7\'9" walls with a classic A-frame roof design. Perfect for those who need space to stand and work comfortably without breaking the bank.',
   subtitle: 'Sizes: 8×8 to 14×40',
   heroImage: cloudinaryImages.budgetProUtility,

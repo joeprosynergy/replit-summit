@@ -31,12 +31,12 @@ export const budgetProLoftedBarnDefaults: ProductPageContent = {
   // === META & SEO ===
   metaTitle: 'Budget Pro - Lofted Barn | Summit Portable Buildings',
   metaDescription: 'The Budget Pro Lofted Barn offers classic barn styling at an affordable price. Features 1 loft for extra storage, double doors with T-handle lock. Sizes 8×8 to 14×40. Free delivery within 50 miles.',
-  canonicalUrl: 'https://summitbuildings.com/styles/budget-pro-lofted-barn',
+  canonicalUrl: 'https://www.summitbuildings.com/styles/budget-pro-lofted-barn',
 
   // === HERO SECTION ===
-  title: 'BUDGET PRO -',
-  titleHighlight: 'LOFTED BARN',
-  titlePosition: 'before',
+  title: 'Budget Pro',
+  titleHighlight: 'Lofted Barn',
+  titlePosition: 'after',
   description: 'Get CLASSIC BARN STYLING at an affordable price. The Budget Pro Lofted Barn features the timeless gambrel roof design with 1 loft for extra storage space. Perfect for those who want quality and style without breaking the bank.',
   subtitle: 'Sizes: 8×8 to 14×40',
   heroImage: cloudinaryImages.budgetProLoftedBarn,

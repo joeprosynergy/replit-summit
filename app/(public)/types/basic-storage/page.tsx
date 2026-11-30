@@ -3,6 +3,7 @@ import { OG_IMAGE } from "@/lib/seo";
 import { fetchPageContent } from "@/lib/supabase/server";
 import { basicStorageDefaults } from "@/data/defaults/basicStorageDefaults";
 import { getCategoryJsonLd, getBreadcrumbJsonLd, JsonLdScript } from "@/lib/structuredData";
+import { mergeCategoryInitialContent } from "@/lib/seo-overrides";
 import BasicStoragePageClient from "./BasicStoragePageClient";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,9 +29,10 @@ export default async function BasicStoragePage() {
   const data = await fetchPageContent("basic-storage");
   const cmsContent = data?.mainContent as Record<string, any> | null;
 
-  const initialContent = cmsContent
-    ? { ...basicStorageDefaults, ...cmsContent }
-    : basicStorageDefaults;
+  const initialContent = mergeCategoryInitialContent(
+    basicStorageDefaults,
+    cmsContent
+  );
 
   return (
     <>

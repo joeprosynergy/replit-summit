@@ -3,21 +3,31 @@ import { OG_IMAGE } from "@/lib/seo";
 import { fetchPageContent } from "@/lib/supabase/server";
 import { deluxeStorageCabinsDefaults } from "@/data/defaults/deluxeStorageCabinsDefaults";
 import { getCategoryJsonLd, getBreadcrumbJsonLd, JsonLdScript } from "@/lib/structuredData";
+import {
+  mergeCategoryInitialContent,
+  resolveDeluxeMetaTitle,
+} from "@/lib/seo-overrides";
 import DeluxeStorageCabinsPageClient from "./DeluxeStorageCabinsPageClient";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await fetchPageContent("deluxe-storage-cabins");
   const content = data?.mainContent as Record<string, any> | null;
+  const title = resolveDeluxeMetaTitle(
+    content?.metaTitle,
+    deluxeStorageCabinsDefaults.metaTitle
+  );
+  const description =
+    content?.metaDescription || deluxeStorageCabinsDefaults.metaDescription;
 
   return {
-    title: { absolute: content?.metaTitle || deluxeStorageCabinsDefaults.metaTitle },
-    description: content?.metaDescription || deluxeStorageCabinsDefaults.metaDescription,
+    title: { absolute: title },
+    description,
     alternates: {
       canonical: "https://www.summitbuildings.com/types/deluxe-storage-cabins",
     },
     openGraph: {
-      title: content?.metaTitle || deluxeStorageCabinsDefaults.metaTitle,
-      description: content?.metaDescription || deluxeStorageCabinsDefaults.metaDescription,
+      title,
+      description,
       url: "https://www.summitbuildings.com/types/deluxe-storage-cabins",
       images: [OG_IMAGE],
     },
@@ -28,9 +38,14 @@ export default async function DeluxeStorageCabinsPage() {
   const data = await fetchPageContent("deluxe-storage-cabins");
   const cmsContent = data?.mainContent as Record<string, any> | null;
 
-  const initialContent = cmsContent
-    ? { ...deluxeStorageCabinsDefaults, ...cmsContent }
-    : deluxeStorageCabinsDefaults;
+  const initialContent = mergeCategoryInitialContent(
+    deluxeStorageCabinsDefaults,
+    cmsContent
+  );
+  const resolvedMetaTitle = resolveDeluxeMetaTitle(
+    initialContent.metaTitle,
+    deluxeStorageCabinsDefaults.metaTitle
+  );
 
   return (
     <>
@@ -41,7 +56,7 @@ export default async function DeluxeStorageCabinsPage() {
       ])} />
       <JsonLdScript
         data={getCategoryJsonLd({
-          name: initialContent.metaTitle,
+          name: resolvedMetaTitle,
           description: initialContent.metaDescription,
           url: "/types/deluxe-storage-cabins",
           items: [

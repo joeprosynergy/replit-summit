@@ -13,6 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { trackFormSubmit } from '@/lib/ghl-track';
+import { recordFormSubmission } from '@/lib/ga4-events';
 import { notifyLotlineLead } from '@/lib/lotline-lead';
 import { getTrackingParams } from '@/lib/tracking-params';
 
@@ -178,8 +179,8 @@ export default function QuickQuoteForm() {
         }).catch(() => {});
       }, 1500);
 
-      // GTM dataLayer event for conversion tracking
-      window.dataLayer?.push({ event: 'form_submit', form_type: 'quick_quote' });
+      // GTM dataLayer event for Google Ads conversion + additive GA4 contact_form
+      recordFormSubmission('quick_quote');
 
       toast({ title: 'Request Submitted!', description: "We'll get back to you promptly." });
       setFormData({ name: '', phone: '', email: '', zipCode: '', message: '' });

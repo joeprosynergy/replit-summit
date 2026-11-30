@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { trackFormSubmit } from '@/lib/ghl-track';
+import { recordFormSubmission } from '@/lib/ga4-events';
 import { notifyLotlineLead } from '@/lib/lotline-lead';
 import { getTrackingParams } from '@/lib/tracking-params';
 
@@ -240,8 +241,8 @@ export function BuyersGuideGate({ children, bypassGate = false }: BuyersGuideGat
         throw new Error('Failed to submit form');
       }
 
-      // GTM dataLayer event for conversion tracking
-      window.dataLayer?.push({ event: 'form_submit', form_type: 'buyers_guide' });
+      // GTM dataLayer event for Google Ads conversion + additive GA4 contact_form
+      recordFormSubmission('buyers_guide');
 
       // Store access in localStorage
       localStorage.setItem(STORAGE_KEY, 'true');

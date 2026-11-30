@@ -41,6 +41,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/blog", 0.5, "weekly", now),
     entry("/traditional-sheds", 0.6, "weekly", now),
     entry("/farmington-mo", 0.6, "weekly", now),
+    entry("/bonne-terre-mo", 0.6, "weekly", now),
+    entry("/desloge-mo", 0.6, "weekly", now),
+    entry("/festus-mo", 0.6, "weekly", now),
+    entry("/perryville-mo", 0.6, "weekly", now),
+    entry("/potosi-mo", 0.6, "weekly", now),
   ];
 
   const styleHubs: MetadataRoute.Sitemap = STYLE_HUB_PATHS.map((path) =>
@@ -65,7 +70,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (supabase) {
       const { data: pages } = await supabase
         .from("page_content")
-        .select("slug, updated_at");
+        .select("slug, updated_at")
+        .eq("status", "published");
 
       if (pages) {
         dynamicEntries = pages

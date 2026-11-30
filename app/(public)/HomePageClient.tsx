@@ -19,6 +19,7 @@ import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableLink from '@/components/admin/InlineEditableLink';
 import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
+import { LocationCityText } from '@/components/LocationCityText';
 import { homeDefaults, HomeContent } from '@/data/defaults/homeDefaults';
 
 // Icon mapping for CMS content (maps string identifiers to Lucide icons)
@@ -919,8 +920,8 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                         <ul className="space-y-1">
                           {state.cities.map((city, cityIndex) => (
                             <li key={cityIndex} className="text-muted-foreground text-sm">
-                              <InlineEditable
-                                value={city}
+                              <LocationCityText
+                                city={city}
                                 fieldName={`${state.state} city ${cityIndex + 1}`}
                                 onChange={(v) => {
                                   const updated = [...editableContent.locationsStates];
@@ -930,7 +931,8 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                                   updateField('locationsStates', updated as unknown as string);
                                 }}
                                 isEditMode={isEditMode}
-                                as="span"
+                                currentSlug="home"
+                                linkClassName="text-muted-foreground hover:text-primary underline-offset-4 hover:underline transition-colors"
                               />
                             </li>
                           ))}

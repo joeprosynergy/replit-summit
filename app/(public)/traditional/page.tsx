@@ -14,13 +14,17 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: title },
     description,
+    robots: {
+      index: false,
+      follow: true,
+    },
     alternates: {
-      canonical: "https://www.summitbuildings.com/traditional",
+      canonical: "https://www.summitbuildings.com/traditional-sheds",
     },
     openGraph: {
       title,
       description,
-      url: "https://www.summitbuildings.com/traditional",
+      url: "https://www.summitbuildings.com/traditional-sheds",
       images: [OG_IMAGE],
     },
   };

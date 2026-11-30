@@ -114,7 +114,12 @@ const Footer = ({ serverConfig }: FooterProps = {}) => {
         <div className="container-custom py-6">
           <p className="text-primary-foreground/50 text-sm text-center">
             {footerConfig.copyrightText}
-            {' '}Website by <a href="https://plyntr.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary-foreground/70 transition-colors">Plyntr, LLC</a>
+            {' '}•{' '}
+            <Link href="/farmington-mo" className="underline hover:text-primary-foreground/70 transition-colors">
+              Farmington, MO Sales Lot
+            </Link>
+            {' '}•{' '}
+            Website by <a href="https://plyntr.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary-foreground/70 transition-colors">Plyntr, LLC</a>
           </p>
         </div>
       </div>

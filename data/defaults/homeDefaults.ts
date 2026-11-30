@@ -123,8 +123,8 @@ export interface HomeContent {
 
 export const homeDefaults: HomeContent = {
   // === META & SEO ===
-  metaTitle: 'Storage Sheds & Portable Buildings in Missouri | Summit',
-  metaDescription: 'Shop affordable storage sheds, barns, cabins & garages hand-crafted in the USA. Free delivery in MO, IL, KY & AR. Get a free quote today!',
+  metaTitle: 'Storage Sheds, Portable Buildings & Cabins in Farmington, MO | Summit',
+  metaDescription: 'Hand-crafted storage sheds, portable buildings, garages & cabins in Farmington, MO. Free delivery within 50 miles across MO, IL, KY & AR. Get a free quote today.',
 
   // === HERO SECTION ===
   heroTagline: 'Summit Portable Buildings',

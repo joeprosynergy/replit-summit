@@ -15,6 +15,7 @@ import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
 import { garagesCarportsDefaults, GaragesCarportsContent, ModelItem, QuickNavItem } from '@/data/defaults/garagesCarportsDefaults';
+import { mergeCategoryInitialContent } from '@/lib/seo-overrides';
 
 import { imgDims } from "@/lib/imageDimensions";
 export default function GaragesCarportsPageClient({ initialContent }: { initialContent: any }) {
@@ -29,10 +30,15 @@ export default function GaragesCarportsPageClient({ initialContent }: { initialC
     }
   }, []);
 
+  const resolvedInitialContent = mergeCategoryInitialContent(
+    garagesCarportsDefaults,
+    initialContent
+  );
+
   return (
     <EditablePageWrapper<GaragesCarportsContent>
       slug="garages-carports"
-      defaultContent={garagesCarportsDefaults}
+      defaultContent={resolvedInitialContent}
     >
       {({ content, isEditMode, updateField }) => {
         const updateModel = (index: number, field: keyof ModelItem, value: string | boolean | string[]) => {
@@ -94,7 +100,7 @@ export default function GaragesCarportsPageClient({ initialContent }: { initialC
                       onChange={(v) => updateField('quickNavTitle', v)}
                       isEditMode={isEditMode}
                       className="text-2xl md:text-3xl font-heading font-bold text-center text-primary mb-8 uppercase tracking-wide"
-                      as="h2"
+                      as="h1"
                     />
                     <div className="grid grid-cols-3 gap-4 md:gap-6 max-w-3xl mx-auto">
                       {content.quickNavItems.map((item, index) => (

@@ -51,7 +51,7 @@ export interface DeluxeStorageCabinsContent {
 
 export const deluxeStorageCabinsDefaults: DeluxeStorageCabinsContent = {
   // Meta
-  metaTitle: 'Deluxe Storage & Cabins | Summit Portable Buildings',
+  metaTitle: 'Cabins, Tiny Homes & Deluxe Storage Sheds | Summit Portable Buildings',
   metaDescription: 'Explore our premium deluxe storage buildings and cabins including Pro Utility, Pro Lofted Barn, Cabins, and Dormers. Superior quality with extra features.',
 
   // Quick Nav
