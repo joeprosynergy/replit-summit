@@ -76,8 +76,8 @@ export const garagesCarportsDefaults: GaragesCarportsContent = {
       name: 'Garage',
       tagline: 'Secure vehicle storage with full enclosure.',
       features: [
-        'Roll-up garage door included',
-        'Fully enclosed for security',
+        '9\'x7\' insulated overhead door (Pro) or roll-up door (Metal)',
+        'Floor joists 12" O.C. & 3/4" T&G subfloor',
         'Multiple size options available',
         'Perfect for vehicles & equipment',
       ],

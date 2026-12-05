@@ -18,6 +18,11 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { AboutUsContent } from '@/data/defaults/aboutUsDefaults';
+import {
+  BROCHURE_MATERIAL_SWATCHES,
+  BROCHURE_PRO_CUTAWAY,
+  BROCHURE_WARRANTY_BADGES,
+} from '@/data/brochureVisuals';
 
 const iconMap: Record<string, any> = { Heart, Star, Shield, Users, HandHeart };
 
@@ -101,13 +106,24 @@ export function AboutUsView({ content }: AboutUsViewProps) {
           </section>
 
           {/* Craftsmen & Features */}
-          <section className="section-padding bg-navy text-primary-foreground">
+          <section id="warranty" className="section-padding bg-navy text-primary-foreground">
             <div className="container-custom">
               <div className="max-w-3xl mx-auto text-center mb-12">
                 <p className="text-secondary font-heading uppercase tracking-widest mb-4">{content.craftsmenTagline}</p>
                 <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6">{content.craftsmenHeading}</h2>
                 <p className="text-primary-foreground/80 leading-relaxed">{content.craftsmenDescription}</p>
               </div>
+
+              {/* Pro Series Construction Cutaway */}
+              <div className="mb-12 rounded-2xl overflow-hidden bg-white p-4 shadow-lg">
+                <img
+                  src={BROCHURE_PRO_CUTAWAY.src}
+                  alt={BROCHURE_PRO_CUTAWAY.alt}
+                  loading="lazy"
+                  className="w-full h-auto object-contain rounded-lg"
+                />
+              </div>
+
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {(content.features || []).map((feature, index) => (
                   <div key={index} className="flex items-start gap-3 bg-primary-foreground/5 rounded-lg p-4">
@@ -115,6 +131,61 @@ export function AboutUsView({ content }: AboutUsViewProps) {
                     <span className="text-primary-foreground/90 text-sm leading-relaxed">{feature}</span>
                   </div>
                 ))}
+              </div>
+
+              {/* Official Material Swatches & Warranty Shields */}
+              <div className="mt-14 pt-12 border-t border-primary-foreground/15">
+                <h3 className="font-heading text-2xl font-bold text-center mb-8">
+                  Materials &amp; Limited Warranties
+                </h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+                  {BROCHURE_WARRANTY_BADGES.map((badge) => (
+                    <div
+                      key={badge.src}
+                      className="bg-primary-foreground/5 rounded-xl p-5 text-center flex flex-col items-center"
+                    >
+                      <img
+                        src={badge.src}
+                        alt={badge.alt}
+                        loading="lazy"
+                        className="h-24 w-auto object-contain mb-3"
+                      />
+                      <p className="font-heading text-sm font-bold text-primary-foreground">
+                        {badge.label}
+                      </p>
+                      {badge.sublabel && (
+                        <p className="text-xs text-primary-foreground/75 mt-1">
+                          {badge.sublabel}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                <div className="grid md:grid-cols-3 gap-6">
+                  {BROCHURE_MATERIAL_SWATCHES.map((swatch) => (
+                    <div
+                      key={swatch.src}
+                      className="bg-primary-foreground/5 rounded-xl p-4 flex items-center gap-4"
+                    >
+                      <img
+                        src={swatch.src}
+                        alt={swatch.alt}
+                        loading="lazy"
+                        className="w-16 h-20 object-cover rounded-lg flex-shrink-0 border border-primary-foreground/20"
+                      />
+                      <div>
+                        <p className="font-heading text-sm font-bold text-primary-foreground">
+                          {swatch.label}
+                        </p>
+                        {swatch.sublabel && (
+                          <p className="text-xs text-primary-foreground/75 mt-1">
+                            {swatch.sublabel}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>

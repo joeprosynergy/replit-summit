@@ -57,8 +57,8 @@ export const basicStorageDefaults: BasicStorageContent = {
   // Quick Nav
   quickNavTitle: 'Basic Storage',
   quickNavItems: [
-    { id: 'budget-pro-utility', name: 'Budget Pro - Utility', image: cloudinaryImages.budgetProUtility },
-    { id: 'budget-pro-lofted-barn', name: 'Budget Pro - Lofted Barn', image: cloudinaryImages.budgetProLoftedBarn },
+    { id: 'budget-pro-utility', name: 'Painted Budget Pro+ Utility', image: cloudinaryImages.budgetProUtility },
+    { id: 'budget-pro-lofted-barn', name: 'Painted Budget Pro+ Lofted Barn', image: cloudinaryImages.budgetProLoftedBarn },
     { id: 'economy', name: 'Economy', image: cloudinaryImages.economy },
   ],
 
@@ -66,12 +66,12 @@ export const basicStorageDefaults: BasicStorageContent = {
   models: [
     {
       id: 'budget-pro-utility',
-      name: 'Budget Pro - Utility',
+      name: 'Painted Budget Pro+ Utility',
       tagline: 'Simple, versatile storage for any property.',
       features: [
         'Double doors for easy access',
         'A-frame roof design',
-        '7\' 9" Wall Height',
+        '6\' 4.5" (76.5") Wall Height',
       ],
       image: cloudinaryImages.budgetProUtility,
       gallery: [cloudinaryImages.budgetProUtility, cloudinaryImages.budgetProUtility2, cloudinaryImages.budgetProUtility3],
@@ -82,12 +82,12 @@ export const basicStorageDefaults: BasicStorageContent = {
     },
     {
       id: 'budget-pro-lofted-barn',
-      name: 'Budget Pro - Lofted Barn',
+      name: 'Painted Budget Pro+ Lofted Barn',
       tagline: 'Extra storage up top with classic barn styling.',
       features: [
         'Overhead loft for extra storage',
         'Gambrel roof design',
-        '6\' 6" Wall Height',
+        '6\' 4.5" (76.5") Wall Height',
       ],
       image: cloudinaryImages.budgetProLoftedBarn,
       gallery: [cloudinaryImages.budgetProLoftedBarn, cloudinaryImages.budgetProLoftedBarn2, cloudinaryImages.budgetProLoftedBarn3],

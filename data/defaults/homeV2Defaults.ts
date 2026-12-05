@@ -144,5 +144,5 @@ export const homeV2Defaults: HomeV2Content = {
   finalCtaConfigLink: 'https://summitbuildings.shedpro.co/',
   finalCtaConfigOpenInNewTab: true,
   finalCtaFinePrint:
-    'NO CREDIT CHECK FINANCING AVAILABLE • 5-YEAR WARRANTY • BUILT IN MISSOURI',
+    'NO CREDIT CHECK RTO & FINANCING (W.A.C.) • UP TO 5-YEAR WARRANTY • BUILT IN MISSOURI',
 };

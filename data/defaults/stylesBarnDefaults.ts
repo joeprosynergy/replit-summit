@@ -90,9 +90,9 @@ export const stylesBarnDefaults: StylesBarnContent = {
     },
     {
       id: 'budget-pro-lofted-barn',
-      name: 'Budget Pro',
+      name: 'Painted Budget Pro+ Lofted Barn',
       description: 'Classic barn styling at an affordable price.',
-      features: ['6\'6" walls', '1 loft for storage', 'Double 36" doors w/ lock'],
+      features: ['6\' 4.5" walls', 'Overhead storage loft', '5/8" T&G subfloor'],
       image: cloudinaryImages.budgetProLoftedBarn,
       link: '/styles/budget-pro-lofted-barn',
       openInNewTab: false,
@@ -101,7 +101,7 @@ export const stylesBarnDefaults: StylesBarnContent = {
       id: 'pro-lofted-barn',
       name: 'Pro',
       description: 'Our best seller — most versatile for all purposes.',
-      features: ['6\'6" walls', '2 lofts & ladder', '3/4" Advantech flooring'],
+      features: ['6\' 7.5" walls', 'Overhead storage loft', '3/4" T&G Advantech flooring'],
       image: cloudinaryImages.proLoftedBarn,
       link: '/styles/pro-lofted-barn',
       openInNewTab: false,
@@ -112,9 +112,9 @@ export const stylesBarnDefaults: StylesBarnContent = {
   cabinOptions: [
     {
       id: 'barn-cabin',
-      name: 'Lofted Cabin',
-      description: 'Classic barn styling with dual lofts and covered porch.',
-      features: ['Gambrel roof', '4\' deep porch with railing', 'Two lofts included'],
+      name: 'Painted Pro Series Lofted Barn Cabin',
+      description: 'Classic barn styling with Painted LP SmartSide, 4\' front porch, and overhead loft.',
+      features: ['Gambrel roof', '4\' front porch', '3 single-pane windows & overhead loft'],
       image: barnCabin1,
       link: '/styles/barn-cabin',
       openInNewTab: false,

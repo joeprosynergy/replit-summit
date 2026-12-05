@@ -139,7 +139,7 @@ export const defaultFooterConfig: FooterConfig = {
         { id: 'gallery', label: 'Gallery', href: '/gallery', isRoute: true },
         { id: 'financing', label: 'Financing', href: '/financing', isRoute: true },
         { id: 'rent-to-own', label: 'Rent-to-Own', href: '/rent-to-own', isRoute: true },
-        { id: 'warranty', label: 'Warranty Info', href: '#', disabled: true },
+        { id: 'warranty', label: 'Warranty Info', href: '/about-us#warranty', isRoute: true },
       ],
     },
     {

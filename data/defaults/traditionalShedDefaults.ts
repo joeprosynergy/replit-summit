@@ -120,8 +120,8 @@ export const traditionalShedDefaults: TraditionalShedContent = {
   heroServiceText: 'Hand-crafted in Farmington, MO — Free delivery within 50 miles across MO, IL, KY & AR',
   heroBadges: [
     { icon: 'truck', label: 'Free Delivery (50mi)' },
-    { icon: 'credit-card', label: 'No Credit Check Financing' },
-    { icon: 'shield', label: '5-Year Warranty' },
+    { icon: 'credit-card', label: 'No Credit Check RTO' },
+    { icon: 'shield', label: 'Up to 5-Year Warranty' },
   ],
 
   // === STAKES SECTION ===
@@ -165,17 +165,17 @@ export const traditionalShedDefaults: TraditionalShedContent = {
       buttonOpenInNewTab: true,
     },
     {
-      name: 'Budget Pro',
+      name: 'Painted Budget Pro+',
       badge: '',
-      description: 'Maximum headroom at an affordable price. The Budget Pro gives you tall 7\'9" walls so you can actually stand and work inside. Great for workshops and hobby spaces.',
+      description: 'Practical A-frame storage at an affordable price. The Painted Budget Pro+ Utility features 6\' 4.5" walls, Painted LP SmartSide siding, a 5/8" T&G subfloor, and a 2-Year Craftsmanship Warranty.',
       image: cloudinaryImages.budgetProUtility,
       features: [
-        '7\'9" wall height',
+        '6\' 4.5" (76.5") wall height',
         'Double 36" doors w/ lock',
-        '5/8" subfloor',
-        'Side or front entry options',
+        '5/8" T&G subfloor',
+        '2-Year Craftsmanship Warranty',
       ],
-      buttonText: 'Design Budget Pro',
+      buttonText: 'Design Budget Pro+',
       buttonLink: 'https://summitbuildings.shedpro.co/',
       buttonOpenInNewTab: true,
     },
@@ -185,8 +185,8 @@ export const traditionalShedDefaults: TraditionalShedContent = {
       description: 'Superior workmanship with premium materials throughout. 3/4" Advantech flooring, moisture barrier, drip edge, and 16" O.C. wall studs. Built to last a lifetime.',
       image: cloudinaryImages.utilityShed1,
       features: [
-        '7\'9" wall height',
-        '3/4" Advantech flooring',
+        '7\' 9.5" (93.5") wall height & 5/12 roof pitch',
+        '3/4" T&G Advantech flooring',
         'Moisture barrier & drip edge',
         '16" O.C. wall studs & rafters',
       ],
@@ -203,10 +203,10 @@ export const traditionalShedDefaults: TraditionalShedContent = {
   featuresList: [
     'Double 36" doors with T-handle lock & key',
     'Side or front door entry options',
-    'Multiple siding choices — metal, urethane, or vinyl',
+    'Painted LP SmartSide (20 paint colors) or 40-Year Metal Panels (21 colors)',
     'Customizable layout for any use',
     'Additional doors & windows available',
-    'LP SmartSide materials with 5-year warranty',
+    'LP SmartSide siding with 50-year limited warranty',
     'Sizes from 8×8 all the way up to 14×40',
     'Fully customizable with our 3D online designer',
   ],

@@ -6,13 +6,13 @@ const stats = [
   { value: '8+', label: 'Years Experience' },
   { value: '4', label: 'States Served' },
   { value: '1000+', label: 'Buildings Delivered' },
-  { value: '5', label: 'Year Warranty' },
+  { value: 'Up to 5', label: 'Yr Craftsmanship Warranty' },
 ];
 
 const credentials = [
   { icon: Home, label: 'Family Owned', sublabel: 'Since 2016' },
   { icon: Hammer, label: 'Hand-Crafted', sublabel: 'USA Built' },
-  { icon: Shield, label: '5-Year Warranty', sublabel: 'LP SmartSide' },
+  { icon: Shield, label: '50-Year Warranty', sublabel: 'LP SmartSide' },
   { icon: Heart, label: 'Faith Based', sublabel: 'Values Driven' },
 ];
 

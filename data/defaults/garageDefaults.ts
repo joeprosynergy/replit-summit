@@ -22,7 +22,7 @@ export const garageConfig: ProductPageConfig = {
   showImportantNote: true,
   galleryColumns: 4,
   ctaVariant: 'gradient',
-  maxFeatures: 12,
+  maxFeatures: 14,
   maxUses: 12,
   maxGalleryImages: 8,
 };
@@ -30,7 +30,7 @@ export const garageConfig: ProductPageConfig = {
 export const garageDefaults: ProductPageContent = {
   // === META & SEO ===
   metaTitle: 'Garage | Summit Portable Buildings',
-  metaDescription: 'Summit Garages are built to handle the weight of any average size vehicle or small tractor. Features 9\'x7\' insulated overhead door, steel walk-in door, and floor joists spaced 12 inches on center. Protect your vehicle from hail damage. Free delivery within 50 miles.',
+  metaDescription: 'Summit Painted Pro Series Garages are built to handle the weight of any average size vehicle or small tractor. Features 9\'x7\' insulated overhead garage door, 36" pre-hung entry door, 3/4" T&G subfloor, and floor joists spaced 12" O.C. Free delivery within 50 miles.',
   canonicalUrl: 'https://www.summitbuildings.com/styles/garage',
 
   // === HERO SECTION ===
@@ -65,15 +65,20 @@ export const garageDefaults: ProductPageContent = {
   featureBadge: 'Vehicle Ready',
   featuresCardTitle: 'Garage Features',
   features: [
-    '9\'x7\' Insulated Overhead Door',
-    'T-handle Lock/Key',
-    '36" Solid Steel Walk-in Door',
-    '1 – 2\'x3\' Window',
-    '7\' 9" Walls',
-    'Floor Joists Spaced 12" on Center',
-    'Built to Handle Vehicle Weight',
-    'Ramps Available',
+    '9\'x7\' Insulated Overhead Garage Door w/ Lock',
+    '36" Pre-Hung Entry Door',
+    '1 – 2\'x3\' Single-Pane Window',
+    '7\' 9.5" (93.5") Wall Height',
+    '6" Gable Overhang',
+    'Heavy Duty Floor w/ Joists 12" O.C.',
+    '3/4" T&G Subfloor',
+    '16" O.C. Wall Studs & Roof Rafters',
+    'Gable Vents + Full Length Ridge Vent',
+    'Drip Edge w/ Moisture Barrier',
+    '5-Year Craftsmanship Warranty',
+    '9\'x4.5\' Treated Wood Ramp Available',
   ],
+  featureNote: '*Specs shown are for Painted Pro Series Garage (LP SmartSide). Metal Building Series Garage features a 9\'x7\' Roll-Up Door standard (Insulated Overhead Door optional), 24" O.C. studs & rafters, 7\' 9" walls, and 40-Year Metal Warranty.',
   designButtonText: 'Design Yours Now',
   designButtonLink: 'https://summitbuildings.shedpro.co/',
   designButtonOpenInNewTab: true,
@@ -91,7 +96,7 @@ export const garageDefaults: ProductPageContent = {
     'Motorcycle Storage',
     'ATV & UTV Storage',
   ],
-  usesNote: 'The large insulated overhead door makes this building perfect for vehicles, while the steel walk-in door provides easy access for daily use.',
+  usesNote: 'The large 9\'x7\' insulated overhead garage door makes this building perfect for vehicles, while the 36" pre-hung entry door provides easy access for daily use.',
 
   // === COLOR/SIDING OPTIONS SECTION ===
   colorHeading: 'COLOR AND MATERIAL OPTIONS',

@@ -13,7 +13,7 @@ import {
 
 export const budgetProLoftedBarnConfig: ProductPageConfig = {
   slug: 'budget-pro-lofted-barn',
-  productName: 'Budget Pro - Lofted Barn',
+  productName: 'Painted Budget Pro+ Lofted Barn',
   showGallerySection: true,
   showFeaturesSection: true,
   showUsesSection: true,
@@ -29,15 +29,15 @@ export const budgetProLoftedBarnConfig: ProductPageConfig = {
 
 export const budgetProLoftedBarnDefaults: ProductPageContent = {
   // === META & SEO ===
-  metaTitle: 'Budget Pro - Lofted Barn | Summit Portable Buildings',
-  metaDescription: 'The Budget Pro Lofted Barn offers classic barn styling at an affordable price. Features 1 loft for extra storage, double doors with T-handle lock. Sizes 8×8 to 14×40. Free delivery within 50 miles.',
+  metaTitle: 'Painted Budget Pro+ Lofted Barn | Summit Portable Buildings',
+  metaDescription: 'The Painted Budget Pro+ Lofted Barn offers classic barn styling with 6\' 4.5" (76.5") walls, 5/8" T&G subfloor, overhead loft storage, and a 2-Year Craftsmanship Warranty. Free delivery within 50 miles.',
   canonicalUrl: 'https://www.summitbuildings.com/styles/budget-pro-lofted-barn',
 
   // === HERO SECTION ===
-  title: 'Budget Pro',
+  title: 'Painted Budget Pro+',
   titleHighlight: 'Lofted Barn',
   titlePosition: 'after',
-  description: 'Get CLASSIC BARN STYLING at an affordable price. The Budget Pro Lofted Barn features the timeless gambrel roof design with 1 loft for extra storage space. Perfect for those who want quality and style without breaking the bank.',
+  description: 'Get CLASSIC BARN STYLING at an affordable price. The Painted Budget Pro+ Lofted Barn features a timeless gambrel roof with overhead loft storage, 6\' 4.5" (76.5") walls, Painted LP SmartSide siding, and a 2-Year Craftsmanship Warranty.',
   subtitle: 'Sizes: 8×8 to 14×40',
   heroImage: cloudinaryImages.budgetProLoftedBarn,
   heroImageAlt: 'Summit Budget Pro Lofted Barn',
@@ -58,23 +58,26 @@ export const budgetProLoftedBarnDefaults: ProductPageContent = {
   // === FEATURES SECTION ===
   featuresHeading: 'Built for',
   featuresHighlight: 'Value & Storage',
-  featuresDescription: 'The Budget Pro - Lofted Barn is designed with 1 loft to help keep items organized and up off the floor. Whether you need front entry, side entry, or a completely custom layout — design it exactly how you want.',
+  featuresDescription: 'The Painted Budget Pro+ Lofted Barn pairs classic gambrel barn styling with overhead loft storage, Painted LP SmartSide siding, and a durable metal roof with moisture barrier.',
   featureImage: cloudinaryImages.budgetProLoftedBarn,
-  featureImageAlt: 'Budget Pro Lofted Barn - Classic Barn Style',
-  featureBadge: 'Great Value',
-  featuresCardTitle: 'Budget Pro - Lofted Barn Features',
+  featureImageAlt: 'Painted Budget Pro+ Lofted Barn - Classic Barn Style',
+  featureBadge: '2-Year Craftsmanship Warranty',
+  featuresCardTitle: 'Painted Budget Pro+ Lofted Barn Features',
   features: [
     'Double 36" Doors w/ T-Handle Lock & Key',
-    '1 Loft for Extra Storage',
-    '5/8" Subfloor',
-    '6\'6" (78") Wall Height',
+    'Overhead Loft for Extra Storage',
+    '5/8" T&G Subfloor',
+    '6\' 4.5" (76.5") Wall Height',
     '24" O.C. Wall Studs',
     '48" O.C. Rafters w/ 2x4 Lathing',
-    'Side or Front Door Entry Options',
+    'Durable Metal Roof & Trim w/ Moisture Barrier',
+    'Gable Vents',
+    '1 Paint Color Option (Sides & Door Trim)',
+    'Corner Trim Matches Roof Color',
+    '2-Year Craftsmanship Warranty',
     'Additional Doors & Windows Available',
-    'Customizable Layout for Any Use',
   ],
-  featureNote: '*8 foot wide models feature single 48" door.',
+  featureNote: '*6\' and 8\' wide buildings come with a single 48" door.',
   designButtonText: 'Design Yours Now',
   designButtonLink: 'https://summitbuildings.shedpro.co/',
   designButtonOpenInNewTab: true,
@@ -108,7 +111,7 @@ export const budgetProLoftedBarnDefaults: ProductPageContent = {
 
   // === CTA SECTION ===
   ctaHeading: 'Ready to Get Started?',
-  ctaDescription: 'Design your perfect Budget Pro - Lofted Barn online in minutes or give us a call',
+  ctaDescription: 'Design your perfect Painted Budget Pro+ Lofted Barn online in minutes or give us a call',
   ctaVariant: 'solid',
   ctaPrimaryButton: 'Design Your Building',
   ctaPrimaryButtonLink: 'https://summitbuildings.shedpro.co/',

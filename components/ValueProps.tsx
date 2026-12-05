@@ -27,8 +27,8 @@ const defaultContent: ValuePropsContent = {
       description: 'We deliver and set up your building at no extra charge within our service area.',
     },
     {
-      title: 'Lifetime Warranty',
-      description: 'Our buildings are backed by a comprehensive warranty because we stand behind our work.',
+      title: 'Up to 5-Year Craftsmanship Warranty',
+      description: 'Backed by 5-year craftsmanship (2-year on Budget Pro+), 40-year metal, 50-year LP SmartSide, and 25-year paint limited warranties.',
     },
     {
       title: 'Quick Turnaround',

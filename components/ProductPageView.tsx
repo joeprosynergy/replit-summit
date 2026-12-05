@@ -27,6 +27,12 @@ import {
   extractFeatures,
   extractUses,
 } from '@/data/defaults/productPageTypes';
+import {
+  BROCHURE_PHOTO_ADDONS,
+  UPGRADE_CATEGORY_LINEART,
+} from '@/data/brochureVisuals';
+
+const WEB_ONLY_SLUGS = new Set(['modern-shed', 'greenhouse']);
 
 // Simple color swatch that displays a global color
 const ColorSwatch = ({ color }: { color: { name: string; color: string; image?: string } }) => (
@@ -262,28 +268,71 @@ export function ProductPageView({ content, config }: ProductPageViewProps) {
                   {content.upgradeHeading || 'Available Upgrades'}
                 </h2>
 
+                {!WEB_ONLY_SLUGS.has(config.slug) && (
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    {BROCHURE_PHOTO_ADDONS.map((addon) => (
+                      <div
+                        key={addon.src}
+                        className="bg-card rounded-xl overflow-hidden border border-border/50"
+                      >
+                        <img
+                          src={addon.src}
+                          alt={addon.alt}
+                          loading="lazy"
+                          className="w-full h-36 object-cover"
+                        />
+                        <div className="p-3">
+                          <p className="font-heading text-sm font-bold text-foreground">
+                            {addon.label}
+                          </p>
+                          {addon.sublabel && (
+                            <p className="text-xs text-muted-foreground mt-0.5">
+                              {addon.sublabel}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {content.upgradeCategories.map((category) => (
-                    <div
-                      key={category.id}
-                      className="bg-card rounded-xl p-6 border border-border/50"
-                    >
-                      <h3 className="font-heading text-lg font-bold text-foreground mb-4">
-                        {category.category}
-                      </h3>
-                      <ul className="space-y-2">
-                        {category.items.map((item, index) => (
-                          <li
-                            key={index}
-                            className="text-sm text-muted-foreground flex items-start gap-2"
-                          >
-                            <Check className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+                  {content.upgradeCategories.map((category) => {
+                    const lineArt = !WEB_ONLY_SLUGS.has(config.slug)
+                      ? UPGRADE_CATEGORY_LINEART[category.id]
+                      : undefined;
+                    return (
+                      <div
+                        key={category.id}
+                        className="bg-card rounded-xl p-6 border border-border/50"
+                      >
+                        {lineArt && (
+                          <div className="mb-4 rounded-lg bg-white/95 p-3 border border-border/40 flex items-center justify-center">
+                            <img
+                              src={lineArt.src}
+                              alt={lineArt.alt}
+                              loading="lazy"
+                              className="h-24 w-auto object-contain"
+                            />
+                          </div>
+                        )}
+                        <h3 className="font-heading text-lg font-bold text-foreground mb-4">
+                          {category.category}
+                        </h3>
+                        <ul className="space-y-2">
+                          {category.items.map((item, index) => (
+                            <li
+                              key={index}
+                              className="text-sm text-muted-foreground flex items-start gap-2"
+                            >
+                              <Check className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </section>

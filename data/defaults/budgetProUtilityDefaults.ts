@@ -28,6 +28,7 @@ const BUDGET_PRO_UTILITY_UPGRADES: UpgradeCategory[] = [
       '6\'x7\' Roll up Door',
       '9\'x7\' Roll up Door',
       '9\'x7\' Insulated Garage Door (W/ T-Handle Lock/Key)',
+      'Custom Colored Doors',
     ],
   },
   {
@@ -40,6 +41,7 @@ const BUDGET_PRO_UTILITY_UPGRADES: UpgradeCategory[] = [
       '36"x36" Vinyl Insulated Window w/ grid',
       '9" Vinyl Shutters (set)',
       '12" Vinyl Shutters (set)',
+      'Flower Boxes',
     ],
   },
   {
@@ -50,16 +52,17 @@ const BUDGET_PRO_UTILITY_UPGRADES: UpgradeCategory[] = [
       '12"x48" Adjustable Ramp (Aluminum)',
       'Brackets & 2 – 12"x48" Ramps',
       'Additional 12"x48" Ramp',
-      '6\'x5\' Treated Wood Ramp',
-      '9\'x5\' Treated Wood Ramp',
+      '4\'x4.5\' Treated Wood Ramp',
+      '6\'x4.5\' Treated Wood Ramp',
+      '9\'x4.5\' Treated Wood Ramp',
     ],
   },
   {
     id: 'storage-interior',
     category: 'Storage & Interior',
     items: [
-      '22" Workbench w/ 3/4" Top (per foot)',
-      '22" Double Shelves w/ 1/2" Top (per foot)',
+      '3/4" Top Workbench w/ 1 Shelf (22" Deep) — Heights @ 20" & 40"',
+      '3-Tier Shelving (16" Deep) — Heights @ 20", 40", 60"',
       'Interior 2"x4" Framed Walls (16" o.c. per foot)',
     ],
   },
@@ -82,7 +85,7 @@ const BUDGET_PRO_UTILITY_UPGRADES: UpgradeCategory[] = [
 
 export const budgetProUtilityConfig: ProductPageConfig = {
   slug: 'budget-pro-utility',
-  productName: 'Budget Pro - Utility',
+  productName: 'Painted Budget Pro+ Utility',
   showGallerySection: true,
   showFeaturesSection: true,
   showUsesSection: true,
@@ -98,15 +101,15 @@ export const budgetProUtilityConfig: ProductPageConfig = {
 
 export const budgetProUtilityDefaults: ProductPageContent = {
   // === META & SEO ===
-  metaTitle: 'Budget Pro - Utility Shed | Summit Portable Buildings',
-  metaDescription: 'The Budget Pro Utility Shed offers maximum headroom with 7 foot 9 inch walls at an affordable price. Features double doors with T-handle lock. Sizes 8x8 to 14x40. Free delivery within 50 miles.',
+  metaTitle: 'Painted Budget Pro+ Utility Shed | Summit Portable Buildings',
+  metaDescription: 'The Painted Budget Pro+ Utility Shed offers practical A-frame storage with 6\' 4.5" (76.5") walls, 5/8" T&G subfloor, double doors with T-handle lock, and a 2-Year Craftsmanship Warranty. Free delivery within 50 miles.',
   canonicalUrl: 'https://www.summitbuildings.com/styles/budget-pro-utility',
 
   // === HERO SECTION ===
-  title: 'Budget Pro',
-  titleHighlight: 'Utility Shed',
+  title: 'Painted Budget Pro+',
+  titleHighlight: 'Utility',
   titlePosition: 'after',
-  description: 'Get MAXIMUM HEADROOM at an affordable price. The Budget Pro Utility features tall 7\'9" walls with a classic A-frame roof design. Perfect for those who need space to stand and work comfortably without breaking the bank.',
+  description: 'Get dependable A-frame storage at an affordable price. The Painted Budget Pro+ Utility features 6\' 4.5" (76.5") walls, Painted LP SmartSide siding, a durable metal roof with moisture barrier, and a 2-Year Craftsmanship Warranty.',
   subtitle: 'Sizes: 8×8 to 14×40',
   heroImage: cloudinaryImages.budgetProUtility,
   heroImageAlt: 'Summit Budget Pro Utility',
@@ -127,22 +130,26 @@ export const budgetProUtilityDefaults: ProductPageContent = {
   // === FEATURES SECTION ===
   featuresHeading: 'Built for',
   featuresHighlight: 'Value & Versatility',
-  featuresDescription: 'The Budget Pro - Utility is designed with tall walls for maximum headroom and versatility. Whether you need front entry, side entry, or a completely custom layout — design it exactly how you want.',
+  featuresDescription: 'The Painted Budget Pro+ Utility is built for practical, everyday storage with Painted LP SmartSide siding, a durable metal roof with moisture barrier, and flexible door placement.',
   featureImage: cloudinaryImages.budgetProUtility,
-  featureImageAlt: 'Budget Pro Utility - Classic A-Frame Style',
-  featureBadge: 'Great Value',
-  featuresCardTitle: 'Budget Pro - Utility Features',
+  featureImageAlt: 'Painted Budget Pro+ Utility - Classic A-Frame Style',
+  featureBadge: '2-Year Craftsmanship Warranty',
+  featuresCardTitle: 'Painted Budget Pro+ Utility Features',
   features: [
     'Double 36" Doors w/ T-Handle Lock & Key',
-    '5/8" Subfloor',
-    '7\'9" (93") Wall Height',
+    '5/8" T&G Subfloor',
+    '6\' 4.5" (76.5") Wall Height',
     '24" O.C. Wall Studs',
     '48" O.C. Rafters w/ 2x4 Lathing',
+    'Durable Metal Roof & Trim w/ Moisture Barrier',
+    'Gable Vents',
+    '1 Paint Color Option (Sides & Door Trim)',
+    'Corner Trim Matches Roof Color',
+    '2-Year Craftsmanship Warranty',
     'Side or Front Door Entry Options',
     'Additional Doors & Windows Available',
-    'Customizable Layout for Any Use',
   ],
-  featureNote: '*8 foot wide models feature single 48" door.',
+  featureNote: '*6\' and 8\' wide buildings come with a single 48" door.',
   designButtonText: 'Design Yours Now',
   designButtonLink: 'https://summitbuildings.shedpro.co/',
   designButtonOpenInNewTab: true,
@@ -160,7 +167,7 @@ export const budgetProUtilityDefaults: ProductPageContent = {
     'Man Cave / She Shed',
     'Backyard Retreat',
   ],
-  usesNote: 'If you are on a budget and need a versatile utility shed with plenty of headroom, this is the perfect choice!',
+  usesNote: 'If you are on a budget and need a versatile, well-built utility shed, the Painted Budget Pro+ Utility is a great choice!',
 
   // === COLOR/SIDING OPTIONS SECTION ===
   colorHeading: 'COLOR AND MATERIAL OPTIONS',
@@ -176,7 +183,7 @@ export const budgetProUtilityDefaults: ProductPageContent = {
 
   // === CTA SECTION ===
   ctaHeading: 'Ready to Get Started?',
-  ctaDescription: 'Design your perfect Budget Pro - Utility online in minutes or give us a call',
+  ctaDescription: 'Design your perfect Painted Budget Pro+ Utility online in minutes or give us a call',
   ctaVariant: 'solid',
   ctaPrimaryButton: 'Design Your Building',
   ctaPrimaryButtonLink: 'https://summitbuildings.shedpro.co/',

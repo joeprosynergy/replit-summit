@@ -191,14 +191,14 @@ export const whySummitDefaults: WhySummitContent = {
     {
       name: 'Garage',
       startingPrice: 'Starting at $6,950',
-      description: 'Drive-in access with roll-up door. Perfect for vehicles, ATVs, riding mowers, or a serious workshop.',
+      description: 'Drive-in access with a 9\'x7\' insulated overhead door (Pro Series) or roll-up door (Metal Series). Perfect for vehicles, ATVs, riding mowers, or a serious workshop.',
       image: cloudinaryImages.garage1,
       link: '/types/garages-carports/garage',
     },
     {
       name: 'Cabin',
-      startingPrice: 'Starting at $29,717',
-      description: 'Finished interior shell for home offices, she-sheds, man caves, or guest quarters. Includes electrical package, double pane windows, and treated wood porch.',
+      startingPrice: 'Custom Built to Order',
+      description: 'Painted LP SmartSide cabin with a 4\' front porch, 3 single-pane windows, and overhead lofts. Upgrade with double-pane windows, porch railing, spray foam insulation, or an electrical package.',
       image: cloudinaryImages.cabin1,
       link: '/types/deluxe-storage-cabins/cabin',
     },
@@ -210,13 +210,13 @@ export const whySummitDefaults: WhySummitContent = {
   whySubheading: 'Every portable shed dealer will tell you they\'re the best. Here\'s what we actually do differently — and why it matters 10 years from now.',
   differentiators: [
     {
-      heading: 'Advantech Flooring Standard',
-      description: 'Our standard floor is Advantech — a moisture-resistant, high-performance subfloor that won\'t swell or warp when it gets wet. The cheaper alternative is OSB, which absorbs moisture and breaks down in a few years. Every Summit portable shed comes with Advantech.',
+      heading: '3/4" Advantech Flooring (Pro Series Standard)',
+      description: 'Our Pro Series standard floor is 3/4" T&G Advantech — a moisture-resistant, high-performance subfloor that won\'t swell or warp when it gets wet. Budget Pro+ and Economy Utility include a 5/8" T&G subfloor.',
       icon: 'layers',
     },
     {
-      heading: '16" Stud Spacing',
-      description: 'Industry standard is 24" studs to save money. We frame at 16" on center — the same as your house. Stronger walls, better for hanging shelves, and the building holds up longer.',
+      heading: '16" Stud Spacing (Pro Series Standard)',
+      description: 'Industry standard is 24" studs to save money. On Pro Series buildings, we frame wall studs and rafters at 16" on center — the same as your house — for stronger walls and long-term durability.',
       icon: 'ruler',
     },
     {

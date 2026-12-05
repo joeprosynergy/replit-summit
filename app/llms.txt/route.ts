@@ -8,12 +8,12 @@ const BASE = "https://www.summitbuildings.com";
 
 const PRODUCT_NOTES: Record<string, string> = {
   "economy-shed": "Lowest cost per square foot. Metal siding only. Utility or lofted barn.",
-  "budget-pro-utility": "A-frame utility. 7 foot 9 inch walls. Sizes 8x8 to 14x40.",
-  "budget-pro-lofted-barn": "Gambrel roof with one loft. Affordable barn styling.",
-  "pro-utility-shed": "LP SmartSide, 7 foot 9 inch walls, ridge vent, 3/4 inch T&G floor.",
-  "pro-lofted-barn": "Best seller. Two lofts, loft ladder, classic barn styling.",
-  cabin: "Cabin / tiny home layouts. Finished interior and electrical options.",
-  "barn-cabin": "Lofted barn cabin. 50-year siding warranty, 40-year roof warranty.",
+  "budget-pro-utility": "Painted Budget Pro+ A-frame utility. 6 foot 4.5 inch walls, 5/8 inch T&G subfloor, 2-year craftsmanship warranty.",
+  "budget-pro-lofted-barn": "Painted Budget Pro+ gambrel roof with overhead loft. 6 foot 4.5 inch walls, 2-year craftsmanship warranty.",
+  "pro-utility-shed": "Painted LP SmartSide, 7 foot 9.5 inch walls, 5/12 pitch, ridge & gable vents, 3/4 inch T&G Advantech floor.",
+  "pro-lofted-barn": "Best seller. 6 foot 7.5 inch walls, overhead storage loft, 3/4 inch T&G Advantech floor, classic barn styling.",
+  cabin: "Painted Pro Series Cabin. LP SmartSide, 4 foot porch, 3 single-pane windows, overhead lofts.",
+  "barn-cabin": "Painted Pro Series Lofted Barn Cabin. LP SmartSide, 4 foot porch, 3 single-pane windows, 50-year siding & 40-year roof warranty.",
   "modern-shed": "Single slope roof. LP SmartSide, 6 inch overhangs.",
   garage: "9x7 insulated overhead door. Floor joists 12 inches on center. Vehicle ready.",
   carports: "Steel carports and RV covers. Hurricane and tornado rated options.",

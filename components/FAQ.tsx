@@ -10,7 +10,7 @@ import {
 const faqs = [
   {
     question: 'What is your warranty policy?',
-    answer: 'Every building comes with our comprehensive lifetime warranty covering structural defects and workmanship. We stand behind our products because we know they\'re built to last.',
+    answer: 'Every building is backed by clear limited warranties: 5-Year Craftsmanship Warranty on Pro Series & Metal Building Series (2-Year Craftsmanship on Budget Pro+), 40-Year Limited Warranty on Metal Roofing & Siding, 50-Year Limited Warranty on LP SmartSide Siding, and 25-Year Limited Warranty on Paint.',
   },
   {
     question: 'How long does delivery take?',

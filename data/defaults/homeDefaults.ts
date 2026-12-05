@@ -140,8 +140,8 @@ export const homeDefaults: HomeContent = {
   heroServiceText: 'Serving Missouri, Illinois, Kentucky & Arkansas since 2016',
   heroBadges: [
     { icon: 'truck', label: 'Free Delivery (50mi)' },
-    { icon: 'credit-card', label: 'No Credit Check Financing' },
-    { icon: 'shield', label: '5-Year Warranty' },
+    { icon: 'credit-card', label: 'No Credit Check RTO' },
+    { icon: 'shield', label: 'Up to 5-Year Warranty' },
   ],
 
   // === STAKES SECTION ===
@@ -175,12 +175,12 @@ export const homeDefaults: HomeContent = {
     { value: '8+', label: 'Years Experience' },
     { value: '4', label: 'States Served' },
     { value: '1000+', label: 'Buildings Delivered' },
-    { value: '5', label: 'Year Warranty' },
+    { value: 'Up to 5', label: 'Yr Craftsmanship Warranty' },
   ],
   guideCredentials: [
     { icon: 'home', label: 'Family Owned', sublabel: 'Since 2016' },
     { icon: 'hammer', label: 'Hand-Crafted', sublabel: 'USA Built' },
-    { icon: 'shield', label: '5-Year Warranty', sublabel: 'LP SmartSide' },
+    { icon: 'shield', label: '50-Year Warranty', sublabel: 'LP SmartSide' },
     { icon: 'heart', label: 'Faith Based', sublabel: 'Values Driven' },
   ],
 

@@ -18,6 +18,10 @@ import GallerySection from '@/components/GallerySection';
 import ProductHero from '@/components/ProductHero';
 import { useBackPath } from '@/hooks/useBackPath';
 import { CabinContent } from '@/data/defaults/cabinDefaults';
+import {
+  BROCHURE_PHOTO_ADDONS,
+  UPGRADE_CATEGORY_LINEART,
+} from '@/data/brochureVisuals';
 import { useGlobalColors } from '@/hooks/useGlobalColors';
 
 const ColorSwatch = ({ color }: { color: { name: string; color: string; image?: string } }) => (
@@ -220,28 +224,67 @@ export function CabinView({ content }: CabinViewProps) {
                   {content.upgradesHeading}
                 </h2>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {content.upgradeCategories.map((category) => (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                  {BROCHURE_PHOTO_ADDONS.map((addon) => (
                     <div
-                      key={category.id}
-                      className="bg-card rounded-xl p-6 border border-border/50"
+                      key={addon.src}
+                      className="bg-card rounded-xl overflow-hidden border border-border/50"
                     >
-                      <h3 className="font-heading text-lg font-bold text-foreground mb-4">
-                        {category.category}
-                      </h3>
-                      <ul className="space-y-2">
-                        {category.items.map((item, index) => (
-                          <li
-                            key={index}
-                            className="text-sm text-muted-foreground flex items-start gap-2"
-                          >
-                            <Check className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+                      <img
+                        src={addon.src}
+                        alt={addon.alt}
+                        loading="lazy"
+                        className="w-full h-36 object-cover"
+                      />
+                      <div className="p-3">
+                        <p className="font-heading text-sm font-bold text-foreground">
+                          {addon.label}
+                        </p>
+                        {addon.sublabel && (
+                          <p className="text-xs text-muted-foreground mt-0.5">
+                            {addon.sublabel}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   ))}
+                </div>
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {content.upgradeCategories.map((category) => {
+                    const lineArt = UPGRADE_CATEGORY_LINEART[category.id];
+                    return (
+                      <div
+                        key={category.id}
+                        className="bg-card rounded-xl p-6 border border-border/50"
+                      >
+                        {lineArt && (
+                          <div className="mb-4 rounded-lg bg-white/95 p-3 border border-border/40 flex items-center justify-center">
+                            <img
+                              src={lineArt.src}
+                              alt={lineArt.alt}
+                              loading="lazy"
+                              className="h-24 w-auto object-contain"
+                            />
+                          </div>
+                        )}
+                        <h3 className="font-heading text-lg font-bold text-foreground mb-4">
+                          {category.category}
+                        </h3>
+                        <ul className="space-y-2">
+                          {category.items.map((item, index) => (
+                            <li
+                              key={index}
+                              className="text-sm text-muted-foreground flex items-start gap-2"
+                            >
+                              <Check className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </section>

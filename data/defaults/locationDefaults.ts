@@ -125,8 +125,8 @@ export const farmingtonDefaults: LocationContent = {
   heroServiceText: 'Located in Farmington — serving St. Francois County and surrounding areas since 2016',
   heroBadges: [
     { icon: 'truck', label: 'Free Delivery (50mi)' },
-    { icon: 'credit-card', label: 'No Credit Check Financing' },
-    { icon: 'shield', label: '5-Year Warranty' },
+    { icon: 'credit-card', label: 'No Credit Check RTO' },
+    { icon: 'shield', label: 'Up to 5-Year Warranty' },
   ],
 
   // === SERVICE AREA SECTION ===
@@ -162,12 +162,12 @@ export const farmingtonDefaults: LocationContent = {
     { value: '8+', label: 'Years in Farmington' },
     { value: '1000+', label: 'Buildings Delivered' },
     { value: '4', label: 'States Served' },
-    { value: '5', label: 'Year Warranty' },
+    { value: 'Up to 5', label: 'Yr Craftsmanship Warranty' },
   ],
   guideCredentials: [
     { icon: 'home', label: 'Farmington Based', sublabel: 'Since 2016' },
     { icon: 'hammer', label: 'Hand-Crafted', sublabel: 'USA Built' },
-    { icon: 'shield', label: '5-Year Warranty', sublabel: 'LP SmartSide' },
+    { icon: 'shield', label: '50-Year Warranty', sublabel: 'LP SmartSide' },
     { icon: 'heart', label: 'Faith Based', sublabel: 'Values Driven' },
   ],
 
@@ -335,8 +335,8 @@ function createNearbyTownDefaults(cfg: {
     heroServiceText: `Serving ${cfg.town} and ${cfg.county} from our nearby Farmington shop (${cfg.driveNote}) since 2016`,
     heroBadges: [
       { icon: 'truck', label: 'Free Delivery (50mi)' },
-      { icon: 'credit-card', label: 'No Credit Check Financing' },
-      { icon: 'shield', label: '5-Year Warranty' },
+      { icon: 'credit-card', label: 'No Credit Check RTO' },
+      { icon: 'shield', label: 'Up to 5-Year Warranty' },
     ],
     serviceAreaTagline: 'Local Delivery',
     serviceAreaHeading: `Proudly Serving ${cfg.town} & Surrounding Towns`,
@@ -350,7 +350,7 @@ function createNearbyTownDefaults(cfg: {
     guideHeading: `Quality Craftsmanship Delivered to ${cfg.town}`,
     guideParagraph1:
       'We\'re a family-owned Missouri builder — not a big-box store or out-of-state franchise.',
-    guideParagraph2: `Summit Portable Buildings has been hand-building storage sheds, garages, cabins, and animal shelters since 2016 just down the road in Farmington (${cfg.driveNote}). Every building includes a 40-year metal roof standard and 50-year limited warranty LP SmartSide siding.`,
+    guideParagraph2: `Summit Portable Buildings has been hand-building storage sheds, garages, cabins, and animal shelters since 2016 just down the road in Farmington (${cfg.driveNote}). Every building includes a 40-year metal roof standard, with 50-year limited warranty LP SmartSide siding or 40-year metal panels.`,
     guideParagraph3:
       'Whether you need an in-stock shed delivered quickly or a custom-built workshop with extra doors and windows, our crew handles delivery and leveling on your property.',
     guideStats: [
