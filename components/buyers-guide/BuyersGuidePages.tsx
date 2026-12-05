@@ -349,7 +349,7 @@ export const Step5ContactPage = ({ exportMode }: PageProps) => (
           <strong>Phone:</strong>{" "}
           <a href="tel:5737474700" className="text-secondary hover:underline">573-747-4700</a>
           {" "} • <strong>Email:</strong>{" "}
-          <a href="mailto:info@summitbuildings.com" className="text-secondary hover:underline">info@summitbuildings.com</a>
+          <a href="mailto:sales@summitbuildings.com" className="text-secondary hover:underline">sales@summitbuildings.com</a>
         </p>
         <p className="mt-2 uppercase tracking-wider text-secondary font-bold text-sm">
           Hand-Crafted in the USA • Rent-To-Own Available

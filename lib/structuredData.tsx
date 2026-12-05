@@ -13,7 +13,7 @@ const BUSINESS_INFO = {
     "Affordable, high quality, hand crafted storage buildings built in the USA. Serving Missouri, Illinois, Kentucky, and Arkansas.",
   phone: "+15737474700",
   phoneDisplay: "573-747-4700",
-  email: "ervin@summitbuildings.com",
+  email: "sales@summitbuildings.com",
   address: {
     street: "7336 State Highway 32",
     city: "Farmington",

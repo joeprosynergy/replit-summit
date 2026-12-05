@@ -106,6 +106,24 @@ export const stylesBarnDefaults: StylesBarnContent = {
       link: '/styles/pro-lofted-barn',
       openInNewTab: false,
     },
+    {
+      id: 'metal-lofted-barn',
+      name: 'Metal Lofted Barn',
+      description: '40-year metal roofing and siding with overhead storage loft(s).',
+      features: ['6\' 7.5" walls & 24" O.C. framing', '3/4" T&G subfloor', '40-year metal + 5-year craftsmanship warranty'],
+      image: cloudinaryImages.economyShed3,
+      link: '/styles/metal-lofted-barn',
+      openInNewTab: false,
+    },
+    {
+      id: 'lofted-garage',
+      name: 'Painted Pro Series Lofted Garage',
+      description: 'Heavy-duty vehicle garage with gambrel roof and overhead loft.',
+      features: ['9\'x7\' insulated overhead door', '6\' 7.5" walls & 12" O.C. floor joists', '16" O.C. framing & overhead loft'],
+      image: cloudinaryImages.garage1,
+      link: '/styles/lofted-garage',
+      openInNewTab: false,
+    },
   ],
 
   // Cabin options

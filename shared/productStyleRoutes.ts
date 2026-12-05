@@ -11,12 +11,16 @@ export const PRODUCT_STYLE_ROUTES = [
   { slug: "economy-shed", typesPath: "/types/basic-storage/economy-shed" },
   { slug: "budget-pro-utility", typesPath: "/types/basic-storage/budget-pro-utility" },
   { slug: "budget-pro-lofted-barn", typesPath: "/types/basic-storage/budget-pro-lofted-barn" },
+  { slug: "metal-utility", typesPath: "/types/basic-storage/metal-utility" },
+  { slug: "metal-lofted-barn", typesPath: "/types/basic-storage/metal-lofted-barn" },
   { slug: "pro-utility-shed", typesPath: "/types/deluxe-storage-cabins/pro-utility-shed" },
   { slug: "pro-lofted-barn", typesPath: "/types/deluxe-storage-cabins/pro-lofted-barn" },
   { slug: "cabin", typesPath: "/types/deluxe-storage-cabins/cabin" },
   { slug: "barn-cabin", typesPath: "/types/deluxe-storage-cabins/barn-cabin" },
   { slug: "modern-shed", typesPath: "/types/deluxe-storage-cabins/modern-shed" },
   { slug: "garage", typesPath: "/types/garages-carports/garage" },
+  { slug: "lofted-garage", typesPath: "/types/garages-carports/lofted-garage" },
+  { slug: "metal-garage", typesPath: "/types/garages-carports/metal-garage" },
   { slug: "carports", typesPath: "/types/garages-carports/carports" },
 ] as const;
 

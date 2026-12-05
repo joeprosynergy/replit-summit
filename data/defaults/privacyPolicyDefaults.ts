@@ -301,6 +301,6 @@ export const privacyPolicyDefaults: PrivacyPolicyContent = {
   // Contact
   contactHeading: "Contact Us",
   contactText: "If you have any questions about this Privacy Policy, You can contact us:",
-  contactEmail: "ervin@summitbuildings.com",
+  contactEmail: "sales@summitbuildings.com",
   contactWebsiteUrl: "https://www.summitbuildings.com",
 };

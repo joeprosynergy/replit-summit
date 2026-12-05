@@ -110,6 +110,15 @@ export const stylesUtilityDefaults: StylesUtilityContent = {
       link: '/styles/pro-utility-shed',
       openInNewTab: false,
     },
+    {
+      id: 'metal-utility',
+      name: 'Metal Utility',
+      description: '40-year metal panels with tall walls and a 3/4" T&G subfloor.',
+      features: ['7\' 9" walls & 24" O.C. framing', '3/4" T&G subfloor', '40-year metal + 5-year craftsmanship warranty'],
+      image: cloudinaryImages.economyShed6,
+      link: '/styles/metal-utility',
+      openInNewTab: false,
+    },
   ],
 
   // Cabin options
@@ -134,6 +143,15 @@ export const stylesUtilityDefaults: StylesUtilityContent = {
       features: ['9\'x7\' insulated overhead door', '7\' 9.5" walls', 'Floor joists 12" OC'],
       image: cloudinaryImages.garage,
       link: '/styles/garage',
+      openInNewTab: false,
+    },
+    {
+      id: 'metal-garage',
+      name: 'Metal Garage',
+      description: '40-year metal vehicle garage with heavy-duty 12" O.C. floor joists.',
+      features: ['9\'x7\' roll-up door standard (overhead optional)', '7\' 9" walls & 24" O.C. framing', '40-year metal + 5-year craftsmanship warranty'],
+      image: cloudinaryImages.garage2,
+      link: '/styles/metal-garage',
       openInNewTab: false,
     },
     {

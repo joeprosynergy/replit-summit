@@ -370,93 +370,55 @@ export function createMetalOnlySiding(): SidingCategory[] {
 // ============================================================================
 // Global Color Reference Helpers (Recommended for new products)
 // ============================================================================
-// These functions create siding categories that reference the global color palette.
-// When global colors are updated, all product pages using these will automatically update.
+// These functions create siding categories whose swatches resolve against the
+// global color palette in `GlobalColorSwatch` (by `globalColorId` or by
+// normalized `name` + `categoryId`), with brochure hex fallbacks if offline.
 
 /**
- * Creates color swatches that reference the global paint colors
+ * Creates paint swatches that resolve against the global paint palette by
+ * normalized name + category (`GlobalColorSwatch`), avoiding mismatched
+ * admin-renamed global IDs while still reflecting global palette updates.
  */
 export function getGlobalPaintSwatches(): ColorSwatch[] {
-  return [
-    { globalColorId: 'paint-barn-red' },
-    { globalColorId: 'paint-black' },
-    { globalColorId: 'paint-buckskin' },
-    { globalColorId: 'paint-burnished-slate' },
-    { globalColorId: 'paint-clay' },
-    { globalColorId: 'paint-dark-brown' },
-    { globalColorId: 'paint-gp-gray' },
-    { globalColorId: 'paint-gp-tan' },
-    { globalColorId: 'paint-gray' },
-    { globalColorId: 'paint-mountain-red' },
-    { globalColorId: 'paint-navy-blue' },
-    { globalColorId: 'paint-nurture-green' },
-    { globalColorId: 'paint-pequea-green' },
-    { globalColorId: 'paint-quaker-tan' },
-    { globalColorId: 'paint-riehl-blue' },
-    { globalColorId: 'paint-riehl-green' },
-    { globalColorId: 'paint-shadow' },
-    { globalColorId: 'paint-timberbark' },
-    { globalColorId: 'paint-white' },
-    { globalColorId: 'paint-wild-grasses' },
-  ];
+  return DEFAULT_PAINT_SIDING.map((c) => ({ name: c.name, color: c.color }));
 }
 
 /**
- * Creates color swatches that reference the global metal colors
+ * Creates metal swatches that resolve against the global metal palette by
+ * normalized name + category (`GlobalColorSwatch`), avoiding mismatched
+ * admin-renamed global IDs while still reflecting global palette updates.
  */
 export function getGlobalMetalSwatches(): ColorSwatch[] {
-  return [
-    { globalColorId: 'metal-alamo-white' },
-    { globalColorId: 'metal-ash-gray' },
-    { globalColorId: 'metal-brilliant-white' },
-    { globalColorId: 'metal-black' },
-    { globalColorId: 'metal-brite-red' },
-    { globalColorId: 'metal-brown' },
-    { globalColorId: 'metal-buckskin-desert' },
-    { globalColorId: 'metal-burgundy' },
-    { globalColorId: 'metal-burnished-slate' },
-    { globalColorId: 'metal-charcoal' },
-    { globalColorId: 'metal-forest-green' },
-    { globalColorId: 'metal-galvalume' },
-    { globalColorId: 'metal-gallery-blue' },
-    { globalColorId: 'metal-hunter-green' },
-    { globalColorId: 'metal-ivory' },
-    { globalColorId: 'metal-light-stone' },
-    { globalColorId: 'metal-ocean' },
-    { globalColorId: 'metal-rustic' },
-    { globalColorId: 'metal-pewter' },
-    { globalColorId: 'metal-tan' },
-    { globalColorId: 'metal-taupe' },
-  ];
+  return DEFAULT_METAL_SIDING.map((c) => ({ name: c.name, color: c.color }));
 }
 
 /**
- * Creates color swatches that reference the global urethane colors
+ * Creates urethane swatches that reference global urethane colors with name/hex fallbacks
  */
 export function getGlobalUrethaneSwatches(): ColorSwatch[] {
   return [
-    { globalColorId: 'urethane-golden-oak' },
-    { globalColorId: 'urethane-natural-cedar' },
-    { globalColorId: 'urethane-chestnut' },
-    { globalColorId: 'urethane-mesquite' },
-    { globalColorId: 'urethane-red-mahogany' },
-    { globalColorId: 'urethane-coffee' },
-    { globalColorId: 'urethane-dark-walnut' },
+    { globalColorId: 'urethane-golden-oak', name: 'Golden Oak', color: '#C19A6B' },
+    { globalColorId: 'urethane-natural-cedar', name: 'Natural Cedar', color: '#A87B5B' },
+    { globalColorId: 'urethane-chestnut', name: 'Chestnut', color: '#954535' },
+    { globalColorId: 'urethane-mesquite', name: 'Mesquite', color: '#8B6F47' },
+    { globalColorId: 'urethane-red-mahogany', name: 'Red Mahogany', color: '#6B3434' },
+    { globalColorId: 'urethane-coffee', name: 'Coffee', color: '#4A3426' },
+    { globalColorId: 'urethane-dark-walnut', name: 'Dark Walnut', color: '#3E2A23' },
   ];
 }
 
 /**
- * Creates color swatches that reference the global vinyl colors
+ * Creates vinyl swatches that reference global vinyl colors with name/hex fallbacks
  */
 export function getGlobalVinylSwatches(): ColorSwatch[] {
   return [
-    { globalColorId: 'vinyl-white' },
-    { globalColorId: 'vinyl-almond' },
-    { globalColorId: 'vinyl-clay' },
-    { globalColorId: 'vinyl-gray' },
-    { globalColorId: 'vinyl-pewter' },
-    { globalColorId: 'vinyl-brown' },
-    { globalColorId: 'vinyl-black' },
+    { globalColorId: 'vinyl-white', name: 'White', color: '#FFFFFF' },
+    { globalColorId: 'vinyl-almond', name: 'Almond', color: '#EFDECD' },
+    { globalColorId: 'vinyl-clay', name: 'Clay', color: '#C4A586' },
+    { globalColorId: 'vinyl-gray', name: 'Gray', color: '#808080' },
+    { globalColorId: 'vinyl-pewter', name: 'Pewter', color: '#8B8680' },
+    { globalColorId: 'vinyl-brown', name: 'Brown', color: '#6B4423' },
+    { globalColorId: 'vinyl-black', name: 'Black', color: '#1A1A1A' },
   ];
 }
 

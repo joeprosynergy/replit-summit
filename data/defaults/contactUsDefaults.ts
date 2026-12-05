@@ -84,7 +84,7 @@ export const contactUsDefaults: ContactUsContent = {
   contactInfoHeading: 'Contact Information',
   phone: 'tel:5737474700',
   phoneDisplay: '573-747-4700',
-  email: 'summitmainoffice@gmail.com',
+  email: 'sales@summitbuildings.com',
   addressLine1: 'Summit Portable Buildings',
   addressLine2: '7336 State Highway 32',
   addressLine3: 'Farmington, MO 63640',
