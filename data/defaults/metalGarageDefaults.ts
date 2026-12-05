@@ -42,7 +42,7 @@ export const metalGarageDefaults: ProductPageContent = {
     'Low-maintenance 40-year metal roofing and siding paired with a heavy-duty vehicle floor. Built with 12" O.C. floor joists, 3/4" T&G subfloor, and a 9\'x7\' roll-up door standard (insulated overhead garage door available as an upgrade).',
   secondaryDescription:
     'Ideal for protecting vehicles, mowers, ATVs, and shop equipment with durable steel panels, moisture barrier underlayment, and our 5-Year Craftsmanship plus 40-Year Metal Material Warranties.',
-  heroImage: cloudinaryImages.garage2,
+  heroImage: '/images/brochure/model-metal-garage.png',
   heroImageAlt: 'Summit Metal Building Series Garage',
   heroButton1Text: 'Build Your Own',
   heroButton1Link: 'https://summitbuildings.shedpro.co/',
@@ -53,7 +53,7 @@ export const metalGarageDefaults: ProductPageContent = {
 
   // === GALLERY SECTION ===
   galleryImages: [
-    { src: cloudinaryImages.garage2, alt: 'Summit Metal Garage - Gray metal exterior' },
+    { src: '/images/brochure/model-metal-garage.png', alt: 'Summit Metal Garage - Charcoal and Alamo White 40-year metal panels' },
     { src: cloudinaryImages.garage1, alt: 'Summit Metal Garage - Front garage access' },
     { src: cloudinaryImages.garage3, alt: 'Summit Metal Garage - Side entry and window' },
     { src: cloudinaryImages.garage4, alt: 'Summit Metal Garage - Optional insulated overhead door upgrade' },
@@ -64,7 +64,7 @@ export const metalGarageDefaults: ProductPageContent = {
   featuresHighlight: 'Metal Garage',
   featuresDescription:
     'Built for dependable vehicle and equipment storage with 12" O.C. heavy-duty floor joists, 24" O.C. wall studs and rafters, and 40-year metal panels in 21 colors.',
-  featureImage: cloudinaryImages.garage2,
+  featureImage: '/images/brochure/model-metal-garage.png',
   featureImageAlt: 'Summit Metal Garage - 40-Year Metal Siding and Roof',
   featureBadge: '40-Year Metal Series',
   featuresCardTitle: 'Metal Garage Features',

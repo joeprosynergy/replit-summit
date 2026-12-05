@@ -42,7 +42,7 @@ export const metalUtilityDefaults: ProductPageContent = {
     'A strong, low-maintenance A-frame utility shed clad in 40-year metal roofing and siding. Features tall 7\' 9" walls, a 3/4" T&G subfloor, and ridge vent with moisture barrier underlayment.',
   secondaryDescription:
     'Backed by our 5-Year Craftsmanship Warranty and 40-Year Metal Roofing & Siding Material Warranty, the Metal Utility is ready for yard gear, tools, and everyday workshop use.',
-  heroImage: cloudinaryImages.economyShed6,
+  heroImage: '/images/brochure/model-metal-utility.png',
   heroImageAlt: 'Summit Metal Building Series Utility Shed',
   heroButton1Text: 'Build Your Own',
   heroButton1Link: 'https://summitbuildings.shedpro.co/',
@@ -53,12 +53,12 @@ export const metalUtilityDefaults: ProductPageContent = {
 
   // === GALLERY SECTION ===
   galleryImages: [
+    { src: '/images/brochure/model-metal-utility.png', alt: 'Summit Metal Utility - Ash Gray and Black 40-year metal panels' },
     { src: cloudinaryImages.economyShed6, alt: 'Summit Metal Utility - Gray metal with dark trim' },
     { src: cloudinaryImages.economyShed1, alt: 'Summit Metal Utility - Red metal with white trim' },
     { src: cloudinaryImages.economyShed2, alt: 'Summit Metal Utility - Dark brown metal siding' },
     { src: cloudinaryImages.economyShed7, alt: 'Summit Metal Utility - Tan with white trim' },
     { src: cloudinaryImages.economyShed8, alt: 'Summit Metal Utility - Side profile' },
-    { src: cloudinaryImages.economyShed9, alt: 'Summit Metal Utility - Blue with white trim' },
   ],
 
   // === FEATURES SECTION ===
@@ -66,7 +66,7 @@ export const metalUtilityDefaults: ProductPageContent = {
   featuresHighlight: 'Metal Utility',
   featuresDescription:
     'Step up from our Economy Utility to taller 7\' 9" walls, a heavier 3/4" T&G subfloor, ridge vent with moisture barrier underlayment, and full upgrade flexibility.',
-  featureImage: cloudinaryImages.economyShed1,
+  featureImage: '/images/brochure/model-metal-utility.png',
   featureImageAlt: 'Summit Metal Utility - Tall Walls and 40-Year Metal Panels',
   featureBadge: '40-Year Metal Series',
   featuresCardTitle: 'Metal Utility Features',

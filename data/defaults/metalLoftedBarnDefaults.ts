@@ -42,7 +42,7 @@ export const metalLoftedBarnDefaults: ProductPageContent = {
     'Maximize storage capacity with classic gambrel barn styling and low-maintenance 40-year metal roofing and siding. Includes overhead storage loft(s), 6\' 7.5" walls, and a sturdy 3/4" T&G subfloor.',
   secondaryDescription:
     'Built with 24" O.C. wall studs and rafters, ridge vent and moisture barrier underlayment, and protected by our 5-Year Craftsmanship and 40-Year Metal Material Warranties.',
-  heroImage: cloudinaryImages.economyShed3,
+  heroImage: '/images/brochure/model-metal-lofted-barn.png',
   heroImageAlt: 'Summit Metal Building Series Lofted Barn',
   heroButton1Text: 'Build Your Own',
   heroButton1Link: 'https://summitbuildings.shedpro.co/',
@@ -53,10 +53,10 @@ export const metalLoftedBarnDefaults: ProductPageContent = {
 
   // === GALLERY SECTION ===
   galleryImages: [
-    { src: cloudinaryImages.economyShed3, alt: 'Summit Metal Lofted Barn - Gray metal siding' },
+    { src: '/images/brochure/model-metal-lofted-barn.png', alt: 'Summit Metal Lofted Barn - Charcoal and Ash Gray 40-year metal panels' },
+    { src: cloudinaryImages.economyShed3, alt: 'Summit Metal Lofted Barn - Brown metal siding with light roof' },
     { src: cloudinaryImages.economyShed4, alt: 'Summit Metal Lofted Barn - Light gray with white trim' },
-    { src: cloudinaryImages.loftedBarn3, alt: 'Summit Metal Lofted Barn - Classic gambrel barn profile' },
-    { src: cloudinaryImages.sideLoftedBarn1, alt: 'Summit Metal Lofted Barn - Side entry option' },
+    { src: cloudinaryImages.loftedBarn1, alt: 'Summit Metal Lofted Barn - Black metal with white trim' },
   ],
 
   // === FEATURES SECTION ===
@@ -64,7 +64,7 @@ export const metalLoftedBarnDefaults: ProductPageContent = {
   featuresHighlight: '40-Year Metal',
   featuresDescription:
     'Keep floor space open for mowers, tools, and equipment while storing totes and seasonal gear overhead — all wrapped in maintenance-free 40-year metal panels.',
-  featureImage: cloudinaryImages.economyShed4,
+  featureImage: '/images/brochure/model-metal-lofted-barn.png',
   featureImageAlt: 'Summit Metal Lofted Barn - Overhead Loft & Metal Siding',
   featureBadge: '40-Year Metal Series',
   featuresCardTitle: 'Metal Lofted Barn Features',

@@ -42,7 +42,7 @@ export const loftedGarageDefaults: ProductPageContent = {
     'Get heavy-duty vehicle and equipment storage on the main floor plus generous overhead loft storage above. Built on our Painted Pro Series platform with LP SmartSide siding, 16" O.C. studs and rafters, and 12" O.C. floor joists.',
   secondaryDescription:
     'With a 9\'x7\' insulated overhead garage door, a 36" pre-hung walk-in entry door, and classic gambrel barn styling, the Lofted Garage gives you room for your vehicle, mower, tools, and seasonal gear all under one roof.',
-  heroImage: cloudinaryImages.garage1,
+  heroImage: '/images/brochure/model-lofted-garage.png',
   heroImageAlt: 'Summit Painted Pro Series Lofted Garage',
   heroButton1Text: 'Build Your Own',
   heroButton1Link: 'https://summitbuildings.shedpro.co/',
@@ -53,10 +53,10 @@ export const loftedGarageDefaults: ProductPageContent = {
 
   // === GALLERY SECTION ===
   galleryImages: [
+    { src: '/images/brochure/model-lofted-garage.png', alt: 'Summit Painted Pro Series Lofted Garage - Gambrel roof with overhead door and ramp' },
     { src: cloudinaryImages.garage1, alt: 'Summit Lofted Garage - Painted exterior with overhead door' },
-    { src: cloudinaryImages.loftedBarn1, alt: 'Summit Lofted Garage - Classic gambrel roof profile' },
-    { src: cloudinaryImages.garage3, alt: 'Summit Lofted Garage - Tan with brown trim' },
-    { src: cloudinaryImages.garage4, alt: 'Summit Lofted Garage - White with insulated garage door' },
+    { src: cloudinaryImages.garage3, alt: 'Summit Lofted Garage - White with insulated garage door' },
+    { src: cloudinaryImages.garage4, alt: 'Summit Lofted Garage - Side entry and window' },
   ],
 
   // === FEATURES SECTION ===
@@ -64,7 +64,7 @@ export const loftedGarageDefaults: ProductPageContent = {
   featuresHighlight: 'Overhead Loft',
   featuresDescription:
     'Engineered with 12" O.C. floor joists and 3/4" T&G subfloor to handle vehicles, tractors, and heavy equipment, while the gambrel roof adds valuable overhead loft space.',
-  featureImage: cloudinaryImages.loftedBarn1,
+  featureImage: '/images/brochure/model-lofted-garage.png',
   featureImageAlt: 'Painted Pro Series Lofted Garage - Gambrel Roof & Vehicle Access',
   featureBadge: 'Pro Series + Loft',
   featuresCardTitle: 'Painted Pro Series Lofted Garage Features',
