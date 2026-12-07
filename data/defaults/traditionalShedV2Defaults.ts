@@ -151,12 +151,12 @@ export const traditionalShedV2Defaults: TraditionalShedV2Content = {
     {
       name: 'Economy',
       badge: '',
-      description: 'For buyers shopping on price alone. 40-year metal siding, 6\' 6" walls, and 5/8" T&G subfloor standard. Gets the job done if you just need a solid place to store things.',
+      description: 'For buyers shopping on price alone. Horizontal 40-year metal siding, 6\' 6" walls, and 5/8" T&G subfloor standard. Gets the job done if you just need a solid place to store things.',
       image: cloudinaryImages.economyShed1,
       wallHeight: '6\' 6"',
       sizes: '4×8 to 14×24',
       features: [
-        '40-year metal siding & roof',
+        'Horizontal 40-year metal siding & roof',
         '5/8" T&G subfloor standard',
         'Double 36" or single 48" door',
       ],

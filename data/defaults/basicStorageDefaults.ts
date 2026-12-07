@@ -101,14 +101,14 @@ export const basicStorageDefaults: BasicStorageContent = {
     {
       id: 'metal-utility',
       name: 'Metal Utility',
-      tagline: '40-year metal A-frame utility shed with 7\' 9" walls and 3/4" T&G subfloor.',
+      tagline: 'Vertical-rib 40-year metal A-frame utility shed with 7\' 9" walls and 3/4" T&G subfloor.',
       features: [
-        'Double 36" doors (single 48" on 8\' wide)',
+        'Vertical-rib 40-year metal panels & double 36" doors (single 48" on 8\' wide)',
         '7\' 9" (93") walls & 24" O.C. studs & rafters',
         '3/4" T&G subfloor, ridge vent & moisture barrier',
       ],
       image: '/images/brochure/model-metal-utility.png',
-      gallery: ['/images/brochure/model-metal-utility.png', cloudinaryImages.economyShed6, cloudinaryImages.economyShed1],
+      gallery: ['/images/brochure/model-metal-utility.png', cloudinaryImages.utilityShed4],
       detailLink: '/styles/metal-utility',
       detailLinkOpenInNewTab: false,
       designLink: 'https://summitbuildings.shedpro.co/',
@@ -117,14 +117,14 @@ export const basicStorageDefaults: BasicStorageContent = {
     {
       id: 'metal-lofted-barn',
       name: 'Metal Lofted Barn',
-      tagline: '40-year metal gambrel barn with overhead loft(s) and 3/4" T&G subfloor.',
+      tagline: 'Vertical-rib 40-year metal gambrel barn with overhead loft(s) and 3/4" T&G subfloor.',
       features: [
-        'Overhead storage loft(s) & double 36" doors',
+        'Vertical-rib 40-year metal panels, overhead loft(s) & double 36" doors',
         '6\' 7.5" (79.5") walls & 24" O.C. studs & rafters',
         '3/4" T&G subfloor, ridge vent & moisture barrier',
       ],
       image: '/images/brochure/model-metal-lofted-barn.png',
-      gallery: ['/images/brochure/model-metal-lofted-barn.png', cloudinaryImages.economyShed3, cloudinaryImages.economyShed4],
+      gallery: ['/images/brochure/model-metal-lofted-barn.png', cloudinaryImages.loftedBarn1, cloudinaryImages.loftedBarn2, cloudinaryImages.loftedBarn4],
       detailLink: '/styles/metal-lofted-barn',
       detailLinkOpenInNewTab: false,
       designLink: 'https://summitbuildings.shedpro.co/',
@@ -133,10 +133,10 @@ export const basicStorageDefaults: BasicStorageContent = {
     {
       id: 'economy',
       name: 'Economy',
-      tagline: 'Affordable storage without compromise.',
+      tagline: 'Affordable horizontal-metal storage without compromise.',
       features: [
+        'Horizontal metal siding',
         'Budget-friendly option',
-        'Practical design',
         'Quality construction',
       ],
       image: cloudinaryImages.economy,

@@ -152,10 +152,10 @@ export const traditionalShedDefaults: TraditionalShedContent = {
     {
       name: 'Economy',
       badge: '',
-      description: 'Our most affordable storage building. Lowest cost per square foot with metal siding and a classic A-frame roof. Perfect for straightforward storage needs.',
+      description: 'Our most affordable storage building. Lowest cost per square foot with horizontal metal siding and a classic A-frame roof. Perfect for straightforward storage needs.',
       image: cloudinaryImages.economyShed1,
       features: [
-        'Metal siding',
+        'Horizontal metal siding',
         '6\'6" wall height',
         'Double 36" or single 48" door',
         'Sizes 8×8 to 14×40',

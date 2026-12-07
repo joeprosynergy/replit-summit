@@ -7,11 +7,11 @@ import {
 const BASE = "https://www.summitbuildings.com";
 
 const PRODUCT_NOTES: Record<string, string> = {
-  "economy-shed": "Lowest cost per square foot. Metal siding only. Utility or lofted barn.",
+  "economy-shed": "Lowest cost per square foot. Horizontal metal siding only. Utility or lofted barn.",
   "budget-pro-utility": "Painted Budget Pro+ A-frame utility. 6 foot 4.5 inch walls, 5/8 inch T&G subfloor, 2-year craftsmanship warranty.",
   "budget-pro-lofted-barn": "Painted Budget Pro+ gambrel roof with overhead loft. 6 foot 4.5 inch walls, 2-year craftsmanship warranty.",
-  "metal-utility": "Metal Building Series A-frame utility. 40-year metal panels, 7 foot 9 inch walls, 24 inch O.C. framing, 3/4 inch T&G subfloor, 5-year craftsmanship & 40-year metal warranty.",
-  "metal-lofted-barn": "Metal Building Series gambrel lofted barn. 40-year metal panels, 6 foot 7.5 inch walls, overhead loft(s), 24 inch O.C. framing, 3/4 inch T&G subfloor, 5-year craftsmanship & 40-year metal warranty.",
+  "metal-utility": "Metal Building Series A-frame utility. Vertical-rib 40-year metal panels, 7 foot 9 inch walls, 24 inch O.C. framing, 3/4 inch T&G subfloor, 5-year craftsmanship & 40-year metal warranty.",
+  "metal-lofted-barn": "Metal Building Series gambrel lofted barn. Vertical-rib 40-year metal panels, 6 foot 7.5 inch walls, overhead loft(s), 24 inch O.C. framing, 3/4 inch T&G subfloor, 5-year craftsmanship & 40-year metal warranty.",
   "pro-utility-shed": "Painted LP SmartSide, 7 foot 9.5 inch walls, 5/12 pitch, ridge & gable vents, 3/4 inch T&G Advantech floor.",
   "pro-lofted-barn": "Best seller. 6 foot 7.5 inch walls, overhead storage loft, 3/4 inch T&G Advantech floor, classic barn styling.",
   cabin: "Painted Pro Series Cabin. LP SmartSide, 4 foot porch, 3 single-pane windows, overhead lofts.",

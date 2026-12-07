@@ -31,7 +31,7 @@ export const metalUtilityDefaults: ProductPageContent = {
   // === META & SEO ===
   metaTitle: 'Metal Utility Shed | Summit Portable Buildings',
   metaDescription:
-    'Summit Metal Building Series Utility Shed offers durable 40-year metal panels, 7\' 9" walls, 3/4" T&G subfloor, 24" O.C. wall studs & rafters, ridge vent & moisture barrier, and 5-year craftsmanship + 40-year metal warranties. Free delivery within 50 miles.',
+    'Summit Metal Building Series Utility Shed offers durable vertical-rib 40-year metal panels, 7\' 9" walls, 3/4" T&G subfloor, 24" O.C. wall studs & rafters, ridge vent & moisture barrier, and 5-year craftsmanship + 40-year metal warranties. Free delivery within 50 miles.',
   canonicalUrl: 'https://www.summitbuildings.com/styles/metal-utility',
 
   // === HERO SECTION ===
@@ -39,11 +39,11 @@ export const metalUtilityDefaults: ProductPageContent = {
   titleHighlight: 'METAL UTILITY',
   titlePosition: 'before',
   description:
-    'A strong, low-maintenance A-frame utility shed clad in 40-year metal roofing and siding. Features tall 7\' 9" walls, a 3/4" T&G subfloor, and ridge vent with moisture barrier underlayment.',
+    'A strong, low-maintenance A-frame utility shed clad in vertical-rib 40-year metal roofing and siding. Features tall 7\' 9" walls, a 3/4" T&G subfloor, and ridge vent with moisture barrier underlayment.',
   secondaryDescription:
     'Backed by our 5-Year Craftsmanship Warranty and 40-Year Metal Roofing & Siding Material Warranty, the Metal Utility is ready for yard gear, tools, and everyday workshop use.',
   heroImage: '/images/brochure/model-metal-utility.png',
-  heroImageAlt: 'Summit Metal Building Series Utility Shed',
+  heroImageAlt: 'Summit Metal Building Series Utility Shed with vertical metal ribs',
   heroButton1Text: 'Build Your Own',
   heroButton1Link: 'https://summitbuildings.shedpro.co/',
   heroButton1OpenInNewTab: true,
@@ -53,24 +53,21 @@ export const metalUtilityDefaults: ProductPageContent = {
 
   // === GALLERY SECTION ===
   galleryImages: [
-    { src: '/images/brochure/model-metal-utility.png', alt: 'Summit Metal Utility - Ash Gray and Black 40-year metal panels' },
-    { src: cloudinaryImages.economyShed6, alt: 'Summit Metal Utility - Gray metal with dark trim' },
-    { src: cloudinaryImages.economyShed1, alt: 'Summit Metal Utility - Red metal with white trim' },
-    { src: cloudinaryImages.economyShed2, alt: 'Summit Metal Utility - Dark brown metal siding' },
-    { src: cloudinaryImages.economyShed7, alt: 'Summit Metal Utility - Tan with white trim' },
-    { src: cloudinaryImages.economyShed8, alt: 'Summit Metal Utility - Side profile' },
+    { src: '/images/brochure/model-metal-utility.png', alt: 'Summit Metal Utility - Ash Gray and Black vertical-rib 40-year metal panels' },
+    { src: cloudinaryImages.utilityShed4, alt: 'Summit Metal Utility - Tan vertical-rib metal siding with brown trim' },
   ],
 
   // === FEATURES SECTION ===
   featuresHeading: 'Durable 40-Year',
   featuresHighlight: 'Metal Utility',
   featuresDescription:
-    'Step up from our Economy Utility to taller 7\' 9" walls, a heavier 3/4" T&G subfloor, ridge vent with moisture barrier underlayment, and full upgrade flexibility.',
+    'Step up from our Economy Utility (horizontal metal) to vertical-rib 40-year metal panels, taller 7\' 9" walls, a heavier 3/4" T&G subfloor, ridge vent with moisture barrier underlayment, and full upgrade flexibility.',
   featureImage: '/images/brochure/model-metal-utility.png',
-  featureImageAlt: 'Summit Metal Utility - Tall Walls and 40-Year Metal Panels',
+  featureImageAlt: 'Summit Metal Utility - Vertical Metal Ribs and 7\' 9" Walls',
   featureBadge: '40-Year Metal Series',
   featuresCardTitle: 'Metal Utility Features',
   features: [
+    'Vertical-Rib 40-Year Metal Roofing & Siding',
     'Double 36" Doors (8\' wide features Single 48" Door)',
     '7\' 9" (93") Wall Height',
     '3/4" T&G Subfloor',
@@ -114,7 +111,7 @@ export const metalUtilityDefaults: ProductPageContent = {
   // === IMPORTANT NOTES ===
   showImportantNote: true,
   importantNote:
-    '*Free delivery within 50 miles. Metal Utility is built with 40-year metal panels in 21 colors. Prices subject to change without notice.',
+    '*Free delivery within 50 miles. Metal Utility is built with vertical-rib 40-year metal panels in 21 colors. Prices subject to change without notice.',
 
   // === CTA SECTION ===
   ctaHeading: 'Ready to Build Your Metal Utility?',

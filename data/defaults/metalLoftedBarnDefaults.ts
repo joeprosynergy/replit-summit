@@ -31,7 +31,7 @@ export const metalLoftedBarnDefaults: ProductPageContent = {
   // === META & SEO ===
   metaTitle: 'Metal Lofted Barn | Summit Portable Buildings',
   metaDescription:
-    'Summit Metal Building Series Lofted Barn combines overhead loft storage with durable 40-year metal panels, 6\' 7.5" walls, 3/4" T&G subfloor, 24" O.C. studs & rafters, ridge vent & moisture barrier, and 5-year craftsmanship + 40-year metal warranties. Free delivery within 50 miles.',
+    'Summit Metal Building Series Lofted Barn combines overhead loft storage with durable vertical-rib 40-year metal panels, 6\' 7.5" walls, 3/4" T&G subfloor, 24" O.C. studs & rafters, ridge vent & moisture barrier, and 5-year craftsmanship + 40-year metal warranties. Free delivery within 50 miles.',
   canonicalUrl: 'https://www.summitbuildings.com/styles/metal-lofted-barn',
 
   // === HERO SECTION ===
@@ -39,7 +39,7 @@ export const metalLoftedBarnDefaults: ProductPageContent = {
   titleHighlight: 'METAL LOFTED BARN',
   titlePosition: 'before',
   description:
-    'Maximize storage capacity with classic gambrel barn styling and low-maintenance 40-year metal roofing and siding. Includes overhead storage loft(s), 6\' 7.5" walls, and a sturdy 3/4" T&G subfloor.',
+    'Maximize storage capacity with classic gambrel barn styling and low-maintenance vertical-rib 40-year metal roofing and siding. Includes overhead storage loft(s), 6\' 7.5" walls, and a sturdy 3/4" T&G subfloor.',
   secondaryDescription:
     'Built with 24" O.C. wall studs and rafters, ridge vent and moisture barrier underlayment, and protected by our 5-Year Craftsmanship and 40-Year Metal Material Warranties.',
   heroImage: '/images/brochure/model-metal-lofted-barn.png',
@@ -53,10 +53,10 @@ export const metalLoftedBarnDefaults: ProductPageContent = {
 
   // === GALLERY SECTION ===
   galleryImages: [
-    { src: '/images/brochure/model-metal-lofted-barn.png', alt: 'Summit Metal Lofted Barn - Charcoal and Ash Gray 40-year metal panels' },
-    { src: cloudinaryImages.economyShed3, alt: 'Summit Metal Lofted Barn - Brown metal siding with light roof' },
-    { src: cloudinaryImages.economyShed4, alt: 'Summit Metal Lofted Barn - Light gray with white trim' },
-    { src: cloudinaryImages.loftedBarn1, alt: 'Summit Metal Lofted Barn - Black metal with white trim' },
+    { src: '/images/brochure/model-metal-lofted-barn.png', alt: 'Summit Metal Lofted Barn - Charcoal and Ash Gray vertical-rib 40-year metal panels' },
+    { src: cloudinaryImages.loftedBarn1, alt: 'Summit Metal Lofted Barn - Black vertical-rib metal with white trim' },
+    { src: cloudinaryImages.loftedBarn2, alt: 'Summit Metal Lofted Barn - Light stone vertical-rib metal with white trim' },
+    { src: cloudinaryImages.loftedBarn4, alt: 'Summit Metal Lofted Barn - Charcoal vertical-rib metal with tan trim' },
   ],
 
   // === FEATURES SECTION ===
@@ -113,7 +113,7 @@ export const metalLoftedBarnDefaults: ProductPageContent = {
   // === IMPORTANT NOTES ===
   showImportantNote: true,
   importantNote:
-    '*Free delivery within 50 miles. Metal Lofted Barn is built with 40-year metal panels in 21 colors. Prices subject to change without notice.',
+    '*Free delivery within 50 miles. Metal Lofted Barn is built with vertical-rib 40-year metal panels in 21 colors. Prices subject to change without notice.',
 
   // === CTA SECTION ===
   ctaHeading: 'Ready to Build Your Metal Lofted Barn?',

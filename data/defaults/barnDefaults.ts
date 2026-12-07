@@ -126,7 +126,7 @@ export const barnDefaults: BarnContent = {
       wallHeight: '5\'',
       sizes: 'Multiple configurations',
       features: [
-        'Metal siding',
+        'Horizontal metal siding',
         '2 lofts & ladder included',
         '40-year metal roof',
       ],
