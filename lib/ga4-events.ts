@@ -19,7 +19,8 @@ export type FormSubmissionType =
   | 'contact'
   | 'shed_move'
   | 'quick_quote'
-  | 'buyers_guide';
+  | 'buyers_guide'
+  | 'catalog_download';
 
 /**
  * Push a native `gtag`-format JS `Arguments` object onto `window.dataLayer`

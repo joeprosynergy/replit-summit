@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CatalogPopup from "@/components/CatalogPopup";
 import { fetchNavigationConfig } from "@/lib/supabase/server";
 
 export default async function PublicLayout({
@@ -23,6 +24,7 @@ export default async function PublicLayout({
       />
       <main>{children}</main>
       <Footer serverConfig={navConfig?.footerConfig ?? null} />
+      <CatalogPopup />
     </>
   );
 }
