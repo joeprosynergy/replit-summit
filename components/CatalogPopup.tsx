@@ -33,9 +33,7 @@ const SUMMIT_AI_WEBHOOK_URL = process.env.NEXT_PUBLIC_SUMMIT_AI_URL
   : "https://summit-ai-nextjs.vercel.app/api/webhook/website-form";
 
 const ACCESS_STORAGE_KEY = "summitCatalogAccess";
-const DISMISSED_STORAGE_KEY = "summitCatalogPopupDismissedAt";
 const DISMISSED_SESSION_KEY = "summitCatalogPopupDismissedSession";
-const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const HOMEPAGE_AUTO_OPEN_DELAY_MS = 1_500;
 const EXIT_INTENT_MIN_TIME_MS = 3_000;
 
@@ -237,16 +235,6 @@ export function CatalogPopup() {
     try {
       if (localStorage.getItem(ACCESS_STORAGE_KEY) === "true") return false;
       if (sessionStorage.getItem(DISMISSED_SESSION_KEY) === "true") return false;
-      const dismissedRaw = localStorage.getItem(DISMISSED_STORAGE_KEY);
-      if (dismissedRaw) {
-        const dismissedAt = Number(dismissedRaw);
-        if (
-          Number.isFinite(dismissedAt) &&
-          Date.now() - dismissedAt < DISMISS_COOLDOWN_MS
-        ) {
-          return false;
-        }
-      }
     } catch {
       return false;
     }
@@ -298,7 +286,6 @@ export function CatalogPopup() {
       if (!hasAccess) {
         try {
           sessionStorage.setItem(DISMISSED_SESSION_KEY, "true");
-          localStorage.setItem(DISMISSED_STORAGE_KEY, String(Date.now()));
         } catch {
           // ignore storage errors
         }
