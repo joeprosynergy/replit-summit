@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import { BookOpen, CheckCircle2, Download, ExternalLink } from "lucide-react";
+import { BookOpen, CheckCircle2, Download, ExternalLink, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,13 +34,21 @@ const SUMMIT_AI_WEBHOOK_URL = process.env.NEXT_PUBLIC_SUMMIT_AI_URL
 
 const ACCESS_STORAGE_KEY = "summitCatalogAccess";
 const DISMISSED_STORAGE_KEY = "summitCatalogPopupDismissedAt";
+const DISMISSED_SESSION_KEY = "summitCatalogPopupDismissedSession";
 const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
-const AUTO_OPEN_DELAY_MS = 12_000;
+const HOMEPAGE_AUTO_OPEN_DELAY_MS = 1_500;
 const EXIT_INTENT_MIN_TIME_MS = 3_000;
 
 const CATALOG_PDF_URL = "/downloads/summit-product-catalog.pdf";
 const CATALOG_DOWNLOAD_FILENAME = "Summit-Portable-Buildings-Catalog.pdf";
 const CATALOG_COVER_URL = "/images/catalog-cover.jpg";
+const ESTIMATED_CATALOG_BYTES = 6_920_000; // ~6.6 MB fallback when Content-Length is omitted
+
+type DownloadStatus = "idle" | "downloading" | "complete" | "error";
+
+function formatMegabytes(bytes: number): string {
+  return (bytes / (1024 * 1024)).toFixed(1);
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -51,9 +59,9 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function triggerPdfDownload() {
+function triggerDirectPdfDownload(href: string = CATALOG_PDF_URL) {
   const link = document.createElement("a");
-  link.href = CATALOG_PDF_URL;
+  link.href = href;
   link.download = CATALOG_DOWNLOAD_FILENAME;
   link.rel = "noopener noreferrer";
   document.body.appendChild(link);
@@ -61,12 +69,22 @@ function triggerPdfDownload() {
   document.body.removeChild(link);
 }
 
+function saveBlobAsFile(blob: Blob) {
+  const objectUrl = URL.createObjectURL(blob);
+  triggerDirectPdfDownload(objectUrl);
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 15_000);
+}
+
 export function CatalogPopup() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [hasAccess, setHasAccess] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [showFloatingButton, setShowFloatingButton] = useState(false);
+  const [justMinimized, setJustMinimized] = useState(false);
+  const [downloadStatus, setDownloadStatus] = useState<DownloadStatus>("idle");
+  const [downloadProgress, setDownloadProgress] = useState(0);
+  const [downloadedBytes, setDownloadedBytes] = useState(0);
+  const [totalBytes, setTotalBytes] = useState(ESTIMATED_CATALOG_BYTES);
   const [formData, setFormData] = useState<CatalogFormData>({
     name: "",
     phone: "",
@@ -81,7 +99,13 @@ export function CatalogPopup() {
   const landingUrlRef = useRef("");
   const hasAutoTriggeredRef = useRef(false);
   const mountedAtRef = useRef<number>(Date.now());
+  const cachedPdfBlobRef = useRef<Blob | null>(null);
+  const downloadInFlightRef = useRef(false);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const minimizeTimerRef = useRef<number | null>(null);
   const { toast } = useToast();
+
+  const isHomepage = pathname === "/";
 
   // Routes where auto-popup should stay quiet (buyers-guide has its own modal; admin is internal)
   const isSuppressedRoute =
@@ -89,6 +113,107 @@ export function CatalogPopup() {
     pathname.startsWith("/admin") ||
     pathname.startsWith("/buyers-guide") ||
     pathname.startsWith("/3d-configurator");
+
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort();
+      if (minimizeTimerRef.current) {
+        window.clearTimeout(minimizeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const startCatalogDownload = useCallback(async () => {
+    if (downloadInFlightRef.current) return;
+
+    // Instant re-download if already fetched this session
+    if (cachedPdfBlobRef.current) {
+      setTotalBytes(cachedPdfBlobRef.current.size);
+      setDownloadedBytes(cachedPdfBlobRef.current.size);
+      setDownloadProgress(100);
+      setDownloadStatus("complete");
+      saveBlobAsFile(cachedPdfBlobRef.current);
+      return;
+    }
+
+    downloadInFlightRef.current = true;
+    setDownloadStatus("downloading");
+    setDownloadProgress(0);
+    setDownloadedBytes(0);
+    setTotalBytes(ESTIMATED_CATALOG_BYTES);
+
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    try {
+      const response = await fetch(CATALOG_PDF_URL, {
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        throw new Error(`Catalog fetch failed (${response.status})`);
+      }
+
+      const contentLengthHeader = response.headers.get("content-length");
+      const parsedLength = contentLengthHeader ? Number(contentLengthHeader) : 0;
+      const expectedTotal =
+        Number.isFinite(parsedLength) && parsedLength > 0
+          ? parsedLength
+          : ESTIMATED_CATALOG_BYTES;
+      setTotalBytes(expectedTotal);
+
+      if (!response.body) {
+        const blob = await response.blob();
+        cachedPdfBlobRef.current = blob;
+        setDownloadedBytes(blob.size);
+        setTotalBytes(blob.size);
+        setDownloadProgress(100);
+        setDownloadStatus("complete");
+        saveBlobAsFile(blob);
+        return;
+      }
+
+      const reader = response.body.getReader();
+      const chunks: BlobPart[] = [];
+      let received = 0;
+      let lastUiUpdate = 0;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          chunks.push(value);
+          received += value.byteLength;
+
+          const now = Date.now();
+          if (now - lastUiUpdate >= 60) {
+            lastUiUpdate = now;
+            const denominator = Math.max(expectedTotal, received);
+            const pct = Math.min(99, Math.round((received / denominator) * 100));
+            setDownloadedBytes(received);
+            setDownloadProgress(pct);
+          }
+        }
+      }
+
+      const blob = new Blob(chunks, { type: "application/pdf" });
+      cachedPdfBlobRef.current = blob;
+      setDownloadedBytes(received || blob.size);
+      setTotalBytes(received || blob.size);
+      setDownloadProgress(100);
+      setDownloadStatus("complete");
+      saveBlobAsFile(blob);
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      console.error("Catalog streaming download failed, falling back:", error);
+      setDownloadStatus("error");
+      triggerDirectPdfDownload();
+    } finally {
+      downloadInFlightRef.current = false;
+      if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null;
+      }
+    }
+  }, []);
 
   useEffect(() => {
     landingUrlRef.current = window.location.href;
@@ -111,6 +236,7 @@ export function CatalogPopup() {
     if (isSuppressedRoute || hasAutoTriggeredRef.current) return false;
     try {
       if (localStorage.getItem(ACCESS_STORAGE_KEY) === "true") return false;
+      if (sessionStorage.getItem(DISMISSED_SESSION_KEY) === "true") return false;
       const dismissedRaw = localStorage.getItem(DISMISSED_STORAGE_KEY);
       if (dismissedRaw) {
         const dismissedAt = Number(dismissedRaw);
@@ -131,12 +257,15 @@ export function CatalogPopup() {
     if (isSuppressedRoute) return;
     mountedAtRef.current = Date.now();
 
-    const timer = window.setTimeout(() => {
-      if (shouldAutoOpen()) {
-        hasAutoTriggeredRef.current = true;
-        setIsOpen(true);
-      }
-    }, AUTO_OPEN_DELAY_MS);
+    let timer: number | undefined;
+    if (isHomepage) {
+      timer = window.setTimeout(() => {
+        if (shouldAutoOpen()) {
+          hasAutoTriggeredRef.current = true;
+          setIsOpen(true);
+        }
+      }, HOMEPAGE_AUTO_OPEN_DELAY_MS);
+    }
 
     const handleMouseLeave = (e: MouseEvent) => {
       if (e.clientY > 0) return;
@@ -150,19 +279,32 @@ export function CatalogPopup() {
     document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
-      window.clearTimeout(timer);
+      if (timer !== undefined) window.clearTimeout(timer);
       document.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [isSuppressedRoute, shouldAutoOpen]);
+  }, [isHomepage, isSuppressedRoute, shouldAutoOpen]);
 
   const handleOpenChange = (open: boolean) => {
     setIsOpen(open);
-    if (!open && !hasAccess) {
-      try {
-        localStorage.setItem(DISMISSED_STORAGE_KEY, String(Date.now()));
-      } catch {
-        // ignore storage errors
+    if (!open) {
+      setJustMinimized(true);
+      if (minimizeTimerRef.current) {
+        window.clearTimeout(minimizeTimerRef.current);
       }
+      minimizeTimerRef.current = window.setTimeout(() => {
+        setJustMinimized(false);
+      }, 2500);
+
+      if (!hasAccess) {
+        try {
+          sessionStorage.setItem(DISMISSED_SESSION_KEY, "true");
+          localStorage.setItem(DISMISSED_STORAGE_KEY, String(Date.now()));
+        } catch {
+          // ignore storage errors
+        }
+      }
+    } else {
+      setJustMinimized(false);
     }
   };
 
@@ -249,14 +391,18 @@ export function CatalogPopup() {
     `;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     // Honeypot check - silently succeed without sending webhooks
     if (honeypot) {
-      localStorage.setItem(ACCESS_STORAGE_KEY, "true");
+      try {
+        localStorage.setItem(ACCESS_STORAGE_KEY, "true");
+      } catch {
+        // ignore storage errors
+      }
       setHasAccess(true);
-      triggerPdfDownload();
+      void startCatalogDownload();
       return;
     }
 
@@ -269,8 +415,6 @@ export function CatalogPopup() {
       return;
     }
 
-    setIsSubmitting(true);
-
     const trimmed = {
       name: formData.name.trim(),
       phone: formData.phone.trim(),
@@ -278,6 +422,9 @@ export function CatalogPopup() {
       zipCode: formData.zipCode.trim(),
     };
     const nameParts = trimmed.name.split(/\s+/);
+    const submittedUrl = landingUrlRef.current || window.location.href;
+    const submittedAt = new Date().toISOString();
+    const htmlContent = generateHtmlContent(trimmed);
 
     // 1. GHL external-tracking via same-origin proxy
     trackFormSubmit({
@@ -300,81 +447,64 @@ export function CatalogPopup() {
         email: trimmed.email,
         zipCode: trimmed.zipCode,
         interest: "Product Catalog",
-        landing_url: landingUrlRef.current || window.location.href,
+        landing_url: submittedUrl,
         tracking: utmParams,
       },
       { keepalive: true }
     );
 
+    // 3. Summit AI + Zapier (GHL CRM) webhooks in background so PDF download starts immediately
+    const formPayload = new URLSearchParams();
+    formPayload.append("name", trimmed.name);
+    formPayload.append("phone", trimmed.phone);
+    formPayload.append("email", trimmed.email);
+    formPayload.append("zipCode", trimmed.zipCode);
+    formPayload.append("source", "Product Catalog");
+    formPayload.append("timestamp", submittedAt);
+    formPayload.append("page_submitted_from", submittedUrl);
+    formPayload.append("htmlContent", htmlContent);
+    Object.entries(utmParams).forEach(([key, val]) =>
+      formPayload.append(key, val)
+    );
+
+    const summitAiData = {
+      full_name: trimmed.name,
+      phone: trimmed.phone,
+      email: trimmed.email,
+      zip_code: trimmed.zipCode,
+      form_type: "catalog_download",
+      page_submitted_from: submittedUrl,
+      submitted_at: submittedAt,
+      html_content: htmlContent,
+      ...utmParams,
+    };
+
+    void fetch(SUMMIT_AI_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(summitAiData),
+      keepalive: true,
+    }).catch((error) => {
+      console.error("Summit AI catalog webhook error:", error);
+    });
+
+    void fetch(WEBHOOK_URL, {
+      method: "POST",
+      body: formPayload,
+      keepalive: true,
+    }).catch((error) => {
+      console.error("Zapier catalog webhook error:", error);
+    });
+
+    recordFormSubmission("catalog_download");
+
     try {
-      const formPayload = new URLSearchParams();
-      formPayload.append("name", trimmed.name);
-      formPayload.append("phone", trimmed.phone);
-      formPayload.append("email", trimmed.email);
-      formPayload.append("zipCode", trimmed.zipCode);
-      formPayload.append("source", "Product Catalog");
-      formPayload.append("timestamp", new Date().toISOString());
-      formPayload.append(
-        "page_submitted_from",
-        landingUrlRef.current || window.location.href
-      );
-      formPayload.append("htmlContent", generateHtmlContent(trimmed));
-      Object.entries(utmParams).forEach(([key, val]) =>
-        formPayload.append(key, val)
-      );
-
-      const summitAiData = {
-        full_name: trimmed.name,
-        phone: trimmed.phone,
-        email: trimmed.email,
-        zip_code: trimmed.zipCode,
-        form_type: "catalog_download",
-        page_submitted_from: landingUrlRef.current || window.location.href,
-        submitted_at: new Date().toISOString(),
-        html_content: generateHtmlContent(trimmed),
-        ...utmParams,
-      };
-
-      const [summitResult, zapierResult] = await Promise.allSettled([
-        fetch(SUMMIT_AI_WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(summitAiData),
-        }),
-        fetch(WEBHOOK_URL, {
-          method: "POST",
-          body: formPayload,
-        }),
-      ]);
-
-      const anySucceeded =
-        summitResult.status === "fulfilled" ||
-        zapierResult.status === "fulfilled";
-      if (!anySucceeded) {
-        throw new Error("Failed to submit catalog request");
-      }
-
-      recordFormSubmission("catalog_download");
-
       localStorage.setItem(ACCESS_STORAGE_KEY, "true");
-      setHasAccess(true);
-      triggerPdfDownload();
-
-      toast({
-        title: "Your catalog is downloading!",
-        description:
-          "If it didn't start automatically, use the Download button in the popup.",
-      });
-    } catch (error) {
-      console.error("Error submitting catalog form:", error);
-      toast({
-        title: "Submission Error",
-        description: "Could not submit your request. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
+    } catch {
+      // ignore storage errors
     }
+    setHasAccess(true);
+    void startCatalogDownload();
   };
 
   const handleInputChange = (field: keyof CatalogFormData, value: string) => {
@@ -395,10 +525,22 @@ export function CatalogPopup() {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Download our free product catalog"
-          className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-white shadow-lg ring-1 ring-white/15 transition-all hover:bg-navy-dark hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2"
+          className={cn(
+            "fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-white shadow-lg ring-1 ring-white/15 transition-all hover:bg-navy-dark hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 animate-in fade-in slide-in-from-bottom-2 duration-300",
+            justMinimized && "ring-2 ring-secondary ring-offset-2"
+          )}
         >
-          <BookOpen className="h-4 w-4 text-secondary" />
-          <span>Free Catalog</span>
+          {downloadStatus === "downloading" ? (
+            <>
+              <Loader2 className="h-4 w-4 text-secondary animate-spin" />
+              <span>Downloading… {downloadProgress}%</span>
+            </>
+          ) : (
+            <>
+              <BookOpen className="h-4 w-4 text-secondary" />
+              <span>Free Catalog</span>
+            </>
+          )}
         </button>
       )}
 
@@ -438,29 +580,84 @@ export function CatalogPopup() {
               {hasAccess ? (
                 <div className="space-y-4 py-4 text-center md:text-left">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-700 mx-auto md:mx-0">
-                    <CheckCircle2 className="h-6 w-6" />
+                    {downloadStatus === "downloading" ? (
+                      <Loader2 className="h-6 w-6 animate-spin text-navy" />
+                    ) : (
+                      <CheckCircle2 className="h-6 w-6" />
+                    )}
                   </div>
                   <DialogHeader>
                     <DialogTitle className="font-heading text-2xl text-navy">
-                      Your Catalog Is Ready
+                      {downloadStatus === "downloading"
+                        ? "Downloading Your Catalog…"
+                        : "Your Catalog Is Ready"}
                     </DialogTitle>
                     <DialogDescription className="text-sm text-muted-foreground">
-                      Thank you for your interest in Summit Portable Buildings.
-                      Download or view our full 20-page product catalog below.
+                      {downloadStatus === "downloading"
+                        ? "Your 20-page Summit Portable Buildings catalog is downloading now."
+                        : "Thank you for your interest in Summit Portable Buildings. Download or view our full 20-page product catalog below."}
                     </DialogDescription>
                   </DialogHeader>
-                  <div className="flex flex-col gap-2.5 pt-2">
+
+                  {downloadStatus === "downloading" && (
+                    <div className="space-y-1.5 rounded-md border bg-muted/40 p-3 text-left">
+                      <div className="flex items-center justify-between text-xs font-medium text-navy">
+                        <span>Downloading PDF…</span>
+                        <span>
+                          {downloadProgress}% ({formatMegabytes(downloadedBytes)}{" "}
+                          / {formatMegabytes(totalBytes)} MB)
+                        </span>
+                      </div>
+                      <div
+                        role="progressbar"
+                        aria-label="Catalog download progress"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={downloadProgress}
+                        className="h-2.5 w-full overflow-hidden rounded-full bg-navy/15"
+                      >
+                        <div
+                          className="h-full rounded-full bg-secondary transition-all duration-150 ease-out"
+                          style={{ width: `${Math.max(4, downloadProgress)}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {downloadStatus === "complete" && (
+                    <p className="rounded-md bg-green-50 border border-green-200 px-3 py-2 text-xs text-green-800 text-left">
+                      Download complete ({formatMegabytes(totalBytes)} MB) —
+                      check your downloads folder.
+                    </p>
+                  )}
+
+                  {downloadStatus === "error" && (
+                    <p className="rounded-md bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900 text-left">
+                      Your browser download was triggered directly. If it
+                      didn&apos;t start, use the direct link below.
+                    </p>
+                  )}
+
+                  <div className="flex flex-col gap-2.5 pt-1">
                     <Button
-                      asChild
+                      type="button"
+                      onClick={() => void startCatalogDownload()}
+                      disabled={downloadStatus === "downloading"}
                       className="w-full bg-secondary hover:bg-secondary/90 text-white font-semibold"
                     >
-                      <a
-                        href={CATALOG_PDF_URL}
-                        download={CATALOG_DOWNLOAD_FILENAME}
-                      >
-                        <Download className="mr-2 h-4 w-4" />
-                        Download Catalog PDF
-                      </a>
+                      {downloadStatus === "downloading" ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Downloading… {downloadProgress}%
+                        </>
+                      ) : (
+                        <>
+                          <Download className="mr-2 h-4 w-4" />
+                          {downloadStatus === "complete"
+                            ? "Download Catalog Again"
+                            : "Download Catalog PDF (6.6 MB)"}
+                        </>
+                      )}
                     </Button>
                     <Button asChild variant="outline" className="w-full">
                       <a
@@ -472,6 +669,13 @@ export function CatalogPopup() {
                         Open in New Tab
                       </a>
                     </Button>
+                    <a
+                      href={CATALOG_PDF_URL}
+                      download={CATALOG_DOWNLOAD_FILENAME}
+                      className="text-center text-xs text-muted-foreground underline underline-offset-2 hover:text-navy"
+                    >
+                      Direct PDF download link
+                    </a>
                   </div>
                 </div>
               ) : (
@@ -593,12 +797,9 @@ export function CatalogPopup() {
                     <Button
                       type="submit"
                       className="w-full bg-secondary hover:bg-secondary/90 text-white font-semibold mt-1"
-                      disabled={isSubmitting}
                     >
                       <Download className="mr-2 h-4 w-4" />
-                      {isSubmitting
-                        ? "Preparing Your Catalog..."
-                        : "Download Free Catalog (PDF)"}
+                      Download Free Catalog (PDF)
                     </Button>
 
                     <p className="text-[11px] text-center text-muted-foreground">
