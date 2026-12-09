@@ -2,13 +2,14 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import { BookOpen, CheckCircle2, Download, ExternalLink, Loader2 } from "lucide-react";
+import { BookOpen, CheckCircle2, Download, ExternalLink, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -101,6 +102,7 @@ export function CatalogPopup() {
   const downloadInFlightRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const minimizeTimerRef = useRef<number | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const { toast } = useToast();
 
   const isHomepage = pathname === "/";
@@ -295,20 +297,21 @@ export function CatalogPopup() {
     }
   };
 
-  const validateForm = (): boolean => {
+  const validateForm = (): keyof CatalogFormData | null => {
     const newErrors: Partial<Record<keyof CatalogFormData, string>> = {};
 
     if (!formData.name.trim()) {
       newErrors.name = "Name is required";
     }
 
+    const phoneDigits = formData.phone.replace(/\D/g, "");
+    const isValidUsPhone =
+      phoneDigits.length === 10 ||
+      (phoneDigits.length === 11 && phoneDigits.startsWith("1"));
+
     if (!formData.phone.trim()) {
       newErrors.phone = "Phone number is required";
-    } else if (
-      !/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/.test(
-        formData.phone.trim()
-      )
-    ) {
+    } else if (!isValidUsPhone) {
       newErrors.phone = "Please enter a valid 10-digit phone number";
     }
 
@@ -325,7 +328,13 @@ export function CatalogPopup() {
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    const fieldOrder: (keyof CatalogFormData)[] = [
+      "name",
+      "phone",
+      "zipCode",
+      "email",
+    ];
+    return fieldOrder.find((field) => Boolean(newErrors[field])) ?? null;
   };
 
   const generateHtmlContent = (data: CatalogFormData): string => {
@@ -393,7 +402,19 @@ export function CatalogPopup() {
       return;
     }
 
-    if (!validateForm()) {
+    const firstErrorField = validateForm();
+    if (firstErrorField) {
+      const fieldIdMap: Record<keyof CatalogFormData, string> = {
+        name: "catalog-name",
+        phone: "catalog-phone",
+        zipCode: "catalog-zip",
+        email: "catalog-email",
+      };
+      const el = document.getElementById(fieldIdMap[firstErrorField]);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.focus();
+      }
       toast({
         title: "Validation Error",
         description: "Please fill out all required fields correctly.",
@@ -491,6 +512,7 @@ export function CatalogPopup() {
       // ignore storage errors
     }
     setHasAccess(true);
+    scrollContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
     void startCatalogDownload();
   };
 
@@ -532,38 +554,56 @@ export function CatalogPopup() {
       )}
 
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-        <DialogContent className="p-0 overflow-hidden sm:max-w-[700px] border-0 shadow-2xl">
-          <div className="grid grid-cols-1 md:grid-cols-12">
-            {/* Left visual panel */}
-            <div className="md:col-span-5 bg-gradient-to-b from-navy to-navy-dark p-6 text-white flex flex-col items-center justify-center text-center">
-              <span className="inline-block rounded-full bg-secondary/20 border border-secondary/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white mb-4">
-                Free 20-Page Catalog
-              </span>
-              <div className="w-36 sm:w-44 md:w-48 rounded-md overflow-hidden shadow-xl ring-1 ring-white/20 mb-4 bg-white">
-                <img
-                  src={CATALOG_COVER_URL}
-                  alt="Summit Portable Buildings Product Catalog Cover"
-                  className="w-full h-auto block"
-                />
-              </div>
-              <ul className="text-left text-xs text-white/85 space-y-1.5 w-full max-w-[220px]">
-                <li className="flex items-start gap-2">
-                  <span className="text-secondary font-bold">•</span>
-                  <span>Sheds, Barns, Garages &amp; Cabins</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-secondary font-bold">•</span>
-                  <span>Specs, Sizing &amp; Construction Details</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-secondary font-bold">•</span>
-                  <span>Colors, Siding &amp; Upgrade Options</span>
-                </li>
-              </ul>
-            </div>
+        <DialogContent
+          hideCloseButton
+          className="p-0 w-[calc(100vw-1.5rem)] max-w-[700px] max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] flex flex-col overflow-hidden rounded-xl border-0 shadow-2xl gap-0"
+        >
+          {/* Always-visible pinned close button (>= 44x44px touch target) */}
+          <DialogClose
+            aria-label="Close catalog popup"
+            className="absolute right-2.5 top-2.5 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-navy shadow-md ring-1 ring-black/10 transition-colors hover:bg-white focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2"
+          >
+            <X className="h-5 w-5" />
+            <span className="sr-only">Close</span>
+          </DialogClose>
 
-            {/* Right form / unlocked panel */}
-            <div className="md:col-span-7 p-6 bg-background flex flex-col justify-center">
+          <div
+            ref={scrollContainerRef}
+            className="flex-1 min-h-0 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12">
+              {/* Left visual panel: compact banner on mobile, full card on md+ */}
+              <div className="md:col-span-5 bg-gradient-to-b from-navy to-navy-dark p-4 pr-16 md:p-6 text-white flex flex-row md:flex-col items-center md:justify-center gap-3.5 md:gap-0 text-left md:text-center">
+                <div className="w-16 sm:w-20 md:w-48 shrink-0 rounded-md overflow-hidden shadow-xl ring-1 ring-white/20 md:mb-4 md:order-2 bg-white">
+                  <img
+                    src={CATALOG_COVER_URL}
+                    alt="Summit Portable Buildings Product Catalog Cover"
+                    className="w-full h-auto block"
+                  />
+                </div>
+                <div className="min-w-0 flex-1 md:flex-none md:contents">
+                  <span className="inline-block rounded-full bg-secondary/20 border border-secondary/40 px-2.5 py-0.5 md:px-3 md:py-1 text-[10px] md:text-[11px] font-semibold uppercase tracking-wider text-white mb-1.5 md:mb-4 md:order-1">
+                    Free 20-Page Catalog
+                  </span>
+                  <ul className="text-left text-[11px] md:text-xs text-white/85 space-y-1 md:space-y-1.5 w-full md:max-w-[220px] md:order-3">
+                    <li className="flex items-start gap-1.5 md:gap-2">
+                      <span className="text-secondary font-bold">•</span>
+                      <span>Sheds, Barns, Garages &amp; Cabins</span>
+                    </li>
+                    <li className="flex items-start gap-1.5 md:gap-2">
+                      <span className="text-secondary font-bold">•</span>
+                      <span>Specs, Sizing &amp; Construction Details</span>
+                    </li>
+                    <li className="flex items-start gap-1.5 md:gap-2">
+                      <span className="text-secondary font-bold">•</span>
+                      <span>Colors, Siding &amp; Upgrade Options</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Right form / unlocked panel */}
+              <div className="md:col-span-7 p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-background flex flex-col justify-center">
               {hasAccess ? (
                 <div className="space-y-4 py-4 text-center md:text-left">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-700 mx-auto md:mx-0">
@@ -573,8 +613,8 @@ export function CatalogPopup() {
                       <CheckCircle2 className="h-6 w-6" />
                     )}
                   </div>
-                  <DialogHeader>
-                    <DialogTitle className="font-heading text-2xl text-navy">
+                  <DialogHeader className="md:pr-10">
+                    <DialogTitle className="font-heading text-xl sm:text-2xl text-navy">
                       {downloadStatus === "downloading"
                         ? "Downloading Your Catalog…"
                         : "Your Catalog Is Ready"}
@@ -667,8 +707,8 @@ export function CatalogPopup() {
                 </div>
               ) : (
                 <>
-                  <DialogHeader className="mb-4 pr-6">
-                    <DialogTitle className="font-heading text-2xl text-navy">
+                  <DialogHeader className="mb-3 sm:mb-4 md:pr-10 text-left">
+                    <DialogTitle className="font-heading text-xl sm:text-2xl text-navy">
                       Download Our Product Catalog
                     </DialogTitle>
                     <DialogDescription className="text-sm text-muted-foreground">
@@ -677,7 +717,7 @@ export function CatalogPopup() {
                     </DialogDescription>
                   </DialogHeader>
 
-                  <form onSubmit={handleSubmit} className="space-y-3">
+                  <form onSubmit={handleSubmit} noValidate className="space-y-3">
                     {/* Honeypot field */}
                     <div
                       className="absolute opacity-0 pointer-events-none h-0 overflow-hidden"
@@ -702,12 +742,16 @@ export function CatalogPopup() {
                       </Label>
                       <Input
                         id="catalog-name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={(e) =>
                           handleInputChange("name", e.target.value)
                         }
                         placeholder="John Doe"
-                        className={cn(errors.name && "border-destructive")}
+                        className={cn(
+                          "text-base sm:text-sm",
+                          errors.name && "border-destructive"
+                        )}
                       />
                       {errors.name && (
                         <p className="text-xs text-destructive">
@@ -724,12 +768,17 @@ export function CatalogPopup() {
                         <Input
                           id="catalog-phone"
                           type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
                           value={formData.phone}
                           onChange={(e) =>
                             handleInputChange("phone", e.target.value)
                           }
                           placeholder="(555) 123-4567"
-                          className={cn(errors.phone && "border-destructive")}
+                          className={cn(
+                            "text-base sm:text-sm",
+                            errors.phone && "border-destructive"
+                          )}
                         />
                         {errors.phone && (
                           <p className="text-xs text-destructive">
@@ -744,13 +793,18 @@ export function CatalogPopup() {
                         </Label>
                         <Input
                           id="catalog-zip"
+                          inputMode="numeric"
+                          autoComplete="postal-code"
                           value={formData.zipCode}
                           onChange={(e) =>
                             handleInputChange("zipCode", e.target.value)
                           }
                           placeholder="63640"
                           maxLength={10}
-                          className={cn(errors.zipCode && "border-destructive")}
+                          className={cn(
+                            "text-base sm:text-sm",
+                            errors.zipCode && "border-destructive"
+                          )}
                         />
                         {errors.zipCode && (
                           <p className="text-xs text-destructive">
@@ -767,12 +821,17 @@ export function CatalogPopup() {
                       <Input
                         id="catalog-email"
                         type="email"
+                        inputMode="email"
+                        autoComplete="email"
                         value={formData.email}
                         onChange={(e) =>
                           handleInputChange("email", e.target.value)
                         }
                         placeholder="john@example.com"
-                        className={cn(errors.email && "border-destructive")}
+                        className={cn(
+                          "text-base sm:text-sm",
+                          errors.email && "border-destructive"
+                        )}
                       />
                       {errors.email && (
                         <p className="text-xs text-destructive">
@@ -783,7 +842,7 @@ export function CatalogPopup() {
 
                     <Button
                       type="submit"
-                      className="w-full bg-secondary hover:bg-secondary/90 text-white font-semibold mt-1"
+                      className="w-full min-h-[44px] bg-secondary hover:bg-secondary/90 text-white font-semibold mt-1"
                     >
                       <Download className="mr-2 h-4 w-4" />
                       Download Free Catalog (PDF)
@@ -796,6 +855,7 @@ export function CatalogPopup() {
                   </form>
                 </>
               )}
+              </div>
             </div>
           </div>
         </DialogContent>
