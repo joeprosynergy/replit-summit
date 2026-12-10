@@ -7,14 +7,13 @@
  */
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { withStylesFromParam } from "@/shared/productStyleRoutes";
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableLink from '@/components/admin/InlineEditableLink';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
-import MountainBand from '@/components/MountainBand';
 import { stylesModernDefaults, StylesModernContent, OptionItem } from '@/data/defaults/stylesModernDefaults';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
 import { getCatalogTileImage } from '@/lib/catalogImages';
@@ -56,64 +55,30 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
 
         return (
           <main>
-            {/* Daylight Brochure Hero */}
-            <section className="hero-daylight py-6 md:py-8 border-b border-rule">
-              <div className="container-custom text-center max-w-3xl mx-auto">
-                {isEditMode ? (
-                  <InlineEditable
-                    value={content.heroTagline}
-                    fieldName="heroTagline"
-                    onChange={(v) => updateField('heroTagline', v)}
-                    isEditMode={isEditMode}
-                    className="eyebrow mb-1.5 inline-block"
-                    as="span"
-                  />
-                ) : (
-                  <Link
-                    href="/styles"
-                    className="eyebrow mb-1.5 inline-flex items-center gap-1.5 hover:text-navy transition-colors"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    {content.heroTagline.replace(/^←\s*/, '')}
-                  </Link>
-                )}
+            {/* Compact Breadcrumb + Title Bar */}
+            <section className="bg-paper border-b border-rule py-3.5 md:py-4">
+              <div className="container-custom flex flex-col gap-1">
+                <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-[0.08em] text-ink-muted">
+                  <Link href="/" className="hover:text-rust transition-colors">Home</Link>
+                  <ChevronRight className="w-3.5 h-3.5 text-ink-muted/60" />
+                  <Link href="/styles" className="hover:text-rust transition-colors">Building Styles</Link>
+                  <ChevronRight className="w-3.5 h-3.5 text-ink-muted/60" />
+                  <span className="text-navy">Modern</span>
+                </nav>
                 <InlineEditable
                   value={content.heroHeading}
                   fieldName="heroHeading"
                   onChange={(v) => updateField('heroHeading', v)}
                   isEditMode={isEditMode}
-                  className="display-title text-3xl md:text-4xl lg:text-[42px]"
+                  className="display-title text-2xl md:text-3xl"
                   as="h1"
-                />
-                <div className="rust-rule-centered !my-3" />
-                <InlineEditable
-                  value={content.heroSubheading}
-                  fieldName="heroSubheading"
-                  onChange={(v) => updateField('heroSubheading', v)}
-                  isEditMode={isEditMode}
-                  className="text-base md:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto"
-                  as="p"
                 />
               </div>
             </section>
 
-            <MountainBand />
-
             {/* Featured Modern Shed Option */}
-            <section className="pt-7 md:pt-9 pb-14 md:pb-16 bg-white">
+            <section className="pt-6 md:pt-8 pb-14 bg-white">
               <div className="container-custom">
-                <div className="text-center max-w-2xl mx-auto mb-6">
-                  <p className="eyebrow mb-1.5">Single-Slope Architecture</p>
-                  <InlineEditable
-                    value={content.sectionTitle}
-                    fieldName="sectionTitle"
-                    onChange={(v) => updateField('sectionTitle', v)}
-                    isEditMode={isEditMode}
-                    className="display-title text-2xl md:text-3xl"
-                    as="h2"
-                  />
-                  <div className="rust-rule-centered !my-2.5 !mb-0" />
-                </div>
 
                 <div className={optionsToRender.length === 1 ? "max-w-4xl mx-auto" : "grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto"}>
                   {optionsToRender.map((option) => {

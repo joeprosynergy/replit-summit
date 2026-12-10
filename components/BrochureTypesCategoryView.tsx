@@ -2,12 +2,11 @@
 
 import { useEffect } from 'react';
 import Link from "next/link";
-import { ArrowRight, Check, Plus, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Plus, X } from 'lucide-react';
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
-import MountainBand from '@/components/MountainBand';
 import { mergeCategoryInitialContent } from '@/lib/seo-overrides';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
 import { getCatalogTileImage } from '@/lib/catalogImages';
@@ -131,21 +130,30 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
 
         return (
           <main>
-            {/* Daylight Brochure Quick-Nav Hero */}
-            <section className="hero-daylight py-6 md:py-8 border-b border-rule">
+            {/* Compact Breadcrumb + Title Bar */}
+            <section className="bg-paper border-b border-rule py-3.5 md:py-4">
+              <div className="container-custom flex flex-col gap-1">
+                <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-[0.08em] text-ink-muted">
+                  <Link href="/" className="hover:text-rust transition-colors">Home</Link>
+                  <ChevronRight className="w-3.5 h-3.5 text-ink-muted/60" />
+                  <Link href="/types" className="hover:text-rust transition-colors">Building Types</Link>
+                  <ChevronRight className="w-3.5 h-3.5 text-ink-muted/60" />
+                  <span className="text-navy">{content.quickNavTitle}</span>
+                </nav>
+                <InlineEditable
+                  value={content.quickNavTitle}
+                  fieldName="quickNavTitle"
+                  onChange={(v) => updateField('quickNavTitle' as keyof T, v as any)}
+                  isEditMode={isEditMode}
+                  className="display-title text-2xl md:text-3xl"
+                  as="h1"
+                />
+              </div>
+            </section>
+
+            {/* Quick-Nav Building Cards */}
+            <section className="py-6 md:py-7 bg-white border-b border-rule">
               <div className="container-custom">
-                <div className="text-center max-w-3xl mx-auto mb-5">
-                  <p className="eyebrow mb-1.5">{eyebrow}</p>
-                  <InlineEditable
-                    value={content.quickNavTitle}
-                    fieldName="quickNavTitle"
-                    onChange={(v) => updateField('quickNavTitle' as keyof T, v as any)}
-                    isEditMode={isEditMode}
-                    className="display-title text-3xl md:text-4xl lg:text-[42px]"
-                    as="h1"
-                  />
-                  <div className="rust-rule-centered !my-2.5 !mb-0" />
-                </div>
 
                 <div
                   className={`grid gap-5 mx-auto ${
@@ -220,8 +228,6 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                 </div>
               </div>
             </section>
-
-            <MountainBand />
 
             {/* Models Detail Sections */}
             {content.models.map((model, index) => {

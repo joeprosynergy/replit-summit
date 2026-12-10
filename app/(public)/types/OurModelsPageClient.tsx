@@ -6,13 +6,12 @@
  */
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableLink from '@/components/admin/InlineEditableLink';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
-import MountainBand from '@/components/MountainBand';
 import { ourModelsDefaults, OurModelsContent, CategoryItem, ModelItem } from '@/data/defaults/ourModelsDefaults';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
 import { getCatalogTileImage } from '@/lib/catalogImages';
@@ -44,65 +43,49 @@ export default function OurModelsPageClient({ initialContent }: { initialContent
 
         return (
           <main>
-            {/* Daylight Brochure Hero */}
-            <section className="hero-daylight py-6 md:py-8 border-b border-rule">
-              <div className="container-custom text-center max-w-3xl mx-auto">
-                <InlineEditable
-                  value={content.heroTagline}
-                  fieldName="heroTagline"
-                  onChange={(v) => updateField('heroTagline', v)}
-                  isEditMode={isEditMode}
-                  className="eyebrow mb-1.5"
-                  as="p"
-                />
+            {/* Compact Breadcrumb + Title Bar */}
+            <section className="bg-paper border-b border-rule py-3.5 md:py-4">
+              <div className="container-custom flex flex-col gap-1">
+                <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-[0.08em] text-ink-muted">
+                  <Link href="/" className="hover:text-rust transition-colors">Home</Link>
+                  <ChevronRight className="w-3.5 h-3.5 text-ink-muted/60" />
+                  <span className="text-navy">Building Types</span>
+                </nav>
                 <InlineEditable
                   value={content.heroHeading}
                   fieldName="heroHeading"
                   onChange={(v) => updateField('heroHeading', v)}
                   isEditMode={isEditMode}
-                  className="display-title text-3xl md:text-4xl lg:text-[42px]"
+                  className="display-title text-2xl md:text-3xl"
                   as="h1"
-                />
-                <div className="rust-rule-centered !my-3" />
-                <InlineEditable
-                  value={content.heroSubheading}
-                  fieldName="heroSubheading"
-                  onChange={(v) => updateField('heroSubheading', v)}
-                  isEditMode={isEditMode}
-                  className="text-base md:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto"
-                  as="p"
                 />
               </div>
             </section>
-
-            <MountainBand />
 
             {/* Categories */}
             {content.categories.map((category, categoryIndex) => (
               <section
                 key={category.id}
-                className={`${categoryIndex === 0 ? 'pt-7 md:pt-9 pb-14 md:pb-16' : 'section-padding'} border-t border-rule ${
+                className={`${categoryIndex === 0 ? 'pt-6 md:pt-8 pb-14' : 'py-12 md:py-14'} ${categoryIndex > 0 ? 'border-t border-rule' : ''} ${
                   categoryIndex % 2 === 1 ? 'section-sky' : 'bg-white'
                 }`}
               >
                 <div className="container-custom">
-                  <div className={`text-center max-w-2xl mx-auto ${categoryIndex === 0 ? 'mb-6' : 'mb-10'}`}>
-                    <p className="eyebrow mb-1.5">Building Category</p>
+                  <div className="max-w-5xl mx-auto mb-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 border-b border-rule pb-3">
                     <InlineEditable
                       value={category.name}
                       fieldName={`category-${category.id}-name`}
                       onChange={(v) => updateCategory(categoryIndex, 'name', v)}
                       isEditMode={isEditMode}
-                      className="display-title text-2xl md:text-3xl"
+                      className="display-title text-xl md:text-2xl"
                       as="h2"
                     />
-                    <div className="rust-rule-centered !my-2.5" />
                     <InlineEditable
                       value={category.description}
                       fieldName={`category-${category.id}-description`}
                       onChange={(v) => updateCategory(categoryIndex, 'description', v)}
                       isEditMode={isEditMode}
-                      className="text-ink-muted text-base leading-relaxed"
+                      className="text-ink-muted text-sm leading-snug max-w-xl"
                       as="p"
                     />
                   </div>
