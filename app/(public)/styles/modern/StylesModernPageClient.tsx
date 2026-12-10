@@ -17,6 +17,7 @@ import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
 import MountainBand from '@/components/MountainBand';
 import { stylesModernDefaults, StylesModernContent, OptionItem } from '@/data/defaults/stylesModernDefaults';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
+import { getCatalogTileImage } from '@/lib/catalogImages';
 
 function isGarageOption(option: OptionItem): boolean {
   const id = (option.id || '').toLowerCase();
@@ -116,7 +117,10 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
 
                 <div className={optionsToRender.length === 1 ? "max-w-4xl mx-auto" : "grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto"}>
                   {optionsToRender.map((option) => {
-                    const imgSrc = sanitizeImageSrc(option.image, '/assets/modern-shed-1.jpg');
+                    const imgSrc = getCatalogTileImage(
+                      { id: 'modern-shed', link: option.link, name: option.name },
+                      sanitizeImageSrc(option.image, '/images/redesign/style-modern.jpg')
+                    );
                     const isSingle = optionsToRender.length === 1;
 
                     return (

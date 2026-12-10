@@ -18,6 +18,7 @@ import {
   UPGRADE_CATEGORY_LINEART,
 } from '@/data/brochureVisuals';
 import { filterValidGalleryImages } from '@/lib/resolveImageSrc';
+import { getCatalogHeroImage } from '@/lib/catalogImages';
 
 interface CabinViewProps {
   content: CabinContent;
@@ -39,7 +40,7 @@ export function CabinView({ content }: CabinViewProps) {
             description={content.description}
             secondaryDescription={content.secondaryDescription}
             subtitle={content.subtitle}
-            image={content.heroImage}
+            image={getCatalogHeroImage('cabin', content.heroImage)}
             imageAlt={content.heroImageAlt}
             isEditMode={false}
             onUpdateField={() => {}}

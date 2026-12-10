@@ -16,6 +16,7 @@ import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
 import MountainBand from '@/components/MountainBand';
 import { stylesUtilityDefaults, StylesUtilityContent, OptionItem } from '@/data/defaults/stylesUtilityDefaults';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
+import { getCatalogTileImage } from '@/lib/catalogImages';
 
 export default function StylesUtilityPageClient({ initialContent }: { initialContent: any }) {
   const renderOptionCard = (
@@ -27,8 +28,11 @@ export default function StylesUtilityPageClient({ initialContent }: { initialCon
     fieldName: 'storageOptions' | 'cabinOptions' | 'garageOptions'
   ) => {
     const defaultList = stylesUtilityDefaults[fieldName] || [];
-    const fallbackImg = defaultList[index]?.image || '/images/redesign/style-utility.jpg';
-    const imgSrc = sanitizeImageSrc(option.image, fallbackImg);
+    const fallbackImg = defaultList[index]?.image || '/images/redesign/catalog-budget-pro-utility.jpg';
+    const imgSrc = getCatalogTileImage(
+      { id: option.id, link: option.link, name: option.name },
+      sanitizeImageSrc(option.image, fallbackImg)
+    );
 
     const updateOption = (field: keyof OptionItem, value: string | boolean | string[]) => {
       const options = [...(content[fieldName] as OptionItem[])];
@@ -292,8 +296,11 @@ export default function StylesUtilityPageClient({ initialContent }: { initialCon
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-5 max-w-5xl mx-auto">
                 {content.otherStyles.map((style, index) => {
-                  const fallbackImg = stylesUtilityDefaults.otherStyles[index]?.image || '/images/redesign/style-barn.jpg';
-                  const imgSrc = sanitizeImageSrc(style.image, fallbackImg);
+                  const fallbackImg = stylesUtilityDefaults.otherStyles[index]?.image || '/images/redesign/catalog-pro-lofted-barn.jpg';
+                  const imgSrc = getCatalogTileImage(
+                    { id: style.id, link: style.link, name: style.name },
+                    sanitizeImageSrc(style.image, fallbackImg)
+                  );
 
                   return (
                     <div

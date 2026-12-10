@@ -14,6 +14,7 @@ import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { useBackPath } from '@/hooks/useBackPath';
 import { EconomyShedContent } from '@/data/defaults/economyShedDefaults';
 import { filterValidGalleryImages, sanitizeImageSrc } from '@/lib/resolveImageSrc';
+import { getCatalogHeroImage } from '@/lib/catalogImages';
 
 interface EconomyShedViewProps {
   content: EconomyShedContent;
@@ -76,7 +77,7 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
             titlePosition="before"
             description={content.description}
             subtitle={content.subtitle}
-            image={content.heroImage}
+            image={getCatalogHeroImage('economy-shed', content.heroImage)}
             imageAlt={content.heroImageAlt}
             isEditMode={false}
             onUpdateField={() => {}}

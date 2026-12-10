@@ -24,6 +24,7 @@ import {
   UPGRADE_CATEGORY_LINEART,
 } from '@/data/brochureVisuals';
 import { filterValidGalleryImages, sanitizeImageSrc } from '@/lib/resolveImageSrc';
+import { getCatalogHeroImage } from '@/lib/catalogImages';
 
 const WEB_ONLY_SLUGS = new Set(['modern-shed', 'greenhouse']);
 const BUDGET_PRO_SLUGS = new Set(['budget-pro-utility', 'budget-pro-lofted-barn']);
@@ -108,7 +109,7 @@ export function ProductPageView({ content, config }: ProductPageViewProps) {
             description={content.description}
             secondaryDescription={content.secondaryDescription}
             subtitle={content.subtitle}
-            image={content.heroImage}
+            image={getCatalogHeroImage(config.slug, content.heroImage)}
             imageAlt={content.heroImageAlt}
             warrantyLabel={BUDGET_PRO_SLUGS.has(config.slug) ? '2-Year Warranty' : '5-Year Warranty'}
             isEditMode={false}

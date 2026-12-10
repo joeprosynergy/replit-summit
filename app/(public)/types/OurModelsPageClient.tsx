@@ -15,6 +15,7 @@ import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
 import MountainBand from '@/components/MountainBand';
 import { ourModelsDefaults, OurModelsContent, CategoryItem, ModelItem } from '@/data/defaults/ourModelsDefaults';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
+import { getCatalogTileImage } from '@/lib/catalogImages';
 
 export default function OurModelsPageClient({ initialContent }: { initialContent: any }) {
   return (
@@ -119,7 +120,10 @@ export default function OurModelsPageClient({ initialContent }: { initialContent
                       const fallbackImg =
                         ourModelsDefaults.categories[categoryIndex]?.models[modelIndex]?.image ||
                         '/images/redesign/style-utility.jpg';
-                      const imgSrc = sanitizeImageSrc(model.image, fallbackImg);
+                      const imgSrc = getCatalogTileImage(
+                        { link: model.link, name: model.name },
+                        sanitizeImageSrc(model.image, fallbackImg)
+                      );
 
                       return (
                         <div

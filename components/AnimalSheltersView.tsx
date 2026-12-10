@@ -13,6 +13,7 @@ import { Check, ArrowRight } from 'lucide-react';
 import ProductHero from '@/components/ProductHero';
 import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { AnimalSheltersContent } from '@/data/defaults/animalSheltersDefaults';
+import { getCatalogHeroImage } from '@/lib/catalogImages';
 
 interface AnimalSheltersViewProps {
   content: AnimalSheltersContent;
@@ -45,7 +46,7 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
             titleHighlight={content.titleHighlight || 'SHELTERS'}
             description={content.description}
             subtitle={content.subtitle}
-            image={content.heroImage}
+            image={getCatalogHeroImage('animal-shelters', content.heroImage)}
             imageAlt={content.heroImageAlt}
             isEditMode={false}
             onUpdateField={() => {}}

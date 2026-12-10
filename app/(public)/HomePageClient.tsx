@@ -8,6 +8,7 @@
 
 import React from 'react';
 import Link from "next/link";
+import { getCatalogTileImage } from '@/lib/catalogImages';
 import {
   ArrowRight,
   ChevronRight,
@@ -721,7 +722,7 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                     >
                       <div className="aspect-[4/3] overflow-hidden rounded-[8px] bg-white border border-rule">
                         <InlineEditableImage
-                          src={style.image}
+                          src={getCatalogTileImage({ id: style.id, link: style.link, name: style.name }, style.image)}
                           alt={`${style.name} storage building style - Summit Portable Buildings`}
                           onImageChange={(url) => {
                             const updated = [...editableContent.productsStyles];

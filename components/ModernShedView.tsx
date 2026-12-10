@@ -14,6 +14,7 @@ import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { useBackPath } from '@/hooks/useBackPath';
 import { ModernShedContent, WhyReason } from '@/data/defaults/modernShedDefaults';
 import { filterValidGalleryImages } from '@/lib/resolveImageSrc';
+import { getCatalogHeroImage } from '@/lib/catalogImages';
 
 // Icon mapping for "Why" reasons
 const WhyIcon = ({ type }: { type: WhyReason['iconType'] }) => {
@@ -49,7 +50,7 @@ export function ModernShedView({ content }: ModernShedViewProps) {
           title={content.title || 'MODERN'}
           titleHighlight={content.titleHighlight || 'SHED'}
           description={content.description}
-          image={content.heroImage}
+          image={getCatalogHeroImage('modern-shed', content.heroImage)}
           imageAlt={content.heroImageAlt}
           isEditMode={false}
           onUpdateField={() => {}}

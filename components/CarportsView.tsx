@@ -13,6 +13,7 @@ import ProductHero from '@/components/ProductHero';
 import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { useBackPath } from '@/hooks/useBackPath';
 import { CarportsContent, CarportProduct } from '@/data/defaults/carportsDefaults';
+import { getCatalogHeroImage } from '@/lib/catalogImages';
 
 // Product section component
 function ProductSection({ product, reversed = false }: { product: CarportProduct; reversed?: boolean }) {
@@ -77,7 +78,7 @@ export function CarportsView({ content }: CarportsViewProps) {
             title={content.title}
             titleHighlight={content.titleHighlight}
             description={content.description}
-            image={content.heroImage}
+            image={getCatalogHeroImage('carports', content.heroImage)}
             imageAlt={content.heroImageAlt}
             isEditMode={false}
             onUpdateField={() => {}}

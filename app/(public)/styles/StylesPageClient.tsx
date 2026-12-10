@@ -15,6 +15,7 @@ import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
 import MountainBand from '@/components/MountainBand';
 import { stylesDefaults, StylesContent } from '@/data/defaults/stylesDefaults';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
+import { getCatalogTileImage } from '@/lib/catalogImages';
 
 export default function StylesPageClient({ initialContent }: { initialContent: any }) {
   return (
@@ -76,8 +77,11 @@ export default function StylesPageClient({ initialContent }: { initialContent: a
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-5xl mx-auto">
                 {content.roofStyles.map((style, index) => {
-                  const fallbackImg = stylesDefaults.roofStyles[index]?.image || '/images/redesign/style-utility.jpg';
-                  const imgSrc = sanitizeImageSrc(style.image, fallbackImg);
+                  const fallbackImg = stylesDefaults.roofStyles[index]?.image || '/images/redesign/catalog-budget-pro-utility.jpg';
+                  const imgSrc = getCatalogTileImage(
+                    { id: style.id, link: style.link, name: style.name },
+                    sanitizeImageSrc(style.image, fallbackImg)
+                  );
 
                   return (
                     <div
@@ -195,7 +199,10 @@ export default function StylesPageClient({ initialContent }: { initialContent: a
               <div className="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-3xl mx-auto">
                 {content.specialtyStyles.map((style, index) => {
                   const fallbackImg = stylesDefaults.specialtyStyles[index]?.image || '/images/redesign/style-greenhouse.jpg';
-                  const imgSrc = sanitizeImageSrc(style.image, fallbackImg);
+                  const imgSrc = getCatalogTileImage(
+                    { id: style.id, link: style.link, name: style.name },
+                    sanitizeImageSrc(style.image, fallbackImg)
+                  );
 
                   return (
                     <div

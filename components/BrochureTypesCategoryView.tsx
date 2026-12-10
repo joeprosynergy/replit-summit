@@ -10,6 +10,7 @@ import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
 import MountainBand from '@/components/MountainBand';
 import { mergeCategoryInitialContent } from '@/lib/seo-overrides';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
+import { getCatalogTileImage } from '@/lib/catalogImages';
 
 export interface TypesCategoryModelItem {
   id: string;
@@ -156,8 +157,12 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                   }`}
                 >
                   {content.quickNavItems.map((item, index) => {
-                    const fallbackImg = defaultContent.quickNavItems[index]?.image || '/images/redesign/style-utility.jpg';
-                    const imgSrc = sanitizeImageSrc(item.image, fallbackImg);
+                    const fallbackImg = defaultContent.quickNavItems[index]?.image || '/images/redesign/catalog-budget-pro-utility.jpg';
+                    const matchedModel = content.models.find((m) => m.id === item.id);
+                    const imgSrc = getCatalogTileImage(
+                      { id: item.id, link: matchedModel?.detailLink, name: item.name },
+                      sanitizeImageSrc(item.image, fallbackImg)
+                    );
 
                     return (
                       <div
@@ -214,8 +219,11 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
 
             {/* Models Detail Sections */}
             {content.models.map((model, index) => {
-              const fallbackImg = defaultContent.models[index]?.image || '/images/redesign/style-utility.jpg';
-              const mainImgSrc = sanitizeImageSrc(model.image, fallbackImg);
+              const fallbackImg = defaultContent.models[index]?.image || '/images/redesign/catalog-budget-pro-utility.jpg';
+              const mainImgSrc = getCatalogTileImage(
+                { id: model.id, link: model.detailLink, name: model.name },
+                sanitizeImageSrc(model.image, fallbackImg)
+              );
               const validGallery = (model.gallery || [])
                 .slice(0, 6)
                 .map((g, gi) => sanitizeImageSrc(g, defaultContent.models[index]?.gallery?.[gi] || ''))
