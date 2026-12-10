@@ -2,7 +2,7 @@
 
 /**
  * Traditional A-Frame Shed Landing Page V2
- * Redesigned from first principles for maximum conversion.
+ * Redesigned with the Summit brochure design system for maximum conversion.
  * Hero with side-by-side form, social proof bar, product tiers,
  * FAQ answers section addressing top lead questions, gallery, uses, final CTA.
  */
@@ -11,8 +11,6 @@ import React, { useState } from 'react';
 import { ArrowRight, Truck, CreditCard, Shield, Package, Home, Hammer, Heart, Clock, Phone, MapPin, Check, ChevronDown, Star, Quote } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 import QuickQuoteForm from '@/components/QuickQuoteForm';
-import { Button } from '@/components/ui/button';
-import { getHeroImage, getMobileHeroImage, IMAGES } from '@/lib/cloudinary';
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
@@ -43,14 +41,14 @@ function AnswerAccordion({ question, answer, icon, index, isEditMode, content, u
   const Icon = getIcon(icon);
 
   return (
-    <div className="border border-border/50 rounded-xl overflow-hidden bg-card">
+    <div className="bg-white rounded-[12px] border border-rule border-l-[3px] border-l-rust shadow-sm overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-4 p-6 text-left hover:bg-muted/30 transition-colors"
+        className="w-full flex items-center gap-4 p-6 text-left hover:bg-paper transition-colors"
       >
-        <div className="w-10 h-10 rounded-xl bg-secondary/20 flex items-center justify-center flex-shrink-0">
-          <Icon className="w-5 h-5 text-secondary" />
+        <div className="w-10 h-10 rounded-lg bg-sky-top border border-navy/15 flex items-center justify-center flex-shrink-0">
+          <Icon className="w-5 h-5 text-navy" />
         </div>
         <InlineEditable
           value={question}
@@ -61,10 +59,10 @@ function AnswerAccordion({ question, answer, icon, index, isEditMode, content, u
             updateField('answers', updated as unknown as string);
           }}
           isEditMode={isEditMode}
-          className="font-heading text-lg font-bold text-foreground flex-grow"
+          className="font-heading text-lg font-extrabold text-navy flex-grow"
           as="span"
         />
-        <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform flex-shrink-0 ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-5 h-5 text-rust transition-transform flex-shrink-0 ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <div className="px-6 pb-6 pl-20">
@@ -78,7 +76,7 @@ function AnswerAccordion({ question, answer, icon, index, isEditMode, content, u
               updateField('answers', updated as unknown as string);
             }}
             isEditMode={isEditMode}
-            className="text-muted-foreground leading-relaxed"
+            className="text-ink-muted leading-relaxed"
             as="p"
           />
         </div>
@@ -94,66 +92,51 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
       defaultContent={defaults}
     >
       {({ content: c, isEditMode, updateField }) => (
-        <div className="min-h-screen">
+        <div className="bg-white text-ink">
 
-          {/* ===== HERO SECTION — Split layout: copy left, form right ===== */}
-          <section className="relative flex items-center overflow-hidden lg:min-h-[90vh]">
-            <picture className="absolute inset-0">
-              <source media="(max-width: 768px)" srcSet={getMobileHeroImage((c as any).heroImageId || IMAGES.utilityShed3)} />
-              <img
-                src={(c as any).heroImage || getHeroImage(IMAGES.utilityShed3)}
-                alt={c.heroTagline || "Storage shed"}
-                fetchPriority="high"
-                loading="eager"
-                decoding="async"
-                width={1600}
-                height={900}
-                className="w-full h-full object-cover object-center"
-              />
-            </picture>
-            <div className="absolute inset-0 bg-black/80" />
-
-            <div className="relative z-10 container-custom py-20 pt-28 lg:py-32">
-              <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          {/* ===== HERO SECTION — Split layout: copy left, QuickQuoteForm card right ===== */}
+          <section className="hero-daylight relative overflow-hidden border-b border-rule py-10 lg:py-14">
+            <div className="container-custom">
+              <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
                 {/* Left: Copy */}
                 <div>
-                  <InlineEditable
-                    value={c.heroTagline}
-                    fieldName="heroTagline"
-                    onChange={(v) => updateField('heroTagline', v)}
-                    isEditMode={isEditMode}
-                    className="text-secondary font-heading text-sm md:text-base uppercase tracking-[0.2em] mb-4 animate-fade-in-up"
-                    as="p"
-                  />
-                  <div className="mb-6 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <span className="w-8 h-[2.5px] bg-rust shrink-0" />
                     <InlineEditable
-                      value={c.heroHeading}
-                      fieldName="heroHeading"
-                      onChange={(v) => updateField('heroHeading', v)}
+                      value={c.heroTagline}
+                      fieldName="heroTagline"
+                      onChange={(v) => updateField('heroTagline', v)}
                       isEditMode={isEditMode}
-                      className="text-4xl md:text-5xl lg:text-6xl font-heading text-primary-foreground leading-[1.1] font-bold"
-                      as="h1"
+                      className="eyebrow"
+                      as="p"
                     />
                   </div>
-                  <div className="mb-8 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                  <InlineEditable
+                    value={c.heroHeading}
+                    fieldName="heroHeading"
+                    onChange={(v) => updateField('heroHeading', v)}
+                    isEditMode={isEditMode}
+                    className="display-title text-[2.25rem] sm:text-[2.85rem] lg:text-[3.4rem] leading-[1.03] mb-2"
+                    as="h1"
+                  />
+                  <div className="rust-rule" />
+                  <div className="mb-7">
                     <InlineEditable
                       value={c.heroSubheading}
                       fieldName="heroSubheading"
                       type="textarea"
                       onChange={(v) => updateField('heroSubheading', v)}
                       isEditMode={isEditMode}
-                      className="text-lg md:text-xl text-primary-foreground/80 leading-relaxed"
+                      className="text-lg md:text-xl text-ink-muted leading-relaxed"
                       as="p"
                     />
                   </div>
-                  <div className="flex flex-wrap gap-6 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+                  <div className="flex flex-wrap gap-3">
                     {c.heroBadges.map((badge, index) => {
                       const BadgeIcon = getIcon(badge.icon);
                       return (
-                        <div key={index} className="flex items-center gap-2 text-primary-foreground/90">
-                          <div className="w-9 h-9 rounded-full bg-secondary/20 flex items-center justify-center">
-                            <BadgeIcon className="w-4 h-4 text-secondary" />
-                          </div>
+                        <div key={index} className="hero-badge-pill">
+                          <BadgeIcon className="w-4 h-4 text-rust shrink-0" />
                           <InlineEditable
                             value={badge.label}
                             fieldName={`Hero badge ${index + 1}`}
@@ -163,7 +146,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                               updateField('heroBadges', updated as unknown as string);
                             }}
                             isEditMode={isEditMode}
-                            className="text-sm font-semibold"
+                            className="text-xs font-semibold text-navy"
                             as="span"
                           />
                         </div>
@@ -172,15 +155,15 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                   </div>
                 </div>
 
-                {/* Right: Form Card */}
-                <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                  <div className="bg-background rounded-2xl shadow-2xl p-8 lg:p-10">
+                {/* Right: Brochure Quick Quote Form Card */}
+                <div>
+                  <div className="bg-white rounded-[12px] border-[1.25px] border-navy border-t-4 border-t-rust shadow-md p-7 lg:p-9">
                     <InlineEditable
                       value={c.heroFormHeading}
                       fieldName="heroFormHeading"
                       onChange={(v) => updateField('heroFormHeading', v)}
                       isEditMode={isEditMode}
-                      className="font-heading text-2xl font-bold text-foreground mb-2"
+                      className="font-heading text-2xl font-black uppercase text-navy mb-2"
                       as="h2"
                     />
                     <InlineEditable
@@ -188,18 +171,18 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                       fieldName="heroFormSubheading"
                       onChange={(v) => updateField('heroFormSubheading', v)}
                       isEditMode={isEditMode}
-                      className="text-muted-foreground mb-6"
+                      className="text-ink-muted text-sm mb-6"
                       as="p"
                     />
                     <QuickQuoteForm />
                     {/* Trust badges below hero form */}
                     {c.trustBadges && c.trustBadges.length > 0 && (
-                      <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2">
+                      <div className="mt-5 pt-4 border-t border-rule flex flex-wrap justify-center gap-x-4 gap-y-2">
                         {c.trustBadges.map((badge, i) => {
                           const TBIcon = getIcon(badge.icon);
                           return (
-                            <div key={i} className="flex items-center gap-1.5 text-muted-foreground text-xs">
-                              <TBIcon className="w-3.5 h-3.5" />
+                            <div key={i} className="flex items-center gap-1.5 text-ink-muted text-xs font-medium">
+                              <TBIcon className="w-3.5 h-3.5 text-rust" />
                               <span>{badge.label}</span>
                             </div>
                           );
@@ -213,7 +196,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
           </section>
 
           {/* ===== SOCIAL PROOF BAR ===== */}
-          <section className="bg-navy py-6">
+          <section className="section-navy py-8 border-t-[3px] border-t-rust">
             <div className="container-custom">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                 {c.proofStats.map((stat, index) => (
@@ -227,7 +210,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                         updateField('proofStats', updated as unknown as string);
                       }}
                       isEditMode={isEditMode}
-                      className="text-3xl md:text-4xl font-heading font-bold text-secondary"
+                      className="text-3xl md:text-4xl font-heading font-black text-[#F07B5B]"
                       as="div"
                     />
                     <InlineEditable
@@ -239,7 +222,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                         updateField('proofStats', updated as unknown as string);
                       }}
                       isEditMode={isEditMode}
-                      className="text-primary-foreground/70 text-sm uppercase tracking-wider mt-1"
+                      className="text-white/80 text-xs font-heading font-bold uppercase tracking-[0.1em] mt-1"
                       as="div"
                     />
                   </div>
@@ -249,15 +232,15 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
           </section>
 
           {/* ===== PRODUCT TIERS ===== */}
-          <section className="section-padding bg-background">
+          <section className="section-padding bg-white">
             <div className="container-custom">
-              <div className="text-center mb-16">
+              <div className="text-center mb-14 max-w-3xl mx-auto">
                 <InlineEditable
                   value={c.tiersTagline}
                   fieldName="tiersTagline"
                   onChange={(v) => updateField('tiersTagline', v)}
                   isEditMode={isEditMode}
-                  className="text-secondary font-heading uppercase tracking-widest mb-4"
+                  className="eyebrow mb-2"
                   as="p"
                 />
                 <InlineEditable
@@ -265,36 +248,43 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                   fieldName="tiersHeading"
                   onChange={(v) => updateField('tiersHeading', v)}
                   isEditMode={isEditMode}
-                  className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mb-6"
+                  className="display-title text-3xl md:text-4xl lg:text-[2.75rem]"
                   as="h2"
                 />
+                <div className="rust-rule-centered" />
                 <InlineEditable
                   value={c.tiersSubheading}
                   fieldName="tiersSubheading"
                   type="textarea"
                   onChange={(v) => updateField('tiersSubheading', v)}
                   isEditMode={isEditMode}
-                  className="text-lg text-muted-foreground max-w-2xl mx-auto"
+                  className="text-lg text-ink-muted max-w-2xl mx-auto"
                   as="p"
                 />
               </div>
-              <div className="grid md:grid-cols-3 gap-8">
+              <div className="grid md:grid-cols-3 gap-7">
                 {c.tiers.map((tier, index) => (
-                  <div key={index} className={`bg-card rounded-2xl shadow-lg overflow-hidden flex flex-col ${tier.badge ? 'border-2 border-secondary ring-2 ring-secondary/20 scale-[1.02]' : 'border border-border/50'}`}>
-                    <div className="relative aspect-[4/3] overflow-hidden bg-muted/30">
-                      <InlineEditableImage
-                        src={tier.image}
-                        alt={`${tier.name} traditional A-frame shed`}
-                        onImageChange={(url) => {
+                  <div
+                    key={index}
+                    className={`bg-white rounded-[12px] border-[1.25px] border-navy shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col ${
+                      tier.badge ? 'ring-2 ring-rust/30' : ''
+                    }`}
+                  >
+                    <div className="bg-navy px-6 py-4 border-b-[3px] border-b-rust text-white flex items-center justify-between gap-2">
+                      <InlineEditable
+                        value={tier.name}
+                        fieldName={`Tier ${index + 1} name`}
+                        onChange={(v) => {
                           const updated = [...c.tiers];
-                          updated[index] = { ...updated[index], image: url };
+                          updated[index] = { ...updated[index], name: v };
                           updateField('tiers', updated as unknown as string);
                         }}
                         isEditMode={isEditMode}
-                        imageClassName="w-full h-full object-contain object-center"
+                        className="font-heading text-xl font-black uppercase tracking-tight text-white"
+                        as="h3"
                       />
                       {(tier.badge || isEditMode) && (
-                        <span className="absolute top-4 right-4 bg-secondary text-secondary-foreground text-xs font-heading font-bold uppercase px-3 py-1 rounded-full">
+                        <span className="bg-rust text-white text-[11px] font-heading font-extrabold uppercase tracking-[0.08em] px-2.5 py-1 rounded shrink-0">
                           <InlineEditable
                             value={tier.badge || '(add badge)'}
                             fieldName={`Tier ${index + 1} badge`}
@@ -310,23 +300,24 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                         </span>
                       )}
                     </div>
-                    <div className="p-6 flex flex-col flex-grow">
-                      <InlineEditable
-                        value={tier.name}
-                        fieldName={`Tier ${index + 1} name`}
-                        onChange={(v) => {
+                    <div className="relative aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule">
+                      <InlineEditableImage
+                        src={tier.image}
+                        alt={`${tier.name} traditional A-frame shed`}
+                        onImageChange={(url) => {
                           const updated = [...c.tiers];
-                          updated[index] = { ...updated[index], name: v };
+                          updated[index] = { ...updated[index], image: url };
                           updateField('tiers', updated as unknown as string);
                         }}
                         isEditMode={isEditMode}
-                        className="font-heading text-2xl font-bold text-foreground mb-2"
-                        as="h3"
+                        imageClassName="w-full h-full object-contain object-center"
                       />
+                    </div>
+                    <div className="p-6 flex flex-col flex-grow">
                       {/* Wall height & sizes */}
-                      <div className="flex gap-4 mb-4 text-sm">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-muted-foreground">Wall Height:</span>
+                      <div className="flex flex-wrap gap-2 mb-4 text-xs">
+                        <div className="flex items-center gap-1.5 bg-paper border border-rule rounded px-2.5 py-1">
+                          <span className="text-ink-muted">Wall Height:</span>
                           <InlineEditable
                             value={tier.wallHeight}
                             fieldName={`Tier ${index + 1} wall height`}
@@ -336,12 +327,12 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                               updateField('tiers', updated as unknown as string);
                             }}
                             isEditMode={isEditMode}
-                            className="font-semibold text-foreground"
+                            className="font-bold text-navy"
                             as="span"
                           />
                         </div>
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-muted-foreground">Sizes:</span>
+                        <div className="flex items-center gap-1.5 bg-paper border border-rule rounded px-2.5 py-1">
+                          <span className="text-ink-muted">Sizes:</span>
                           <InlineEditable
                             value={tier.sizes}
                             fieldName={`Tier ${index + 1} sizes`}
@@ -351,7 +342,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                               updateField('tiers', updated as unknown as string);
                             }}
                             isEditMode={isEditMode}
-                            className="font-semibold text-foreground"
+                            className="font-bold text-navy"
                             as="span"
                           />
                         </div>
@@ -366,13 +357,13 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                           updateField('tiers', updated as unknown as string);
                         }}
                         isEditMode={isEditMode}
-                        className="text-muted-foreground mb-6 leading-relaxed"
+                        className="text-ink-muted mb-6 leading-relaxed text-sm"
                         as="p"
                       />
-                      <ul className="space-y-3 mb-6 flex-grow">
+                      <ul className="space-y-2.5 mb-6 flex-grow">
                         {tier.features.map((feature, fIdx) => (
                           <li key={fIdx} className="flex items-start gap-2">
-                            <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                            <Check className="w-4 h-4 text-rust flex-shrink-0 mt-0.5" />
                             <InlineEditable
                               value={feature}
                               fieldName={`Tier ${index + 1} feature ${fIdx + 1}`}
@@ -384,7 +375,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                                 updateField('tiers', updated as unknown as string);
                               }}
                               isEditMode={isEditMode}
-                              className="text-sm text-foreground"
+                              className="text-sm text-ink"
                               as="span"
                             />
                           </li>
@@ -415,12 +406,10 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                           href={tier.buttonLink}
                           target={tier.buttonOpenInNewTab ? '_blank' : undefined}
                           rel={tier.buttonOpenInNewTab ? 'noopener noreferrer' : undefined}
-                          className="block"
+                          className="btn-brochure-rust w-full"
                         >
-                          <Button variant="hero" size="lg" className="w-full">
-                            {tier.buttonText}
-                            <ArrowRight className="w-4 h-4" />
-                          </Button>
+                          {tier.buttonText}
+                          <ArrowRight className="w-4 h-4" />
                         </a>
                       </InlineEditableButton>
                     </div>
@@ -431,7 +420,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
           </section>
 
           {/* ===== ANSWERS SECTION — FAQ accordion ===== */}
-          <section className="section-padding bg-muted/30">
+          <section className="section-padding section-paper border-y border-rule">
             <div className="container-custom max-w-4xl">
               <div className="text-center mb-12">
                 <InlineEditable
@@ -439,7 +428,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                   fieldName="answersTagline"
                   onChange={(v) => updateField('answersTagline', v)}
                   isEditMode={isEditMode}
-                  className="text-secondary font-heading uppercase tracking-widest mb-4"
+                  className="eyebrow mb-2"
                   as="p"
                 />
                 <InlineEditable
@@ -447,16 +436,17 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                   fieldName="answersHeading"
                   onChange={(v) => updateField('answersHeading', v)}
                   isEditMode={isEditMode}
-                  className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mb-6"
+                  className="display-title text-3xl md:text-4xl lg:text-[2.75rem]"
                   as="h2"
                 />
+                <div className="rust-rule-centered" />
                 <InlineEditable
                   value={c.answersSubheading}
                   fieldName="answersSubheading"
                   type="textarea"
                   onChange={(v) => updateField('answersSubheading', v)}
                   isEditMode={isEditMode}
-                  className="text-lg text-muted-foreground max-w-2xl mx-auto"
+                  className="text-lg text-ink-muted max-w-2xl mx-auto"
                   as="p"
                 />
               </div>
@@ -475,7 +465,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                 ))}
               </div>
               <div className="text-center mt-10">
-                <a href="#final-cta" className="text-secondary hover:text-secondary/80 transition-colors font-medium underline underline-offset-4">
+                <a href="#final-cta" className="text-rust hover:text-rust-dark transition-colors font-heading font-bold uppercase text-sm tracking-[0.06em] underline underline-offset-4">
                   Still have questions? Get in touch below
                 </a>
               </div>
@@ -484,15 +474,15 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
 
           {/* ===== TESTIMONIALS ===== */}
           {c.testimonials && c.testimonials.length > 0 && (
-            <section className="section-padding bg-background">
+            <section className="section-padding bg-white">
               <div className="container-custom">
-                <div className="text-center mb-12">
+                <div className="text-center mb-12 max-w-3xl mx-auto">
                   <InlineEditable
                     value={c.testimonialsTagline}
                     fieldName="testimonialsTagline"
                     onChange={(v) => updateField('testimonialsTagline', v)}
                     isEditMode={isEditMode}
-                    className="text-secondary font-heading uppercase tracking-widest mb-4"
+                    className="eyebrow mb-2"
                     as="p"
                   />
                   <InlineEditable
@@ -500,19 +490,20 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                     fieldName="testimonialsHeading"
                     onChange={(v) => updateField('testimonialsHeading', v)}
                     isEditMode={isEditMode}
-                    className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mb-6"
+                    className="display-title text-3xl md:text-4xl lg:text-[2.75rem]"
                     as="h2"
                   />
+                  <div className="rust-rule-centered" />
                 </div>
-                <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div className="grid md:grid-cols-3 gap-7 max-w-6xl mx-auto">
                   {c.testimonials.map((t, index) => (
-                    <div key={index} className="bg-card rounded-2xl shadow-lg border border-border/50 p-8 flex flex-col">
+                    <div key={index} className="bg-white rounded-[12px] p-7 border border-rule border-t-[3px] border-t-rust shadow-sm flex flex-col">
                       <div className="flex gap-1 mb-4">
                         {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />
+                          <Star key={i} className="w-4 h-4 fill-rust text-rust" />
                         ))}
                       </div>
-                      <Quote className="w-8 h-8 text-secondary/30 mb-3 rotate-180" />
+                      <Quote className="w-7 h-7 text-rust/25 mb-3 rotate-180" />
                       <InlineEditable
                         value={t.quote}
                         fieldName={`Testimonial ${index + 1} quote`}
@@ -523,10 +514,10 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                           updateField('testimonials', updated as unknown as string);
                         }}
                         isEditMode={isEditMode}
-                        className="text-muted-foreground leading-relaxed flex-grow mb-6"
+                        className="text-ink-muted leading-relaxed flex-grow mb-6 text-sm"
                         as="p"
                       />
-                      <div className="border-t border-border/50 pt-4">
+                      <div className="border-t border-rule pt-4">
                         <InlineEditable
                           value={t.name}
                           fieldName={`Testimonial ${index + 1} name`}
@@ -536,7 +527,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                             updateField('testimonials', updated as unknown as string);
                           }}
                           isEditMode={isEditMode}
-                          className="font-heading font-bold text-foreground"
+                          className="font-heading font-extrabold text-navy"
                           as="span"
                         />
                         <InlineEditable
@@ -549,7 +540,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                             updateField('testimonials', updated as unknown as string);
                           }}
                           isEditMode={isEditMode}
-                          className="text-sm text-muted-foreground block mt-1"
+                          className="text-xs text-ink-muted block mt-1"
                           as="span"
                         />
                       </div>
@@ -561,15 +552,15 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
           )}
 
           {/* ===== GALLERY ===== */}
-          <section className="section-padding bg-background">
+          <section className="section-padding section-paper border-y border-rule">
             <div className="container-custom">
-              <div className="text-center mb-12">
+              <div className="text-center mb-12 max-w-3xl mx-auto">
                 <InlineEditable
                   value={c.galleryTagline}
                   fieldName="galleryTagline"
                   onChange={(v) => updateField('galleryTagline', v)}
                   isEditMode={isEditMode}
-                  className="text-secondary font-heading uppercase tracking-widest mb-4"
+                  className="eyebrow mb-2"
                   as="p"
                 />
                 <InlineEditable
@@ -577,13 +568,14 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                   fieldName="galleryHeading"
                   onChange={(v) => updateField('galleryHeading', v)}
                   isEditMode={isEditMode}
-                  className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mb-6"
+                  className="display-title text-3xl md:text-4xl lg:text-[2.75rem]"
                   as="h2"
                 />
+                <div className="rust-rule-centered" />
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
                 {c.galleryImages.map((img, index) => (
-                  <div key={index} className="aspect-[4/3] rounded-lg overflow-hidden shadow-md bg-muted/30">
+                  <div key={index} className="aspect-[4/3] rounded-[12px] overflow-hidden border-[1.25px] border-navy bg-sky-top shadow-sm">
                     <InlineEditableImage
                       src={img.src}
                       alt={img.alt}
@@ -602,15 +594,15 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
           </section>
 
           {/* ===== USES ===== */}
-          <section className="section-padding bg-navy text-primary-foreground">
+          <section className="section-padding section-navy border-t-[3px] border-t-rust">
             <div className="container-custom">
-              <div className="text-center mb-12">
+              <div className="text-center mb-12 max-w-3xl mx-auto">
                 <InlineEditable
                   value={c.usesTagline}
                   fieldName="usesTagline"
                   onChange={(v) => updateField('usesTagline', v)}
                   isEditMode={isEditMode}
-                  className="text-secondary font-heading uppercase tracking-widest mb-4"
+                  className="font-heading font-extrabold text-[13px] tracking-[0.14em] uppercase text-[#F07B5B] mb-2"
                   as="p"
                 />
                 <InlineEditable
@@ -618,14 +610,15 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                   fieldName="usesHeading"
                   onChange={(v) => updateField('usesHeading', v)}
                   isEditMode={isEditMode}
-                  className="text-3xl md:text-4xl lg:text-5xl font-heading mb-8"
+                  className="display-title text-3xl md:text-4xl lg:text-[2.75rem] text-white"
                   as="h2"
                 />
+                <div className="rust-rule-centered" />
               </div>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
                 {c.usesList.map((use, index) => (
-                  <div key={index} className="flex items-center gap-3 bg-primary-foreground/5 p-4 rounded-lg">
-                    <Check className="w-5 h-5 text-secondary flex-shrink-0" />
+                  <div key={index} className="flex items-center gap-3 bg-white/[0.055] border border-white/10 border-t-[3px] border-t-rust p-4 rounded-[12px]">
+                    <Check className="w-4 h-4 text-[#F07B5B] flex-shrink-0" />
                     <InlineEditable
                       value={use}
                       fieldName={`Use ${index + 1}`}
@@ -635,7 +628,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                         updateField('usesList', updated as unknown as string);
                       }}
                       isEditMode={isEditMode}
-                      className="text-primary-foreground text-sm font-medium"
+                      className="text-white/90 text-sm font-medium"
                       as="span"
                     />
                   </div>
@@ -645,30 +638,31 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
           </section>
 
           {/* ===== FINAL CTA with Form + Contact Info ===== */}
-          <section id="final-cta" className="section-padding bg-background">
+          <section id="final-cta" className="section-padding section-sky-contact border-t border-rule scroll-mt-24">
             <div className="container-custom">
-              <div className="text-center mb-12">
+              <div className="text-center mb-12 max-w-3xl mx-auto">
                 <InlineEditable
                   value={c.finalCtaHeading}
                   fieldName="finalCtaHeading"
                   onChange={(v) => updateField('finalCtaHeading', v)}
                   isEditMode={isEditMode}
-                  className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mb-6"
+                  className="display-title text-3xl md:text-4xl lg:text-[2.75rem]"
                   as="h2"
                 />
+                <div className="rust-rule-centered" />
                 <InlineEditable
                   value={c.finalCtaDescription}
                   fieldName="finalCtaDescription"
                   type="textarea"
                   onChange={(v) => updateField('finalCtaDescription', v)}
                   isEditMode={isEditMode}
-                  className="text-lg text-muted-foreground max-w-2xl mx-auto"
+                  className="text-lg text-ink-muted max-w-2xl mx-auto"
                   as="p"
                 />
                 {/* Urgency text */}
                 {c.urgencyText && (
-                  <div className="mt-4 inline-flex items-center gap-2 bg-secondary/10 text-secondary font-medium text-sm px-4 py-2 rounded-full">
-                    <Clock className="w-4 h-4" />
+                  <div className="mt-5 inline-flex items-center gap-2 bg-white border border-rule border-l-[3px] border-l-rust text-navy font-semibold text-sm px-4 py-2 rounded-md shadow-sm">
+                    <Clock className="w-4 h-4 text-rust" />
                     <InlineEditable
                       value={c.urgencyText}
                       fieldName="urgencyText"
@@ -680,25 +674,25 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                   </div>
                 )}
               </div>
-              <div className="grid lg:grid-cols-2 gap-12">
-                <div>
+              <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.85fr] gap-8 items-start">
+                <div className="bg-white p-7 sm:p-9 rounded-[12px] border-[1.25px] border-navy shadow-md">
                   <InlineEditable
                     value={c.finalCtaFormHeading}
                     fieldName="finalCtaFormHeading"
                     onChange={(v) => updateField('finalCtaFormHeading', v)}
                     isEditMode={isEditMode}
-                    className="font-heading text-xl font-bold text-foreground mb-6"
+                    className="font-heading text-xl font-black uppercase text-navy mb-6"
                     as="h3"
                   />
                   <ContactForm />
                   {/* Trust badges below final CTA form */}
                   {c.trustBadges && c.trustBadges.length > 0 && (
-                    <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2">
+                    <div className="mt-6 pt-4 border-t border-rule flex flex-wrap justify-center gap-x-5 gap-y-2">
                       {c.trustBadges.map((badge, i) => {
                         const TBIcon = getIcon(badge.icon);
                         return (
-                          <div key={i} className="flex items-center gap-1.5 text-muted-foreground text-sm">
-                            <TBIcon className="w-4 h-4" />
+                          <div key={i} className="flex items-center gap-1.5 text-ink-muted text-sm font-medium">
+                            <TBIcon className="w-4 h-4 text-rust" />
                             <span>{badge.label}</span>
                           </div>
                         );
@@ -706,78 +700,95 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                     </div>
                   )}
                 </div>
-                <div className="space-y-8">
+
+                {/* Brochure Navy Contact Panel */}
+                <div className="bg-navy border-t-4 border-t-rust rounded-[12px] p-7 sm:p-8 text-white shadow-md space-y-6">
+                  <div>
+                    <h3 className="font-heading font-black uppercase tracking-[0.03em] text-2xl text-white">
+                      Contact Us Today
+                    </h3>
+                    <div className="w-11 h-[2px] bg-white/80 mt-3" />
+                  </div>
+
                   {/* Phone */}
-                  <div className="bg-muted/30 rounded-2xl p-8">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                        <Phone className="w-5 h-5 text-primary" />
-                      </div>
-                      <h3 className="font-heading text-lg font-bold text-foreground">Call Us</h3>
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full border-2 border-rust-light bg-rust/15 flex items-center justify-center shrink-0">
+                      <Phone className="w-5 h-5 text-[#F5977D]" />
                     </div>
-                    <a
-                      href={`tel:${c.contactPhoneNumber.replace(/\D/g, '')}`}
-                      className="text-2xl font-heading text-primary hover:text-primary/80 transition-colors"
-                    >
-                      <InlineEditable
-                        value={c.contactPhoneNumber}
-                        fieldName="contactPhoneNumber"
-                        onChange={(v) => updateField('contactPhoneNumber', v)}
-                        isEditMode={isEditMode}
-                        className=""
-                        as="span"
-                      />
-                    </a>
+                    <div>
+                      <p className="font-heading font-extrabold uppercase text-xs tracking-[0.1em] text-[#F07B5B] mb-1">
+                        Call Us
+                      </p>
+                      <a
+                        href={`tel:${c.contactPhoneNumber.replace(/\D/g, '')}`}
+                        className="font-heading font-black text-2xl text-white hover:text-[#F5977D] transition-colors"
+                      >
+                        <InlineEditable
+                          value={c.contactPhoneNumber}
+                          fieldName="contactPhoneNumber"
+                          onChange={(v) => updateField('contactPhoneNumber', v)}
+                          isEditMode={isEditMode}
+                          className=""
+                          as="span"
+                        />
+                      </a>
+                    </div>
                   </div>
+
                   {/* Location */}
-                  <div className="bg-muted/30 rounded-2xl p-8">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                        <MapPin className="w-5 h-5 text-primary" />
-                      </div>
-                      <h3 className="font-heading text-lg font-bold text-foreground">Visit Us</h3>
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full border-2 border-rust-light bg-rust/15 flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 text-[#F5977D]" />
                     </div>
-                    <InlineEditable
-                      value={c.contactAddress1}
-                      fieldName="contactAddress1"
-                      onChange={(v) => updateField('contactAddress1', v)}
-                      isEditMode={isEditMode}
-                      className="text-muted-foreground"
-                      as="p"
-                    />
-                    <InlineEditable
-                      value={c.contactAddress2}
-                      fieldName="contactAddress2"
-                      onChange={(v) => updateField('contactAddress2', v)}
-                      isEditMode={isEditMode}
-                      className="text-muted-foreground"
-                      as="p"
-                    />
+                    <div>
+                      <p className="font-heading font-extrabold uppercase text-xs tracking-[0.1em] text-[#F07B5B] mb-1">
+                        Visit Us
+                      </p>
+                      <div className="text-white/85 text-sm leading-relaxed">
+                        <InlineEditable
+                          value={c.contactAddress1}
+                          fieldName="contactAddress1"
+                          onChange={(v) => updateField('contactAddress1', v)}
+                          isEditMode={isEditMode}
+                          as="p"
+                        />
+                        <InlineEditable
+                          value={c.contactAddress2}
+                          fieldName="contactAddress2"
+                          onChange={(v) => updateField('contactAddress2', v)}
+                          isEditMode={isEditMode}
+                          as="p"
+                        />
+                      </div>
+                    </div>
                   </div>
+
                   {/* Hours */}
-                  <div className="bg-muted/30 rounded-2xl p-8">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                        <Clock className="w-5 h-5 text-primary" />
-                      </div>
-                      <h3 className="font-heading text-lg font-bold text-foreground">Hours</h3>
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full border-2 border-rust-light bg-rust/15 flex items-center justify-center shrink-0">
+                      <Clock className="w-5 h-5 text-[#F5977D]" />
                     </div>
-                    <InlineEditable
-                      value={c.contactHours1}
-                      fieldName="contactHours1"
-                      onChange={(v) => updateField('contactHours1', v)}
-                      isEditMode={isEditMode}
-                      className="text-muted-foreground"
-                      as="p"
-                    />
-                    <InlineEditable
-                      value={c.contactHours2}
-                      fieldName="contactHours2"
-                      onChange={(v) => updateField('contactHours2', v)}
-                      isEditMode={isEditMode}
-                      className="text-muted-foreground"
-                      as="p"
-                    />
+                    <div>
+                      <p className="font-heading font-extrabold uppercase text-xs tracking-[0.1em] text-[#F07B5B] mb-1">
+                        Hours
+                      </p>
+                      <div className="text-white/85 text-sm leading-relaxed">
+                        <InlineEditable
+                          value={c.contactHours1}
+                          fieldName="contactHours1"
+                          onChange={(v) => updateField('contactHours1', v)}
+                          isEditMode={isEditMode}
+                          as="p"
+                        />
+                        <InlineEditable
+                          value={c.contactHours2}
+                          fieldName="contactHours2"
+                          onChange={(v) => updateField('contactHours2', v)}
+                          isEditMode={isEditMode}
+                          as="p"
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

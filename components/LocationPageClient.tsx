@@ -2,14 +2,13 @@
 
 /**
  * Location Page Client - Reusable for all location landing pages
- * Full inline CMS editing support matching homepage patterns.
+ * Full inline CMS editing support matching homepage brochure design system.
  */
 
 import React from 'react';
 import Link from "next/link";
 import { ArrowRight, Truck, CreditCard, Shield, Package, Home, Hammer, Heart, Monitor, Car, TrendingUp, Lock, Clock, Phone, MapPin, Check } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
-import { Button } from '@/components/ui/button';
 import { cloudinaryImages, getMobileHeroImage, IMAGES } from '@/lib/cloudinary';
 import { getCatalogTileImage } from '@/lib/catalogImages';
 import { InlineEditable } from '@/components/admin/InlineEditable';
@@ -55,767 +54,794 @@ export default function LocationPageClient({ slug, defaults }: LocationPageClien
       defaultContent={defaults}
     >
       {({ content: c, isEditMode, updateField }) => (
-        <>
-          <div className="min-h-screen">
-            <div>
-              {/* HERO SECTION */}
-              <section className="relative min-h-[540px] lg:min-h-[85vh] flex items-center overflow-hidden">
-                <picture className="absolute inset-0">
-                  <source media="(max-width: 768px)" srcSet={getMobileHeroImage(IMAGES.heroShed)} />
-                  <img src={cloudinaryImages.heroShed} alt="Summit Portable Buildings storage shed" fetchPriority="high" loading="eager" decoding="async" width={1600} height={900} className="w-full h-full object-cover object-center" />
-                </picture>
-                <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/80 to-black/60" />
-                <div className="relative z-10 container-custom py-32 lg:py-40">
-                  <div className="max-w-3xl">
+        <div className="bg-white text-ink">
+          {/* HERO SECTION */}
+          <section className="hero-daylight relative overflow-hidden border-b border-rule py-10 lg:py-14">
+            <div className="container-custom">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
+                {/* Left: Editorial Copy & CTAs */}
+                <div>
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <span className="w-8 h-[2.5px] bg-rust shrink-0" />
                     <InlineEditable
                       value={c.heroTagline}
                       fieldName="heroTagline"
                       onChange={(v) => updateField('heroTagline', v)}
                       isEditMode={isEditMode}
-                      className="text-secondary font-heading text-lg md:text-xl uppercase tracking-widest mb-4 animate-fade-in-up"
+                      className="eyebrow"
                       as="p"
                     />
-                    <div className="mb-6 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-                      <InlineEditable
-                        value={
-                          slug === 'farmington-mo' && !isEditMode
-                            ? resolveFarmingtonHeroHeading(c.heroHeading, farmingtonDefaults.heroHeading)
-                            : c.heroHeading
-                        }
-                        fieldName="heroHeading"
-                        onChange={(v) => updateField('heroHeading', v)}
-                        isEditMode={isEditMode}
-                        className="text-4xl md:text-5xl lg:text-6xl font-heading text-primary-foreground leading-tight"
-                        as="h1"
-                      />
-                    </div>
-                    <div className="mb-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                      <InlineEditable
-                        value={c.heroSubheading}
-                        fieldName="heroSubheading"
-                        type="textarea"
-                        onChange={(v) => updateField('heroSubheading', v)}
-                        isEditMode={isEditMode}
-                        className="text-lg md:text-xl text-primary-foreground/80 max-w-2xl"
-                        as="p"
-                      />
-                    </div>
-                    <div className="mb-8 animate-fade-in-up" style={{ animationDelay: '0.25s' }}>
-                      <InlineEditable
-                        value={c.heroCtaDescription}
-                        fieldName="heroCtaDescription"
-                        onChange={(v) => updateField('heroCtaDescription', v)}
-                        isEditMode={isEditMode}
-                        className="text-primary-foreground/70 max-w-2xl"
-                        as="p"
-                      />
-                    </div>
-                    <div className="flex flex-col sm:flex-row gap-4 mb-8 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                      <InlineEditableButton
-                        text={c.heroButton1Text}
+                  </div>
+
+                  <InlineEditable
+                    value={
+                      slug === 'farmington-mo' && !isEditMode
+                        ? resolveFarmingtonHeroHeading(c.heroHeading, farmingtonDefaults.heroHeading)
+                        : c.heroHeading
+                    }
+                    fieldName="heroHeading"
+                    onChange={(v) => updateField('heroHeading', v)}
+                    isEditMode={isEditMode}
+                    className="display-title text-[2.25rem] sm:text-[2.85rem] lg:text-[3.4rem] leading-[1.03] mb-2"
+                    as="h1"
+                  />
+
+                  <div className="rust-rule" />
+
+                  <InlineEditable
+                    value={c.heroSubheading}
+                    fieldName="heroSubheading"
+                    type="textarea"
+                    onChange={(v) => updateField('heroSubheading', v)}
+                    isEditMode={isEditMode}
+                    className="text-lg sm:text-xl text-ink font-medium leading-relaxed mb-3 max-w-xl"
+                    as="p"
+                  />
+
+                  <InlineEditable
+                    value={c.heroCtaDescription}
+                    fieldName="heroCtaDescription"
+                    onChange={(v) => updateField('heroCtaDescription', v)}
+                    isEditMode={isEditMode}
+                    className="text-base text-ink-muted leading-relaxed mb-7 max-w-xl"
+                    as="p"
+                  />
+
+                  <div className="flex flex-col sm:flex-row gap-3.5 mb-6">
+                    <InlineEditableButton
+                      text={c.heroButton1Text}
+                      href={c.heroButton1Link}
+                      onTextChange={(v) => updateField('heroButton1Text', v)}
+                      onHrefChange={(v) => updateField('heroButton1Link', v)}
+                      isEditMode={isEditMode}
+                      isExternal={c.heroButton1OpenInNewTab}
+                      onExternalChange={(v) => updateField('heroButton1OpenInNewTab', v)}
+                    >
+                      <a
                         href={c.heroButton1Link}
-                        onTextChange={(v) => updateField('heroButton1Text', v)}
-                        onHrefChange={(v) => updateField('heroButton1Link', v)}
-                        isEditMode={isEditMode}
-                        isExternal={c.heroButton1OpenInNewTab}
-                        onExternalChange={(v) => updateField('heroButton1OpenInNewTab', v)}
+                        target={c.heroButton1OpenInNewTab ? '_blank' : undefined}
+                        rel={c.heroButton1OpenInNewTab ? 'noopener noreferrer' : undefined}
+                        className="btn-brochure-rust"
                       >
-                        <a
-                          href={c.heroButton1Link}
-                          target={c.heroButton1OpenInNewTab ? '_blank' : undefined}
-                          rel={c.heroButton1OpenInNewTab ? 'noopener noreferrer' : undefined}
-                        >
-                          <Button variant="hero" size="xl">
-                            {c.heroButton1Text}
-                            <ArrowRight className="w-5 h-5" />
-                          </Button>
-                        </a>
-                      </InlineEditableButton>
-                      <InlineEditableButton
-                        text={c.heroButton2Text}
+                        {c.heroButton1Text}
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
+                    </InlineEditableButton>
+                    <InlineEditableButton
+                      text={c.heroButton2Text}
+                      href={c.heroButton2Link}
+                      onTextChange={(v) => updateField('heroButton2Text', v)}
+                      onHrefChange={(v) => updateField('heroButton2Link', v)}
+                      isEditMode={isEditMode}
+                      isExternal={c.heroButton2OpenInNewTab}
+                      onExternalChange={(v) => updateField('heroButton2OpenInNewTab', v)}
+                    >
+                      <a
                         href={c.heroButton2Link}
-                        onTextChange={(v) => updateField('heroButton2Text', v)}
-                        onHrefChange={(v) => updateField('heroButton2Link', v)}
-                        isEditMode={isEditMode}
-                        isExternal={c.heroButton2OpenInNewTab}
-                        onExternalChange={(v) => updateField('heroButton2OpenInNewTab', v)}
+                        target={c.heroButton2OpenInNewTab ? '_blank' : undefined}
+                        rel={c.heroButton2OpenInNewTab ? 'noopener noreferrer' : undefined}
+                        className="btn-brochure-outline"
                       >
-                        <a
-                          href={c.heroButton2Link}
-                          target={c.heroButton2OpenInNewTab ? '_blank' : undefined}
-                          rel={c.heroButton2OpenInNewTab ? 'noopener noreferrer' : undefined}
-                        >
-                          <Button variant="heroOutline" size="xl">{c.heroButton2Text}</Button>
-                        </a>
-                      </InlineEditableButton>
-                    </div>
-                    <div className="animate-fade-in-up" style={{ animationDelay: '0.35s' }}>
-                      <InlineEditable
-                        value={c.heroServiceText}
-                        fieldName="heroServiceText"
-                        onChange={(v) => updateField('heroServiceText', v)}
-                        isEditMode={isEditMode}
-                        className="text-primary-foreground/60 text-sm mb-6"
-                        as="p"
-                      />
-                    </div>
-                    <div className="flex flex-wrap gap-6 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                      {c.heroBadges.map((badge, index) => {
-                        const BadgeIcon = getIcon(badge.icon, Truck);
-                        return (
-                          <div key={index} className="flex items-center gap-2 text-primary-foreground/90">
-                            <div className="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center">
-                              <BadgeIcon className="w-4 h-4 text-secondary" />
-                            </div>
-                            <InlineEditable
-                              value={badge.label}
-                              fieldName={`Hero badge ${index + 1}`}
-                              onChange={(v) => {
-                                const updated = [...c.heroBadges];
-                                updated[index] = { ...updated[index], label: v };
-                                updateField('heroBadges', updated as unknown as string);
-                              }}
-                              isEditMode={isEditMode}
-                              className="text-sm font-medium"
-                              as="span"
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
+                        {c.heroButton2Text}
+                      </a>
+                    </InlineEditableButton>
                   </div>
-                </div>
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-                  <div className="w-6 h-10 border-2 border-primary-foreground/40 rounded-full flex justify-center pt-2">
-                    <div className="w-1 h-2 bg-secondary rounded-full" />
-                  </div>
-                </div>
-              </section>
 
-              {/* SERVICE AREA SECTION */}
-              <section className="section-padding bg-navy text-primary-foreground">
-                <div className="container-custom">
-                  <div className="text-center mb-12">
-                    <InlineEditable
-                      value={c.serviceAreaTagline}
-                      fieldName="serviceAreaTagline"
-                      onChange={(v) => updateField('serviceAreaTagline', v)}
-                      isEditMode={isEditMode}
-                      className="text-secondary font-heading uppercase tracking-widest mb-4 font-semibold"
-                      as="p"
-                    />
-                    <InlineEditable
-                      value={c.serviceAreaHeading}
-                      fieldName="serviceAreaHeading"
-                      onChange={(v) => updateField('serviceAreaHeading', v)}
-                      isEditMode={isEditMode}
-                      className="text-3xl md:text-4xl lg:text-5xl font-heading mb-6"
-                      as="h2"
-                    />
-                    <InlineEditable
-                      value={c.serviceAreaSubheading}
-                      fieldName="serviceAreaSubheading"
-                      type="textarea"
-                      onChange={(v) => updateField('serviceAreaSubheading', v)}
-                      isEditMode={isEditMode}
-                      className="text-lg text-primary-foreground/90 max-w-2xl mx-auto"
-                      as="p"
-                    />
-                  </div>
-                  <div className="grid lg:grid-cols-2 gap-12 items-start">
-                    <div>
-                      <InlineEditable
-                        value={c.serviceAreaDescription}
-                        fieldName="serviceAreaDescription"
-                        type="textarea"
-                        onChange={(v) => updateField('serviceAreaDescription', v)}
-                        isEditMode={isEditMode}
-                        className="text-primary-foreground/80 leading-relaxed mb-8 text-lg"
-                        as="p"
-                      />
-                      <div className="flex items-center gap-3 mb-4">
-                        <MapPin className="w-5 h-5 text-secondary flex-shrink-0" />
-                        <InlineEditable
-                          value={`Free delivery within ${c.serviceAreaRadius}`}
-                          fieldName="serviceAreaRadius"
-                          onChange={(v) => updateField('serviceAreaRadius', v.replace('Free delivery within ', ''))}
-                          isEditMode={isEditMode}
-                          className="text-primary-foreground/90 font-semibold"
-                          as="span"
-                        />
-                      </div>
-                      <InlineEditable
-                        value={c.serviceAreaNote}
-                        fieldName="serviceAreaNote"
-                        onChange={(v) => updateField('serviceAreaNote', v)}
-                        isEditMode={isEditMode}
-                        className="text-primary-foreground/60 text-sm italic"
-                        as="p"
-                      />
-                    </div>
-                    <div className="bg-primary-foreground/5 rounded-2xl p-8">
-                      <h3 className="font-heading text-xl font-bold mb-6 text-center">Cities We Serve</h3>
-                      <div className="grid grid-cols-2 gap-3">
-                        {c.serviceAreaCities.map((city, index) => (
-                          <div key={index} className="flex items-center gap-2">
-                            <Check className="w-4 h-4 text-secondary flex-shrink-0" />
-                            <LocationCityText
-                              city={city}
-                              fieldName={`Service area city ${index + 1}`}
-                              onChange={(v) => {
-                                const updated = [...c.serviceAreaCities];
-                                updated[index] = v;
-                                updateField('serviceAreaCities', updated as unknown as string);
-                              }}
-                              isEditMode={isEditMode}
-                              currentSlug={slug}
-                              className="text-primary-foreground/80 text-sm"
-                              linkClassName="text-primary-foreground/90 hover:text-secondary text-sm underline-offset-4 hover:underline transition-colors"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
+                  <InlineEditable
+                    value={c.heroServiceText}
+                    fieldName="heroServiceText"
+                    onChange={(v) => updateField('heroServiceText', v)}
+                    isEditMode={isEditMode}
+                    className="font-heading font-bold text-xs tracking-[0.1em] uppercase text-ink-muted mb-5"
+                    as="p"
+                  />
 
-              {/* GUIDE SECTION */}
-              <section className="section-padding bg-background">
-                <div className="container-custom">
-                  <div className="grid lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                      <InlineEditable
-                        value={c.guideTagline}
-                        fieldName="guideTagline"
-                        onChange={(v) => updateField('guideTagline', v)}
-                        isEditMode={isEditMode}
-                        className="text-secondary font-heading uppercase tracking-widest mb-4"
-                        as="p"
-                      />
-                      <InlineEditable
-                        value={c.guideHeading}
-                        fieldName="guideHeading"
-                        onChange={(v) => updateField('guideHeading', v)}
-                        isEditMode={isEditMode}
-                        className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mb-6"
-                        as="h2"
-                      />
-                      <InlineEditable
-                        value={c.guideParagraph1}
-                        fieldName="guideParagraph1"
-                        onChange={(v) => updateField('guideParagraph1', v)}
-                        isEditMode={isEditMode}
-                        className="text-lg text-muted-foreground leading-relaxed mb-4"
-                        as="p"
-                      />
-                      <InlineEditable
-                        value={c.guideParagraph2}
-                        fieldName="guideParagraph2"
-                        type="textarea"
-                        onChange={(v) => updateField('guideParagraph2', v)}
-                        isEditMode={isEditMode}
-                        className="text-muted-foreground leading-relaxed mb-4"
-                        as="p"
-                      />
-                      <InlineEditable
-                        value={c.guideParagraph3}
-                        fieldName="guideParagraph3"
-                        type="textarea"
-                        onChange={(v) => updateField('guideParagraph3', v)}
-                        isEditMode={isEditMode}
-                        className="text-muted-foreground leading-relaxed mb-8"
-                        as="p"
-                      />
-                      <div className="grid grid-cols-4 gap-4 mb-8">
-                        {c.guideStats.map((stat, index) => (
-                          <div key={index} className="text-center">
-                            <InlineEditable
-                              value={stat.value}
-                              fieldName={`Stat ${index + 1} value`}
-                              onChange={(v) => {
-                                const updated = [...c.guideStats];
-                                updated[index] = { ...updated[index], value: v };
-                                updateField('guideStats', updated as unknown as string);
-                              }}
-                              isEditMode={isEditMode}
-                              className="text-3xl md:text-4xl font-heading text-primary font-bold"
-                              as="p"
-                            />
-                            <InlineEditable
-                              value={stat.label}
-                              fieldName={`Stat ${index + 1} label`}
-                              onChange={(v) => {
-                                const updated = [...c.guideStats];
-                                updated[index] = { ...updated[index], label: v };
-                                updateField('guideStats', updated as unknown as string);
-                              }}
-                              isEditMode={isEditMode}
-                              className="text-xs text-muted-foreground"
-                              as="p"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-4">
-                      {c.guideCredentials.map((cred, index) => {
-                        const CredIcon = getIcon(cred.icon, Home);
-                        return (
-                          <div key={index} className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-2xl p-6 text-center">
-                            <div className="w-12 h-12 mx-auto mb-4 bg-primary/10 rounded-xl flex items-center justify-center">
-                              <CredIcon className="w-6 h-6 text-primary" />
-                            </div>
-                            <InlineEditable
-                              value={cred.label}
-                              fieldName={`Credential ${index + 1} label`}
-                              onChange={(v) => {
-                                const updated = [...c.guideCredentials];
-                                updated[index] = { ...updated[index], label: v };
-                                updateField('guideCredentials', updated as unknown as string);
-                              }}
-                              isEditMode={isEditMode}
-                              className="font-heading text-foreground font-bold mb-1"
-                              as="h3"
-                            />
-                            <InlineEditable
-                              value={cred.sublabel}
-                              fieldName={`Credential ${index + 1} sublabel`}
-                              onChange={(v) => {
-                                const updated = [...c.guideCredentials];
-                                updated[index] = { ...updated[index], sublabel: v };
-                                updateField('guideCredentials', updated as unknown as string);
-                              }}
-                              isEditMode={isEditMode}
-                              className="text-sm text-muted-foreground"
-                              as="p"
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              {/* HOW IT WORKS SECTION */}
-              <section id="how-it-works" className="section-padding bg-muted/30">
-                <div className="container-custom">
-                  <div className="text-center mb-16">
-                    <InlineEditable
-                      value={c.howItWorksTagline}
-                      fieldName="howItWorksTagline"
-                      onChange={(v) => updateField('howItWorksTagline', v)}
-                      isEditMode={isEditMode}
-                      className="text-secondary font-heading uppercase tracking-widest mb-4"
-                      as="p"
-                    />
-                    <InlineEditable
-                      value={c.howItWorksHeading}
-                      fieldName="howItWorksHeading"
-                      onChange={(v) => updateField('howItWorksHeading', v)}
-                      isEditMode={isEditMode}
-                      className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4"
-                      as="h2"
-                    />
-                    <InlineEditable
-                      value={c.howItWorksSubheading}
-                      fieldName="howItWorksSubheading"
-                      onChange={(v) => updateField('howItWorksSubheading', v)}
-                      isEditMode={isEditMode}
-                      className="text-lg text-muted-foreground max-w-2xl mx-auto"
-                      as="p"
-                    />
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 mb-12">
-                    {c.howItWorksSteps.map((step, index) => {
-                      const Icon = howItWorksIcons[index] || Monitor;
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {c.heroBadges.map((badge, index) => {
+                      const BadgeIcon = getIcon(badge.icon, Truck);
                       return (
-                        <div key={index} className="relative">
-                          {index < c.howItWorksSteps.length - 1 && (
-                            <div className="hidden md:block absolute top-16 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-secondary/50 to-secondary/10" />
-                          )}
-                          <div className="relative bg-card rounded-2xl p-8 shadow-lg border border-border/50 text-center h-full">
-                            <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-secondary text-secondary-foreground rounded-full flex items-center justify-center font-heading font-bold text-lg shadow-lg">
-                              {index + 1}
-                            </div>
-                            <div className="w-20 h-20 mx-auto mb-6 mt-4 bg-primary/10 rounded-2xl flex items-center justify-center">
-                              <Icon className="w-10 h-10 text-primary" />
-                            </div>
-                            <InlineEditable
-                              value={step.title}
-                              fieldName={`Step ${index + 1} title`}
-                              onChange={(v) => {
-                                const updated = [...c.howItWorksSteps];
-                                updated[index] = { ...updated[index], title: v };
-                                updateField('howItWorksSteps', updated as unknown as string);
-                              }}
-                              isEditMode={isEditMode}
-                              className="font-heading text-xl font-bold text-foreground mb-4"
-                              as="h3"
-                            />
-                            <InlineEditable
-                              value={step.description}
-                              fieldName={`Step ${index + 1} description`}
-                              type="textarea"
-                              onChange={(v) => {
-                                const updated = [...c.howItWorksSteps];
-                                updated[index] = { ...updated[index], description: v };
-                                updateField('howItWorksSteps', updated as unknown as string);
-                              }}
-                              isEditMode={isEditMode}
-                              className="text-muted-foreground leading-relaxed"
-                              as="p"
-                            />
-                          </div>
+                        <div key={index} className="hero-badge-pill">
+                          <BadgeIcon className="w-4 h-4 text-rust shrink-0" />
+                          <InlineEditable
+                            value={badge.label}
+                            fieldName={`Hero badge ${index + 1}`}
+                            onChange={(v) => {
+                              const updated = [...c.heroBadges];
+                              updated[index] = { ...updated[index], label: v };
+                              updateField('heroBadges', updated as unknown as string);
+                            }}
+                            isEditMode={isEditMode}
+                            className="text-xs font-semibold text-navy leading-tight"
+                            as="span"
+                          />
                         </div>
                       );
                     })}
                   </div>
-                  <div className="text-center">
-                    <InlineEditableButton
-                      text={c.howItWorksButtonText}
-                      href={c.howItWorksButtonLink}
-                      onTextChange={(v) => updateField('howItWorksButtonText', v)}
-                      onHrefChange={(v) => updateField('howItWorksButtonLink', v)}
-                      isEditMode={isEditMode}
-                      isExternal={c.howItWorksButtonOpenInNewTab}
-                      onExternalChange={(v) => updateField('howItWorksButtonOpenInNewTab', v)}
-                    >
-                      <a
-                        href={c.howItWorksButtonLink}
-                        target={c.howItWorksButtonOpenInNewTab ? '_blank' : undefined}
-                        rel={c.howItWorksButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
-                      >
-                        <Button variant="hero" size="lg" className="text-lg px-10">
-                          {c.howItWorksButtonText}
-                        </Button>
-                      </a>
-                    </InlineEditableButton>
+                </div>
+
+                {/* Right: Framed Brochure Hero Photo */}
+                <div className="relative">
+                  <div className="relative aspect-[4/3] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-lg">
+                    <picture className="block w-full h-full">
+                      <source media="(max-width: 768px)" srcSet={getMobileHeroImage(IMAGES.heroShed)} />
+                      <img
+                        src={cloudinaryImages.heroShed}
+                        alt="Summit Portable Buildings storage shed"
+                        fetchPriority="high"
+                        loading="eager"
+                        decoding="async"
+                        width={1600}
+                        height={900}
+                        className="w-full h-full object-contain object-center"
+                      />
+                    </picture>
                   </div>
                 </div>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              {/* PRODUCTS SECTION */}
-              <section id="products" className="section-padding bg-background">
-                <div className="container-custom">
-                  <div className="text-center max-w-3xl mx-auto mb-16">
+          {/* SERVICE AREA SECTION */}
+          <section className="section-padding section-navy border-t-[3px] border-t-rust">
+            <div className="container-custom">
+              <div className="text-center mb-12 max-w-3xl mx-auto">
+                <InlineEditable
+                  value={c.serviceAreaTagline}
+                  fieldName="serviceAreaTagline"
+                  onChange={(v) => updateField('serviceAreaTagline', v)}
+                  isEditMode={isEditMode}
+                  className="font-heading font-extrabold text-[13px] tracking-[0.14em] uppercase text-[#F07B5B] mb-2"
+                  as="p"
+                />
+                <InlineEditable
+                  value={c.serviceAreaHeading}
+                  fieldName="serviceAreaHeading"
+                  onChange={(v) => updateField('serviceAreaHeading', v)}
+                  isEditMode={isEditMode}
+                  className="display-title text-3xl md:text-4xl lg:text-[2.75rem] text-white"
+                  as="h2"
+                />
+                <div className="rust-rule-centered" />
+                <InlineEditable
+                  value={c.serviceAreaSubheading}
+                  fieldName="serviceAreaSubheading"
+                  type="textarea"
+                  onChange={(v) => updateField('serviceAreaSubheading', v)}
+                  isEditMode={isEditMode}
+                  className="text-lg text-white/80 max-w-2xl mx-auto"
+                  as="p"
+                />
+              </div>
+              <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+                <div>
+                  <InlineEditable
+                    value={c.serviceAreaDescription}
+                    fieldName="serviceAreaDescription"
+                    type="textarea"
+                    onChange={(v) => updateField('serviceAreaDescription', v)}
+                    isEditMode={isEditMode}
+                    className="text-white/80 leading-relaxed mb-8 text-lg"
+                    as="p"
+                  />
+                  <div className="inline-flex items-center gap-3 bg-white/[0.06] border border-white/15 border-l-[3px] border-l-rust rounded-md px-4 py-3 mb-4">
+                    <MapPin className="w-5 h-5 text-[#F07B5B] flex-shrink-0" />
                     <InlineEditable
-                      value={c.productsTagline}
-                      fieldName="productsTagline"
-                      onChange={(v) => updateField('productsTagline', v)}
+                      value={`Free delivery within ${c.serviceAreaRadius}`}
+                      fieldName="serviceAreaRadius"
+                      onChange={(v) => updateField('serviceAreaRadius', v.replace('Free delivery within ', ''))}
                       isEditMode={isEditMode}
-                      className="text-secondary font-heading uppercase tracking-widest mb-3"
-                      as="p"
+                      className="text-white font-semibold"
+                      as="span"
                     />
+                  </div>
+                  <InlineEditable
+                    value={c.serviceAreaNote}
+                    fieldName="serviceAreaNote"
+                    onChange={(v) => updateField('serviceAreaNote', v)}
+                    isEditMode={isEditMode}
+                    className="text-white/65 text-sm italic"
+                    as="p"
+                  />
+                </div>
+                <div className="bg-white/[0.055] border border-white/10 border-t-[3px] border-t-rust rounded-[12px] p-7 sm:p-8">
+                  <h3 className="font-heading text-xl font-black uppercase tracking-[0.04em] text-white mb-5 text-center">
+                    Cities We Serve
+                  </h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    {c.serviceAreaCities.map((city, index) => (
+                      <div key={index} className="flex items-center gap-2">
+                        <Check className="w-4 h-4 text-[#F07B5B] flex-shrink-0" />
+                        <LocationCityText
+                          city={city}
+                          fieldName={`Service area city ${index + 1}`}
+                          onChange={(v) => {
+                            const updated = [...c.serviceAreaCities];
+                            updated[index] = v;
+                            updateField('serviceAreaCities', updated as unknown as string);
+                          }}
+                          isEditMode={isEditMode}
+                          currentSlug={slug}
+                          className="text-white/85 text-sm"
+                          linkClassName="text-white hover:text-[#F07B5B] text-sm underline-offset-4 hover:underline transition-colors"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* GUIDE SECTION */}
+          <section className="section-padding bg-white">
+            <div className="container-custom">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <span className="w-8 h-[2.5px] bg-rust shrink-0" />
                     <InlineEditable
-                      value={c.productsHeading}
-                      fieldName="productsHeading"
-                      onChange={(v) => updateField('productsHeading', v)}
+                      value={c.guideTagline}
+                      fieldName="guideTagline"
+                      onChange={(v) => updateField('guideTagline', v)}
                       isEditMode={isEditMode}
-                      className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mb-6"
-                      as="h2"
-                    />
-                    <InlineEditable
-                      value={c.productsSubheading}
-                      fieldName="productsSubheading"
-                      onChange={(v) => updateField('productsSubheading', v)}
-                      isEditMode={isEditMode}
-                      className="text-muted-foreground text-lg"
+                      className="eyebrow"
                       as="p"
                     />
                   </div>
-                  <div className="bg-card rounded-lg shadow-lg overflow-hidden">
-                    <div className="bg-primary py-5 px-6">
+                  <InlineEditable
+                    value={c.guideHeading}
+                    fieldName="guideHeading"
+                    onChange={(v) => updateField('guideHeading', v)}
+                    isEditMode={isEditMode}
+                    className="display-title text-3xl md:text-4xl lg:text-[2.6rem]"
+                    as="h2"
+                  />
+                  <div className="rust-rule" />
+                  <InlineEditable
+                    value={c.guideParagraph1}
+                    fieldName="guideParagraph1"
+                    onChange={(v) => updateField('guideParagraph1', v)}
+                    isEditMode={isEditMode}
+                    className="text-lg text-ink font-medium leading-relaxed mb-4"
+                    as="p"
+                  />
+                  <InlineEditable
+                    value={c.guideParagraph2}
+                    fieldName="guideParagraph2"
+                    type="textarea"
+                    onChange={(v) => updateField('guideParagraph2', v)}
+                    isEditMode={isEditMode}
+                    className="text-ink-muted leading-relaxed mb-4"
+                    as="p"
+                  />
+                  <InlineEditable
+                    value={c.guideParagraph3}
+                    fieldName="guideParagraph3"
+                    type="textarea"
+                    onChange={(v) => updateField('guideParagraph3', v)}
+                    isEditMode={isEditMode}
+                    className="text-ink-muted leading-relaxed mb-8"
+                    as="p"
+                  />
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    {c.guideStats.map((stat, index) => (
+                      <div key={index} className="bg-paper border border-rule border-t-[3px] border-t-rust rounded-[10px] p-4 text-center">
+                        <InlineEditable
+                          value={stat.value}
+                          fieldName={`Stat ${index + 1} value`}
+                          onChange={(v) => {
+                            const updated = [...c.guideStats];
+                            updated[index] = { ...updated[index], value: v };
+                            updateField('guideStats', updated as unknown as string);
+                          }}
+                          isEditMode={isEditMode}
+                          className="text-2xl md:text-3xl font-heading text-navy font-black"
+                          as="p"
+                        />
+                        <InlineEditable
+                          value={stat.label}
+                          fieldName={`Stat ${index + 1} label`}
+                          onChange={(v) => {
+                            const updated = [...c.guideStats];
+                            updated[index] = { ...updated[index], label: v };
+                            updateField('guideStats', updated as unknown as string);
+                          }}
+                          isEditMode={isEditMode}
+                          className="text-xs text-ink-muted font-semibold mt-1"
+                          as="p"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {c.guideCredentials.map((cred, index) => {
+                    const CredIcon = getIcon(cred.icon, Home);
+                    return (
+                      <div key={index} className="bg-white rounded-[12px] p-6 border border-rule border-t-[3px] border-t-rust shadow-sm text-center">
+                        <div className="w-12 h-12 mx-auto mb-4 bg-sky-top border border-navy/15 rounded-lg flex items-center justify-center">
+                          <CredIcon className="w-6 h-6 text-navy" />
+                        </div>
+                        <InlineEditable
+                          value={cred.label}
+                          fieldName={`Credential ${index + 1} label`}
+                          onChange={(v) => {
+                            const updated = [...c.guideCredentials];
+                            updated[index] = { ...updated[index], label: v };
+                            updateField('guideCredentials', updated as unknown as string);
+                          }}
+                          isEditMode={isEditMode}
+                          className="font-heading text-navy font-extrabold uppercase tracking-tight mb-1"
+                          as="h3"
+                        />
+                        <InlineEditable
+                          value={cred.sublabel}
+                          fieldName={`Credential ${index + 1} sublabel`}
+                          onChange={(v) => {
+                            const updated = [...c.guideCredentials];
+                            updated[index] = { ...updated[index], sublabel: v };
+                            updateField('guideCredentials', updated as unknown as string);
+                          }}
+                          isEditMode={isEditMode}
+                          className="text-sm text-ink-muted"
+                          as="p"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* HOW IT WORKS SECTION */}
+          <section id="how-it-works" className="section-padding section-paper border-y border-rule scroll-mt-24">
+            <div className="container-custom">
+              <div className="text-center mb-14 max-w-3xl mx-auto">
+                <InlineEditable
+                  value={c.howItWorksTagline}
+                  fieldName="howItWorksTagline"
+                  onChange={(v) => updateField('howItWorksTagline', v)}
+                  isEditMode={isEditMode}
+                  className="eyebrow mb-2"
+                  as="p"
+                />
+                <InlineEditable
+                  value={c.howItWorksHeading}
+                  fieldName="howItWorksHeading"
+                  onChange={(v) => updateField('howItWorksHeading', v)}
+                  isEditMode={isEditMode}
+                  className="display-title text-3xl md:text-4xl lg:text-[2.75rem]"
+                  as="h2"
+                />
+                <div className="rust-rule-centered" />
+                <InlineEditable
+                  value={c.howItWorksSubheading}
+                  fieldName="howItWorksSubheading"
+                  onChange={(v) => updateField('howItWorksSubheading', v)}
+                  isEditMode={isEditMode}
+                  className="text-lg text-ink-muted max-w-2xl mx-auto"
+                  as="p"
+                />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8 mb-12">
+                {c.howItWorksSteps.map((step, index) => {
+                  const Icon = howItWorksIcons[index] || Monitor;
+                  return (
+                    <div key={index} className="relative bg-white rounded-[12px] p-7 border border-rule border-t-[3px] border-t-rust shadow-sm text-center h-full">
+                      <div className="inline-flex items-center justify-center w-9 h-9 bg-navy text-white rounded-md font-heading font-black text-sm mb-5">
+                        0{index + 1}
+                      </div>
+                      <div className="w-16 h-16 mx-auto mb-5 bg-sky-top border border-navy/15 rounded-xl flex items-center justify-center">
+                        <Icon className="w-8 h-8 text-navy" />
+                      </div>
                       <InlineEditable
-                        value={c.productsSectionTitle}
-                        fieldName="productsSectionTitle"
-                        onChange={(v) => updateField('productsSectionTitle', v)}
+                        value={step.title}
+                        fieldName={`Step ${index + 1} title`}
+                        onChange={(v) => {
+                          const updated = [...c.howItWorksSteps];
+                          updated[index] = { ...updated[index], title: v };
+                          updateField('howItWorksSteps', updated as unknown as string);
+                        }}
                         isEditMode={isEditMode}
-                        className="text-2xl md:text-3xl font-heading font-bold text-primary-foreground text-center uppercase tracking-wide"
+                        className="font-heading text-xl font-extrabold uppercase text-navy mb-3"
                         as="h3"
                       />
+                      <InlineEditable
+                        value={step.description}
+                        fieldName={`Step ${index + 1} description`}
+                        type="textarea"
+                        onChange={(v) => {
+                          const updated = [...c.howItWorksSteps];
+                          updated[index] = { ...updated[index], description: v };
+                          updateField('howItWorksSteps', updated as unknown as string);
+                        }}
+                        isEditMode={isEditMode}
+                        className="text-ink-muted leading-relaxed text-sm"
+                        as="p"
+                      />
                     </div>
-                    <div className="p-6 md:p-10">
-                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-5xl mx-auto">
-                        {c.productsStyles.map((style, index) => (
-                          <div key={style.id} className="text-center group">
-                            <Link
-                              href={style.link}
-                              target={style.openInNewTab ? '_blank' : undefined}
-                              rel={style.openInNewTab ? 'noopener noreferrer' : undefined}
-                              className="block"
-                              tabIndex={isEditMode ? -1 : 0}
-                              aria-hidden={isEditMode}
-                              onClick={isEditMode ? (e) => e.preventDefault() : undefined}
-                            >
-                              <div className="aspect-[4/3] mb-4 overflow-hidden rounded-lg shadow-sm bg-muted">
-                                <InlineEditableImage
-                                  src={getCatalogTileImage({ link: style.link, name: style.name }, style.image)}
-                                  alt={`${style.name} storage building style - Summit Portable Buildings`}
-                                  onImageChange={(url) => {
-                                    const updated = [...c.productsStyles];
-                                    updated[index] = { ...updated[index], image: url };
-                                    updateField('productsStyles', updated as unknown as string);
-                                  }}
-                                  isEditMode={isEditMode}
-                                  imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain object-center"
-                                />
-                              </div>
-                            </Link>
-                            {isEditMode ? (
-                              <InlineEditableLink
-                                text={style.name}
-                                href={style.link}
-                                onTextChange={(text) => {
-                                  const updated = [...c.productsStyles];
-                                  updated[index] = { ...updated[index], name: text };
-                                  updateField('productsStyles', updated as unknown as string);
-                                }}
-                                onHrefChange={(href) => {
-                                  const updated = [...c.productsStyles];
-                                  updated[index] = { ...updated[index], link: href };
-                                  updateField('productsStyles', updated as unknown as string);
-                                }}
-                                isEditMode={isEditMode}
-                                isExternal={style.openInNewTab}
-                                onExternalChange={(ext) => {
-                                  const updated = [...c.productsStyles];
-                                  updated[index] = { ...updated[index], openInNewTab: ext };
-                                  updateField('productsStyles', updated as unknown as string);
-                                }}
-                              />
-                            ) : (
-                              <Link href={style.link} className="block">
-                                <h3 className="font-heading font-bold text-foreground group-hover:text-primary transition-colors">
-                                  {style.name}
-                                </h3>
-                              </Link>
-                            )}
-                            <InlineEditable
-                              value={style.subtitle}
-                              fieldName={`Product ${index + 1} subtitle`}
-                              onChange={(v) => {
+                  );
+                })}
+              </div>
+              <div className="text-center">
+                <InlineEditableButton
+                  text={c.howItWorksButtonText}
+                  href={c.howItWorksButtonLink}
+                  onTextChange={(v) => updateField('howItWorksButtonText', v)}
+                  onHrefChange={(v) => updateField('howItWorksButtonLink', v)}
+                  isEditMode={isEditMode}
+                  isExternal={c.howItWorksButtonOpenInNewTab}
+                  onExternalChange={(v) => updateField('howItWorksButtonOpenInNewTab', v)}
+                >
+                  <a
+                    href={c.howItWorksButtonLink}
+                    target={c.howItWorksButtonOpenInNewTab ? '_blank' : undefined}
+                    rel={c.howItWorksButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                    className="btn-brochure-rust"
+                  >
+                    {c.howItWorksButtonText}
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </InlineEditableButton>
+              </div>
+            </div>
+          </section>
+
+          {/* PRODUCTS SECTION */}
+          <section id="products" className="section-padding bg-white scroll-mt-24">
+            <div className="container-custom">
+              <div className="text-center max-w-3xl mx-auto mb-14">
+                <InlineEditable
+                  value={c.productsTagline}
+                  fieldName="productsTagline"
+                  onChange={(v) => updateField('productsTagline', v)}
+                  isEditMode={isEditMode}
+                  className="eyebrow mb-2"
+                  as="p"
+                />
+                <InlineEditable
+                  value={c.productsHeading}
+                  fieldName="productsHeading"
+                  onChange={(v) => updateField('productsHeading', v)}
+                  isEditMode={isEditMode}
+                  className="display-title text-3xl md:text-4xl lg:text-[2.75rem]"
+                  as="h2"
+                />
+                <div className="rust-rule-centered" />
+                <InlineEditable
+                  value={c.productsSubheading}
+                  fieldName="productsSubheading"
+                  onChange={(v) => updateField('productsSubheading', v)}
+                  isEditMode={isEditMode}
+                  className="text-ink-muted text-lg"
+                  as="p"
+                />
+              </div>
+              <div className="bg-white rounded-[12px] border-[1.25px] border-navy shadow-md overflow-hidden">
+                <div className="bg-navy px-6 py-4 border-b-[3px] border-b-rust text-white">
+                  <InlineEditable
+                    value={c.productsSectionTitle}
+                    fieldName="productsSectionTitle"
+                    onChange={(v) => updateField('productsSectionTitle', v)}
+                    isEditMode={isEditMode}
+                    className="text-xl md:text-2xl font-heading font-black text-white text-center uppercase tracking-[0.04em]"
+                    as="h3"
+                  />
+                </div>
+                <div className="p-6 md:p-10">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-5xl mx-auto">
+                    {c.productsStyles.map((style, index) => (
+                      <div key={style.id} className="text-center group">
+                        <Link
+                          href={style.link}
+                          target={style.openInNewTab ? '_blank' : undefined}
+                          rel={style.openInNewTab ? 'noopener noreferrer' : undefined}
+                          className="block"
+                          tabIndex={isEditMode ? -1 : 0}
+                          aria-hidden={isEditMode}
+                          onClick={isEditMode ? (e) => e.preventDefault() : undefined}
+                        >
+                          <div className="aspect-[4/3] mb-3.5 overflow-hidden rounded-[8px] border-[1.25px] border-navy bg-sky-top shadow-sm">
+                            <InlineEditableImage
+                              src={getCatalogTileImage({ link: style.link, name: style.name }, style.image)}
+                              alt={`${style.name} storage building style - Summit Portable Buildings`}
+                              onImageChange={(url) => {
                                 const updated = [...c.productsStyles];
-                                updated[index] = { ...updated[index], subtitle: v };
+                                updated[index] = { ...updated[index], image: url };
                                 updateField('productsStyles', updated as unknown as string);
                               }}
                               isEditMode={isEditMode}
-                              className="text-sm text-muted-foreground mt-1"
-                              as="p"
+                              imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain object-center"
                             />
                           </div>
-                        ))}
+                        </Link>
+                        {isEditMode ? (
+                          <InlineEditableLink
+                            text={style.name}
+                            href={style.link}
+                            onTextChange={(text) => {
+                              const updated = [...c.productsStyles];
+                              updated[index] = { ...updated[index], name: text };
+                              updateField('productsStyles', updated as unknown as string);
+                            }}
+                            onHrefChange={(href) => {
+                              const updated = [...c.productsStyles];
+                              updated[index] = { ...updated[index], link: href };
+                              updateField('productsStyles', updated as unknown as string);
+                            }}
+                            isEditMode={isEditMode}
+                            isExternal={style.openInNewTab}
+                            onExternalChange={(ext) => {
+                              const updated = [...c.productsStyles];
+                              updated[index] = { ...updated[index], openInNewTab: ext };
+                              updateField('productsStyles', updated as unknown as string);
+                            }}
+                          />
+                        ) : (
+                          <Link href={style.link} className="block">
+                            <h3 className="font-heading font-extrabold uppercase text-sm text-navy group-hover:text-rust transition-colors">
+                              {style.name}
+                            </h3>
+                          </Link>
+                        )}
+                        <InlineEditable
+                          value={style.subtitle}
+                          fieldName={`Product ${index + 1} subtitle`}
+                          onChange={(v) => {
+                            const updated = [...c.productsStyles];
+                            updated[index] = { ...updated[index], subtitle: v };
+                            updateField('productsStyles', updated as unknown as string);
+                          }}
+                          isEditMode={isEditMode}
+                          className="text-xs text-ink-muted mt-1"
+                          as="p"
+                        />
                       </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              {/* CTA BANNER SECTION */}
-              <section className="section-padding bg-navy text-primary-foreground">
-                <div className="container-custom text-center max-w-4xl mx-auto">
+          {/* CTA BANNER SECTION */}
+          <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust relative overflow-hidden">
+            <div className="container-custom text-center max-w-4xl mx-auto">
+              <InlineEditable
+                value={c.ctaBannerBadge}
+                fieldName="ctaBannerBadge"
+                onChange={(v) => updateField('ctaBannerBadge', v)}
+                isEditMode={isEditMode}
+                className="font-heading font-extrabold text-[13px] tracking-[0.14em] uppercase text-[#F07B5B] mb-2 block"
+                as="span"
+              />
+              <InlineEditable
+                value={c.ctaBannerHeading}
+                fieldName="ctaBannerHeading"
+                onChange={(v) => updateField('ctaBannerHeading', v)}
+                isEditMode={isEditMode}
+                className="display-title text-3xl md:text-4xl lg:text-[2.75rem] text-white"
+                as="h2"
+              />
+              <div className="rust-rule-centered" />
+              <InlineEditable
+                value={c.ctaBannerDescription1}
+                fieldName="ctaBannerDescription1"
+                type="textarea"
+                onChange={(v) => updateField('ctaBannerDescription1', v)}
+                isEditMode={isEditMode}
+                className="text-lg text-white/80 mb-4 max-w-3xl mx-auto leading-relaxed"
+                as="p"
+              />
+              <InlineEditable
+                value={c.ctaBannerDescription2}
+                fieldName="ctaBannerDescription2"
+                type="textarea"
+                onChange={(v) => updateField('ctaBannerDescription2', v)}
+                isEditMode={isEditMode}
+                className="text-base text-white/75 mb-9 max-w-3xl mx-auto leading-relaxed"
+                as="p"
+              />
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <InlineEditableButton
+                  text={c.ctaBannerButton}
+                  href={c.ctaBannerButtonLink}
+                  onTextChange={(v) => updateField('ctaBannerButton', v)}
+                  onHrefChange={(v) => updateField('ctaBannerButtonLink', v)}
+                  isEditMode={isEditMode}
+                  isExternal={c.ctaBannerButtonOpenInNewTab}
+                  onExternalChange={(v) => updateField('ctaBannerButtonOpenInNewTab', v)}
+                >
+                  <a
+                    href={c.ctaBannerButtonLink}
+                    target={c.ctaBannerButtonOpenInNewTab ? '_blank' : undefined}
+                    rel={c.ctaBannerButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                    className="btn-brochure-rust"
+                  >
+                    {c.ctaBannerButton}
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </InlineEditableButton>
+                <a
+                  href={`tel:${c.ctaBannerPhoneNumber.replace(/\D/g, '')}`}
+                  className="btn-brochure-outline-white"
+                >
+                  <Phone className="w-4 h-4" />
                   <InlineEditable
-                    value={c.ctaBannerBadge}
-                    fieldName="ctaBannerBadge"
-                    onChange={(v) => updateField('ctaBannerBadge', v)}
+                    value={c.ctaBannerPhoneNumber}
+                    fieldName="ctaBannerPhoneNumber"
+                    onChange={(v) => updateField('ctaBannerPhoneNumber', v)}
                     isEditMode={isEditMode}
-                    className="inline-block bg-secondary/20 text-secondary font-heading uppercase tracking-widest text-sm px-4 py-2 rounded-full mb-6"
+                    className=""
                     as="span"
                   />
-                  <InlineEditable
-                    value={c.ctaBannerHeading}
-                    fieldName="ctaBannerHeading"
-                    onChange={(v) => updateField('ctaBannerHeading', v)}
-                    isEditMode={isEditMode}
-                    className="text-3xl md:text-4xl lg:text-5xl font-heading mb-8"
-                    as="h2"
-                  />
-                  <InlineEditable
-                    value={c.ctaBannerDescription1}
-                    fieldName="ctaBannerDescription1"
-                    type="textarea"
-                    onChange={(v) => updateField('ctaBannerDescription1', v)}
-                    isEditMode={isEditMode}
-                    className="text-lg text-primary-foreground/80 mb-4 max-w-3xl mx-auto"
-                    as="p"
-                  />
-                  <InlineEditable
-                    value={c.ctaBannerDescription2}
-                    fieldName="ctaBannerDescription2"
-                    type="textarea"
-                    onChange={(v) => updateField('ctaBannerDescription2', v)}
-                    isEditMode={isEditMode}
-                    className="text-lg text-primary-foreground/80 mb-10 max-w-3xl mx-auto"
-                    as="p"
-                  />
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <InlineEditableButton
-                      text={c.ctaBannerButton}
-                      href={c.ctaBannerButtonLink}
-                      onTextChange={(v) => updateField('ctaBannerButton', v)}
-                      onHrefChange={(v) => updateField('ctaBannerButtonLink', v)}
-                      isEditMode={isEditMode}
-                      isExternal={c.ctaBannerButtonOpenInNewTab}
-                      onExternalChange={(v) => updateField('ctaBannerButtonOpenInNewTab', v)}
-                    >
-                      <a
-                        href={c.ctaBannerButtonLink}
-                        target={c.ctaBannerButtonOpenInNewTab ? '_blank' : undefined}
-                        rel={c.ctaBannerButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
-                      >
-                        <Button variant="hero" size="xl">
-                          {c.ctaBannerButton}
-                          <ArrowRight className="w-5 h-5" />
-                        </Button>
-                      </a>
-                    </InlineEditableButton>
-                    <a href={`tel:${c.ctaBannerPhoneNumber.replace(/\D/g, '')}`} className="flex items-center gap-2 text-secondary hover:text-secondary/80 transition-colors">
-                      <Phone className="w-5 h-5" />
-                      <InlineEditable
-                        value={c.ctaBannerPhoneNumber}
-                        fieldName="ctaBannerPhoneNumber"
-                        onChange={(v) => updateField('ctaBannerPhoneNumber', v)}
-                        isEditMode={isEditMode}
-                        className="text-lg font-semibold"
-                        as="span"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </section>
+                </a>
+              </div>
+            </div>
+          </section>
 
-              {/* CONTACT SECTION */}
-              <section id="contact" className="section-padding bg-background">
-                <div className="container-custom">
-                  <div className="text-center mb-12">
-                    <InlineEditable
-                      value={c.contactTagline}
-                      fieldName="contactTagline"
-                      onChange={(v) => updateField('contactTagline', v)}
-                      isEditMode={isEditMode}
-                      className="text-secondary font-heading uppercase tracking-widest mb-4"
-                      as="p"
-                    />
-                    <InlineEditable
-                      value={c.contactHeading}
-                      fieldName="contactHeading"
-                      onChange={(v) => updateField('contactHeading', v)}
-                      isEditMode={isEditMode}
-                      className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mb-4"
-                      as="h2"
-                    />
-                    <InlineEditable
-                      value={c.contactSubheading}
-                      fieldName="contactSubheading"
-                      type="textarea"
-                      onChange={(v) => updateField('contactSubheading', v)}
-                      isEditMode={isEditMode}
-                      className="text-muted-foreground max-w-2xl mx-auto"
-                      as="p"
-                    />
+          {/* CONTACT SECTION */}
+          <section id="contact" className="section-padding section-sky-contact border-t border-rule scroll-mt-24">
+            <div className="container-custom">
+              <div className="text-center mb-12 max-w-3xl mx-auto">
+                <InlineEditable
+                  value={c.contactTagline}
+                  fieldName="contactTagline"
+                  onChange={(v) => updateField('contactTagline', v)}
+                  isEditMode={isEditMode}
+                  className="eyebrow mb-2"
+                  as="p"
+                />
+                <InlineEditable
+                  value={c.contactHeading}
+                  fieldName="contactHeading"
+                  onChange={(v) => updateField('contactHeading', v)}
+                  isEditMode={isEditMode}
+                  className="display-title text-3xl md:text-4xl lg:text-[2.75rem]"
+                  as="h2"
+                />
+                <div className="rust-rule-centered" />
+                <InlineEditable
+                  value={c.contactSubheading}
+                  fieldName="contactSubheading"
+                  type="textarea"
+                  onChange={(v) => updateField('contactSubheading', v)}
+                  isEditMode={isEditMode}
+                  className="text-ink-muted text-lg max-w-2xl mx-auto"
+                  as="p"
+                />
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.85fr] gap-8 items-start">
+                <div className="bg-white p-7 sm:p-9 rounded-[12px] border-[1.25px] border-navy shadow-md">
+                  <ContactForm />
+                </div>
+                <div className="bg-navy border-t-4 border-t-rust rounded-[12px] p-7 sm:p-8 text-white shadow-md space-y-6">
+                  <div>
+                    <h3 className="font-heading font-black uppercase tracking-[0.03em] text-2xl text-white">
+                      Contact Us Today
+                    </h3>
+                    <div className="w-11 h-[2px] bg-white/80 mt-3" />
                   </div>
-                  <div className="grid lg:grid-cols-2 gap-12">
-                    <ContactForm />
-                    <div className="space-y-8">
-                      <div className="bg-muted/30 rounded-2xl p-8">
-                        <div className="flex items-center gap-3 mb-4">
-                          <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                            <Phone className="w-5 h-5 text-primary" />
-                          </div>
-                          <InlineEditable
-                            value={c.contactCallTitle}
-                            fieldName="contactCallTitle"
-                            onChange={(v) => updateField('contactCallTitle', v)}
-                            isEditMode={isEditMode}
-                            className="font-heading text-lg font-bold text-foreground"
-                            as="h3"
-                          />
-                        </div>
-                        <a href={`tel:${c.contactPhoneNumber.replace(/\D/g, '')}`} className="text-2xl font-heading text-primary hover:text-primary/80 transition-colors">
-                          <InlineEditable
-                            value={c.contactPhoneNumber}
-                            fieldName="contactPhoneNumber"
-                            onChange={(v) => updateField('contactPhoneNumber', v)}
-                            isEditMode={isEditMode}
-                            className=""
-                            as="span"
-                          />
-                        </a>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full border-2 border-rust-light bg-rust/15 flex items-center justify-center shrink-0">
+                      <Phone className="w-5 h-5 text-[#F5977D]" />
+                    </div>
+                    <div>
+                      <InlineEditable
+                        value={c.contactCallTitle}
+                        fieldName="contactCallTitle"
+                        onChange={(v) => updateField('contactCallTitle', v)}
+                        isEditMode={isEditMode}
+                        className="font-heading font-extrabold uppercase text-xs tracking-[0.1em] text-[#F07B5B] mb-1"
+                        as="p"
+                      />
+                      <a
+                        href={`tel:${c.contactPhoneNumber.replace(/\D/g, '')}`}
+                        className="font-heading font-black text-2xl text-white hover:text-[#F5977D] transition-colors"
+                      >
+                        <InlineEditable
+                          value={c.contactPhoneNumber}
+                          fieldName="contactPhoneNumber"
+                          onChange={(v) => updateField('contactPhoneNumber', v)}
+                          isEditMode={isEditMode}
+                          className=""
+                          as="span"
+                        />
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full border-2 border-rust-light bg-rust/15 flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 text-[#F5977D]" />
+                    </div>
+                    <div>
+                      <InlineEditable
+                        value={c.contactLocationTitle}
+                        fieldName="contactLocationTitle"
+                        onChange={(v) => updateField('contactLocationTitle', v)}
+                        isEditMode={isEditMode}
+                        className="font-heading font-extrabold uppercase text-xs tracking-[0.1em] text-[#F07B5B] mb-1"
+                        as="p"
+                      />
+                      <div className="text-white/85 text-sm leading-relaxed">
+                        <InlineEditable
+                          value={c.contactAddress1}
+                          fieldName="contactAddress1"
+                          onChange={(v) => updateField('contactAddress1', v)}
+                          isEditMode={isEditMode}
+                          as="p"
+                        />
+                        <InlineEditable
+                          value={c.contactAddress2}
+                          fieldName="contactAddress2"
+                          onChange={(v) => updateField('contactAddress2', v)}
+                          isEditMode={isEditMode}
+                          as="p"
+                        />
                       </div>
-                      <div className="bg-muted/30 rounded-2xl p-8">
-                        <div className="flex items-center gap-3 mb-4">
-                          <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                            <MapPin className="w-5 h-5 text-primary" />
-                          </div>
-                          <InlineEditable
-                            value={c.contactLocationTitle}
-                            fieldName="contactLocationTitle"
-                            onChange={(v) => updateField('contactLocationTitle', v)}
-                            isEditMode={isEditMode}
-                            className="font-heading text-lg font-bold text-foreground"
-                            as="h3"
-                          />
-                        </div>
-                        <div>
-                          <InlineEditable
-                            value={c.contactAddress1}
-                            fieldName="contactAddress1"
-                            onChange={(v) => updateField('contactAddress1', v)}
-                            isEditMode={isEditMode}
-                            className="text-muted-foreground"
-                            as="p"
-                          />
-                          <InlineEditable
-                            value={c.contactAddress2}
-                            fieldName="contactAddress2"
-                            onChange={(v) => updateField('contactAddress2', v)}
-                            isEditMode={isEditMode}
-                            className="text-muted-foreground"
-                            as="p"
-                          />
-                        </div>
-                      </div>
-                      <div className="bg-muted/30 rounded-2xl p-8">
-                        <div className="flex items-center gap-3 mb-4">
-                          <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-                            <Clock className="w-5 h-5 text-primary" />
-                          </div>
-                          <InlineEditable
-                            value={c.contactHoursTitle}
-                            fieldName="contactHoursTitle"
-                            onChange={(v) => updateField('contactHoursTitle', v)}
-                            isEditMode={isEditMode}
-                            className="font-heading text-lg font-bold text-foreground"
-                            as="h3"
-                          />
-                        </div>
-                        <div>
-                          <InlineEditable
-                            value={c.contactHours1}
-                            fieldName="contactHours1"
-                            onChange={(v) => updateField('contactHours1', v)}
-                            isEditMode={isEditMode}
-                            className="text-muted-foreground"
-                            as="p"
-                          />
-                          <InlineEditable
-                            value={c.contactHours2}
-                            fieldName="contactHours2"
-                            onChange={(v) => updateField('contactHours2', v)}
-                            isEditMode={isEditMode}
-                            className="text-muted-foreground"
-                            as="p"
-                          />
-                        </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full border-2 border-rust-light bg-rust/15 flex items-center justify-center shrink-0">
+                      <Clock className="w-5 h-5 text-[#F5977D]" />
+                    </div>
+                    <div>
+                      <InlineEditable
+                        value={c.contactHoursTitle}
+                        fieldName="contactHoursTitle"
+                        onChange={(v) => updateField('contactHoursTitle', v)}
+                        isEditMode={isEditMode}
+                        className="font-heading font-extrabold uppercase text-xs tracking-[0.1em] text-[#F07B5B] mb-1"
+                        as="p"
+                      />
+                      <div className="text-white/85 text-sm leading-relaxed">
+                        <InlineEditable
+                          value={c.contactHours1}
+                          fieldName="contactHours1"
+                          onChange={(v) => updateField('contactHours1', v)}
+                          isEditMode={isEditMode}
+                          as="p"
+                        />
+                        <InlineEditable
+                          value={c.contactHours2}
+                          fieldName="contactHours2"
+                          onChange={(v) => updateField('contactHours2', v)}
+                          isEditMode={isEditMode}
+                          as="p"
+                        />
                       </div>
                     </div>
                   </div>
                 </div>
-              </section>
+              </div>
             </div>
-          </div>
-        </>
+          </section>
+        </div>
       )}
     </EditablePageWrapper>
   );
