@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { Oswald, Open_Sans } from "next/font/google";
+import { Archivo, Outfit } from "next/font/google";
 import Script from "next/script";
 import Providers from "./providers";
 import "./globals.css";
 
 const GTM_ID = "GTM-W65NW3KB";
 
-const oswald = Oswald({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-oswald",
+  variable: "--font-archivo",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["700", "800", "900"],
 });
 
-const openSans = Open_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-open-sans",
+  variable: "--font-outfit",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -84,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${oswald.variable} ${openSans.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${outfit.variable}`}>
       <head>
         {/* Preconnect to Cloudinary (serves logo + product images) */}
         <link rel="preconnect" href="https://res.cloudinary.com" />

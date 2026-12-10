@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Truck, CreditCard, Shield } from 'lucide-react';
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import { normalizeProductHeroTitle } from '@/lib/seo-overrides';
+import MountainBand from '@/components/MountainBand';
 
 interface CTAButton {
   text: string;
@@ -36,6 +36,7 @@ interface ProductHeroProps {
   showDeliveryBadge?: boolean;
   ctaButtons?: CTAButton[]; // Custom CTA buttons
   extraContent?: React.ReactNode; // For things like the badges in Carports
+  warrantyLabel?: string; // e.g., "2-Year Warranty" for Budget Pro+, "5-Year Warranty" for Pro/Metal
   // Edit mode props
   isEditMode?: boolean;
   onUpdateField?: (field: string, value: string) => void;
@@ -70,6 +71,7 @@ const ProductHero = ({
   showDeliveryBadge = true,
   ctaButtons = defaultCTAButtons,
   extraContent,
+  warrantyLabel = 'Up to 5-Year Warranty',
   isEditMode = false,
   onUpdateField,
 }: ProductHeroProps) => {
@@ -126,18 +128,18 @@ const ProductHero = ({
         titlePosition,
       });
       if (resolved.titlePosition === 'only') {
-        return <span className="text-secondary">{resolved.titleHighlight}</span>;
+        return <span className="text-rust">{resolved.titleHighlight}</span>;
       }
       if (resolved.titlePosition === 'before') {
         return (
           <>
-            <span className="text-secondary">{resolved.titleHighlight}</span> {resolved.title}
+            <span className="text-rust">{resolved.titleHighlight}</span> {resolved.title}
           </>
         );
       }
       return (
         <>
-          {resolved.title} <span className="text-secondary">{resolved.titleHighlight}</span>
+          {resolved.title} <span className="text-rust">{resolved.titleHighlight}</span>
         </>
       );
     }
@@ -198,114 +200,187 @@ const ProductHero = ({
   };
 
   return (
-    <section className="pt-32 pb-16 min-h-[600px] lg:min-h-[700px] bg-gradient-to-br from-navy via-navy-dark to-navy flex items-center">
-      <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <Link 
-              href={resolvedBackPath.path}
-              className="inline-flex items-center gap-2 text-secondary/80 hover:text-secondary mb-4 transition-colors"
-            >
-              {resolvedBackPath.label}
+    <>
+      {/* Brochure Breadcrumb Bar */}
+      <div className="bg-paper border-b border-rule py-2.5">
+        <div className="container-custom flex items-center justify-between gap-4 text-xs sm:text-[13px]">
+          <div className="flex items-center gap-2 text-ink-muted font-medium">
+            <Link href="/" className="hover:text-rust transition-colors">
+              Home
             </Link>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading text-primary-foreground leading-tight mb-6">
-              {renderEditableTitle()}
-            </h1>
-            <div className="text-lg text-primary-foreground/80 mb-6">
-              {isEditMode && onUpdateField && typeof description === 'string' ? (
-                <InlineEditable
-                  value={description}
-                  fieldName="description"
-                  type="textarea"
-                  onChange={(val) => onUpdateField('description', val)}
-                  isEditMode={isEditMode}
-                  as="p"
-                />
-              ) : (
-                description
+            <span className="text-rust font-bold">/</span>
+            <Link href="/styles" className="hover:text-rust transition-colors">
+              Building Styles
+            </Link>
+            <span className="text-rust font-bold">/</span>
+            <span className="text-navy font-semibold">
+              {titleHighlight || title}
+            </span>
+          </div>
+          <Link
+            href={resolvedBackPath.path}
+            className="font-heading font-extrabold uppercase tracking-[0.06em] text-rust hover:text-rust-dark transition-colors shrink-0"
+          >
+            {resolvedBackPath.label}
+          </Link>
+        </div>
+      </div>
+
+      {/* Daylight Brochure Product Hero */}
+      <section className="hero-daylight py-10 lg:py-16">
+        <div className="container-custom">
+          <div className="grid lg:grid-cols-[1.02fr_0.98fr] gap-10 lg:gap-12 items-center">
+            <div>
+              <div className="flex items-center gap-3 mb-2.5">
+                <span className="w-8 h-[2.5px] bg-rust shrink-0" />
+                <span className="eyebrow">Summit Portable Buildings</span>
+              </div>
+
+              <h1 className="display-title text-[2.3rem] sm:text-[2.9rem] lg:text-[3.45rem] leading-[1.03]">
+                {renderEditableTitle()}
+              </h1>
+
+              <div className="rust-rule" />
+
+              {subtitle && (
+                <div className="inline-block bg-white border border-rule border-t-[2.5px] border-t-navy rounded-md px-4 py-2 mb-5 shadow-sm">
+                  <p className="font-heading font-extrabold uppercase text-sm tracking-[0.05em] text-navy">
+                    {isEditMode && onUpdateField ? (
+                      <InlineEditable
+                        value={subtitle}
+                        fieldName="subtitle"
+                        onChange={(val) => onUpdateField('subtitle', val)}
+                        isEditMode={isEditMode}
+                        as="span"
+                      />
+                    ) : (
+                      subtitle
+                    )}
+                  </p>
+                </div>
               )}
-            </div>
-            
-            {secondaryDescription && (
-              <div className="text-primary-foreground/80 mb-6">
-                {isEditMode && onUpdateField && typeof secondaryDescription === 'string' ? (
+
+              <div className="text-base sm:text-lg text-ink leading-relaxed mb-4">
+                {isEditMode && onUpdateField && typeof description === 'string' ? (
                   <InlineEditable
-                    value={secondaryDescription}
-                    fieldName="secondaryDescription"
+                    value={description}
+                    fieldName="description"
                     type="textarea"
-                    onChange={(val) => onUpdateField('secondaryDescription', val)}
+                    onChange={(val) => onUpdateField('description', val)}
                     isEditMode={isEditMode}
                     as="p"
                   />
                 ) : (
-                  secondaryDescription
+                  description
                 )}
               </div>
-            )}
-            
-            {subtitle && (
-              <p className="text-secondary font-heading text-xl mb-6">
-                {isEditMode && onUpdateField ? (
-                  <InlineEditable
-                    value={subtitle}
-                    fieldName="subtitle"
-                    onChange={(val) => onUpdateField('subtitle', val)}
-                    isEditMode={isEditMode}
-                    as="span"
-                  />
-                ) : (
-                  subtitle
-                )}
-              </p>
-            )}
 
-            {extraContent}
-            
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
-              {ctaButtons.map((button, index) => (
-                button.external ? (
-                  <a key={index} href={button.href} target="_blank" rel="noopener noreferrer">
-                    <Button variant={button.variant} size="xl">
+              {secondaryDescription && (
+                <div className="text-ink-muted text-[15px] leading-relaxed mb-6">
+                  {isEditMode && onUpdateField && typeof secondaryDescription === 'string' ? (
+                    <InlineEditable
+                      value={secondaryDescription}
+                      fieldName="secondaryDescription"
+                      type="textarea"
+                      onChange={(val) => onUpdateField('secondaryDescription', val)}
+                      isEditMode={isEditMode}
+                      as="p"
+                    />
+                  ) : (
+                    secondaryDescription
+                  )}
+                </div>
+              )}
+
+              {extraContent}
+
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 mt-6 mb-6">
+                {ctaButtons.map((button, index) => {
+                  const btnClass =
+                    button.variant === 'hero'
+                      ? 'btn-brochure-rust'
+                      : 'btn-brochure-outline';
+                  return button.external ? (
+                    <a
+                      key={index}
+                      href={button.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={btnClass}
+                    >
                       {button.text}
-                      <ArrowRight className="w-5 h-5" />
-                    </Button>
-                  </a>
-                ) : (
-                  <Link 
-                    key={index} 
-                    href={button.href}
-                  >
-                    <Button variant={button.variant} size="xl">
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <Link key={index} href={button.href} className={btnClass}>
                       {button.text}
-                      <ArrowRight className="w-5 h-5" />
-                    </Button>
-                  </Link>
-                )
-              ))}
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* 3 Brochure Trust Pills */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="hero-badge-pill">
+                  <Truck className="w-4 h-4 text-rust shrink-0" />
+                  <span className="text-xs font-semibold text-navy leading-tight">
+                    Free Delivery 50mi
+                  </span>
+                </div>
+                <div className="hero-badge-pill">
+                  <CreditCard className="w-4 h-4 text-rust shrink-0" />
+                  <span className="text-xs font-semibold text-navy leading-tight">
+                    No Credit Check RTO
+                  </span>
+                </div>
+                <div className="hero-badge-pill">
+                  <Shield className="w-4 h-4 text-rust shrink-0" />
+                  <span className="text-xs font-semibold text-navy leading-tight">
+                    {warrantyLabel}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="aspect-[4/3] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-lg">
+                <img
+                  src={image}
+                  alt={imageAlt}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="brochure-stamp hidden sm:block absolute -top-4 -right-3 z-10 text-center">
+                <p className="font-heading font-black text-xs uppercase tracking-[0.1em] text-navy leading-tight">
+                  {badge || 'Hand-Crafted'}
+                </p>
+                <p className="font-heading font-extrabold text-[11px] uppercase tracking-[0.08em] text-rust mt-0.5">
+                  USA Built • Est. 2016
+                </p>
+              </div>
+
+              {showDeliveryBadge && (
+                <div className="callout-tag hidden sm:flex items-center gap-3 absolute -bottom-4 left-4 z-10 max-w-xs">
+                  <div className="w-2.5 h-2.5 rounded-full bg-rust ring-4 ring-rust/20 shrink-0" />
+                  <div>
+                    <p className="font-heading font-extrabold text-xs uppercase tracking-[0.06em] text-navy">
+                      FREE DELIVERY &amp; SETUP*
+                    </p>
+                    <p className="text-[11px] text-ink-muted leading-snug">
+                      Within 50 miles of Farmington, MO
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
-          
-          <div className="relative">
-            <img
-              src={image}
-              alt={imageAlt}
-              className="rounded-2xl shadow-2xl w-full"
-            />
-            {badge && (
-              <div className="absolute -bottom-3 -right-3 bg-secondary text-primary-foreground px-4 py-2 rounded-lg font-heading text-sm">
-                {badge}
-              </div>
-            )}
-            {showDeliveryBadge && !badge && (
-              <div className="absolute -bottom-4 -right-4 bg-secondary text-primary-foreground px-6 py-3 rounded-xl font-heading text-sm md:text-base">
-                FREE DELIVERY*<br />
-                <span className="text-xs font-normal">Within 50 miles</span>
-              </div>
-            )}
-          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <MountainBand />
+    </>
   );
 };
 

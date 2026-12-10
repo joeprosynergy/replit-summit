@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2, Calendar, DollarSign, Home, FileText, CreditCard, Key, Truck, ShieldCheck, Percent, Building } from "lucide-react";
 import { financingDefaults, type FinancingContent } from "@/data/defaults/financingDefaults";
+import MountainBand from "@/components/MountainBand";
 
 interface FinancingViewProps {
   content: FinancingContent;
@@ -35,37 +36,46 @@ export const FinancingView = ({ content, mode = "full" }: FinancingViewProps) =>
 
   return (
     <>
-      <main className="pt-20">
+      <main>
       {/* Hero Section */}
-      <section className="bg-primary py-16 md:py-24 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-gradient-to-br from-secondary/30 to-transparent" />
-        </div>
+      <section className="hero-daylight py-14 md:py-20 relative overflow-hidden">
         <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <span className="inline-block bg-secondary text-secondary-foreground px-4 py-2 rounded-full text-sm font-semibold mb-6">
+            <span className="inline-block bg-rust text-white font-heading font-extrabold uppercase tracking-[0.1em] px-4 py-1.5 rounded-full text-xs mb-5">
               {heroBadge}
             </span>
-            <h1 className="font-heading text-3xl md:text-5xl lg:text-6xl text-primary-foreground mb-6">
+            <h1 className="display-title text-3xl md:text-5xl lg:text-[3.4rem]">
               {heroHeading}
             </h1>
-            <p className="text-primary-foreground/90 text-xl md:text-2xl mb-4">
+            <div className="rust-rule-centered" />
+            <p className="text-ink text-xl md:text-2xl mb-3">
               {heroDescription}
             </p>
-            <p className="text-secondary text-lg font-semibold mb-8">
+            <p className="font-heading font-extrabold uppercase tracking-[0.04em] text-rust text-base mb-8">
               {hero.highlight}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 text-lg px-8 py-6" asChild>
-                <a href={heroButton1Link} target={heroButton1NewTab ? '_blank' : undefined} rel={heroButton1NewTab ? 'noopener noreferrer' : undefined}>{heroButton1Text}</a>
-              </Button>
-              <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10 text-lg px-8 py-6" asChild>
-                <a href={heroButton2Link} target={heroButton2NewTab ? '_blank' : undefined} rel={heroButton2NewTab ? 'noopener noreferrer' : undefined}>{heroButton2Text}</a>
-              </Button>
+              <a
+                href={heroButton1Link}
+                target={heroButton1NewTab ? '_blank' : undefined}
+                rel={heroButton1NewTab ? 'noopener noreferrer' : undefined}
+                className="btn-brochure-rust px-8 py-4"
+              >
+                {heroButton1Text}
+              </a>
+              <a
+                href={heroButton2Link}
+                target={heroButton2NewTab ? '_blank' : undefined}
+                rel={heroButton2NewTab ? 'noopener noreferrer' : undefined}
+                className="btn-brochure-outline px-8 py-4"
+              >
+                {heroButton2Text}
+              </a>
             </div>
           </div>
         </div>
       </section>
+      <MountainBand />
 
       {/* Existing-customer RTO payment helper (data-no-dni keeps payment lookups on main IVR) */}
       <section className="bg-muted/70 border-b border-border py-3.5" data-no-dni>

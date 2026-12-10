@@ -8,6 +8,7 @@
 
 import { Phone, Mail, MapPin, Clock, Facebook } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
+import MountainBand from '@/components/MountainBand';
 import { ContactUsContent } from '@/data/defaults/contactUsDefaults';
 
 interface ContactUsViewProps {
@@ -29,18 +30,21 @@ export function ContactUsView({ content }: ContactUsViewProps) {
     <>
       <div className="min-h-screen bg-background">
         {/* Hero Section */}
-        <section className="pt-32 pb-16 bg-gradient-to-b from-primary/10 to-background">
+        <section className="hero-daylight py-14 lg:py-16">
           <div className="container-custom">
             <div className="text-center max-w-3xl mx-auto">
-              <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-                {content.heroHeading} <span className="text-secondary">{content.heroHeadingHighlight}</span>
+              <p className="eyebrow mb-2">Get In Touch</p>
+              <h1 className="display-title text-4xl md:text-5xl lg:text-[3.4rem]">
+                {content.heroHeading} <span className="text-rust">{content.heroHeadingHighlight}</span>
               </h1>
-              <p className="text-lg text-muted-foreground">
+              <div className="rust-rule-centered" />
+              <p className="text-lg text-ink-muted">
                 {content.heroSubheading}
               </p>
             </div>
           </div>
         </section>
+        <MountainBand />
 
         {/* Contact Form & Info Section */}
         <section className="py-16">

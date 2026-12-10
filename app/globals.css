@@ -6,57 +6,65 @@
 
 @layer base {
   :root {
-    /* Summit Buildings Brand Colors */
-    --background: 210 20% 98%;
-    --foreground: 214 45% 20%;
+    /* Summit Buildings — Brochure Redesign Brand Tokens (Dec 2026) */
+    --background: 0 0% 100%;
+    --foreground: 215 43% 19%;
 
     --card: 0 0% 100%;
-    --card-foreground: 214 45% 20%;
+    --card-foreground: 215 43% 19%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 214 45% 20%;
+    --popover-foreground: 215 43% 19%;
 
-    --primary: 214 45% 25%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 215 61% 21%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 14 65% 42%;
+    --secondary: 13 73% 39%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 20% 94%;
-    --muted-foreground: 214 20% 45%;
+    --muted: 210 56% 96%;
+    --muted-foreground: 213 23% 39%;
 
-    --accent: 14 65% 42%;
+    --accent: 13 73% 39%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214 20% 88%;
-    --input: 214 20% 88%;
-    --ring: 14 65% 42%;
+    --border: 211 34% 88%;
+    --input: 211 30% 83%;
+    --ring: 13 73% 39%;
 
     --radius: 0.5rem;
 
-    /* Custom tokens */
-    --navy: 214 45% 25%;
-    --navy-light: 214 35% 35%;
-    --navy-dark: 214 50% 18%;
-    --rust: 14 65% 42%;
-    --rust-light: 14 55% 50%;
-    --rust-dark: 14 70% 35%;
-    --cream: 40 30% 96%;
-    --stone: 30 10% 92%;
+    /* Brochure Palette Tokens */
+    --navy: 215 61% 21%;         /* #153158 */
+    --navy-light: 215 59% 28%;   /* #1D4070 */
+    --navy-dark: 216 64% 15%;    /* #0E2240 */
+    --rust: 13 73% 39%;          /* #AA391B */
+    --rust-light: 12 58% 49%;    /* #C65335 */
+    --rust-dark: 13 75% 31%;     /* #8C2D14 */
+    --gold: 41 59% 49%;          /* #C89933 */
+    --paper: 220 43% 99%;        /* #FAFBFD */
+    --sky-top: 210 53% 93%;      /* #E2ECF6 */
+    --sky-mid: 210 56% 96%;      /* #F1F6FB */
+    --chip-bg: 214 33% 96%;      /* #F1F4F8 */
+    --ink: 215 43% 19%;          /* #1B2C44 */
+    --ink-muted: 213 23% 39%;    /* #4C6079 */
+    --rule: 211 34% 88%;         /* #D6E0EB */
+    --cream: 220 43% 99%;
+    --stone: 210 56% 96%;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(214 45% 25%) 0%, hsl(214 50% 18%) 100%);
-    --gradient-rust: linear-gradient(135deg, hsl(14 65% 42%) 0%, hsl(14 70% 35%) 100%);
-    --gradient-overlay: linear-gradient(180deg, hsla(214, 45%, 25%, 0.9) 0%, hsla(214, 50%, 18%, 0.7) 100%);
+    --gradient-hero: linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 55%, #FFFFFF 100%);
+    --gradient-rust: linear-gradient(135deg, #AA391B 0%, #8C2D14 100%);
+    --gradient-overlay: linear-gradient(180deg, rgba(21, 49, 88, 0.9) 0%, rgba(14, 34, 64, 0.72) 100%);
 
     /* Shadows */
-    --shadow-sm: 0 2px 8px hsla(214, 45%, 25%, 0.08);
-    --shadow-md: 0 4px 16px hsla(214, 45%, 25%, 0.12);
-    --shadow-lg: 0 8px 32px hsla(214, 45%, 25%, 0.16);
-    --shadow-glow: 0 0 40px hsla(14, 65%, 42%, 0.3);
+    --shadow-sm: 0 4px 14px rgba(21, 49, 88, 0.06);
+    --shadow-md: 0 10px 30px rgba(21, 49, 88, 0.08);
+    --shadow-lg: 0 18px 40px rgba(21, 49, 88, 0.13);
+    --shadow-glow: 0 0 40px rgba(170, 57, 27, 0.25);
 
     /* Sidebar */
     --sidebar-background: 0 0% 98%;
@@ -132,17 +140,105 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold tracking-tight;
+    @apply font-heading font-extrabold tracking-tight;
   }
 }
 
 @layer components {
   .container-custom {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-[1240px] mx-auto px-5 sm:px-6;
   }
 
   .section-padding {
-    @apply py-16 md:py-24 lg:py-32;
+    @apply py-16 md:py-20 lg:py-[88px];
+  }
+
+  /* Brochure Editorial Motifs */
+  .display-title {
+    @apply font-heading font-black uppercase tracking-[-0.015em] leading-[1.04] text-navy;
+  }
+
+  .eyebrow {
+    @apply font-heading font-extrabold text-[13px] tracking-[0.14em] uppercase text-rust;
+  }
+
+  .rust-rule {
+    @apply w-[72px] h-[2.5px] bg-rust my-[18px];
+  }
+
+  .rust-rule-centered {
+    @apply w-[72px] h-[2.5px] bg-rust mx-auto my-[18px];
+  }
+
+  .flanked-heading {
+    @apply flex items-center gap-4 text-center;
+  }
+
+  .flanked-heading::before,
+  .flanked-heading::after {
+    content: "";
+    @apply flex-1 h-[1.5px] bg-rust/65;
+  }
+
+  .brochure-stamp {
+    @apply bg-white border-[1.5px] border-navy border-t-[3px] border-t-rust border-b-[3px] border-b-navy
+           rounded-md px-4 py-2.5 shadow-md -rotate-2;
+  }
+
+  .callout-tag {
+    @apply bg-white/95 backdrop-blur-sm border-[1.25px] border-navy rounded-md px-3.5 py-2.5 shadow-md;
+  }
+
+  .hero-badge-pill {
+    @apply flex items-center gap-2.5 bg-white border border-rule border-l-[3px] border-l-rust
+           rounded-md px-3.5 py-2.5 text-sm font-semibold text-navy shadow-sm;
+  }
+
+  .section-paper {
+    background-color: #FAFBFD;
+  }
+
+  .section-sky {
+    background: linear-gradient(180deg, #F1F6FB 0%, #FFFFFF 100%);
+  }
+
+  .section-sky-contact {
+    background: linear-gradient(180deg, #F1F6FB 0%, #E7EFF7 100%);
+  }
+
+  .section-navy {
+    background-color: #153158;
+    color: #FFFFFF;
+  }
+
+  .hero-daylight {
+    background:
+      radial-gradient(circle at 82% 18%, rgba(226, 236, 246, 0.85) 0%, rgba(226, 236, 246, 0) 52%),
+      linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 58%, #FFFFFF 100%);
+  }
+
+  .btn-brochure-rust {
+    @apply inline-flex items-center justify-center gap-2 font-heading font-extrabold text-sm tracking-[0.07em] uppercase
+           px-7 py-3.5 rounded-[6px] bg-rust text-white border-2 border-rust
+           transition-all duration-200 hover:bg-rust-dark hover:border-rust-dark hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  .btn-brochure-navy {
+    @apply inline-flex items-center justify-center gap-2 font-heading font-extrabold text-sm tracking-[0.07em] uppercase
+           px-7 py-3.5 rounded-[6px] bg-navy text-white border-2 border-navy
+           transition-all duration-200 hover:bg-navy-dark hover:border-navy-dark hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  .btn-brochure-outline {
+    @apply inline-flex items-center justify-center gap-2 font-heading font-extrabold text-sm tracking-[0.07em] uppercase
+           px-7 py-3.5 rounded-[6px] bg-transparent text-navy border-2 border-navy
+           transition-all duration-200 hover:bg-navy hover:text-white hover:-translate-y-0.5;
+  }
+
+  .btn-brochure-outline-white {
+    @apply inline-flex items-center justify-center gap-2 font-heading font-extrabold text-sm tracking-[0.07em] uppercase
+           px-7 py-3.5 rounded-[6px] bg-transparent text-white border-2 border-white/80
+           transition-all duration-200 hover:bg-white hover:text-navy hover:-translate-y-0.5;
   }
 
   .text-gradient {

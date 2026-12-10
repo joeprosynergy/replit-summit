@@ -18,6 +18,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { AboutUsContent } from '@/data/defaults/aboutUsDefaults';
+import MountainBand from '@/components/MountainBand';
 import {
   BROCHURE_MATERIAL_SWATCHES,
   BROCHURE_PRO_CUTAWAY,
@@ -36,17 +37,22 @@ export function AboutUsView({ content }: AboutUsViewProps) {
       <div className="min-h-screen">
         <main>
           {/* Hero Section */}
-          <section className="pt-32 pb-20 bg-gradient-to-br from-navy via-navy-dark to-navy">
+          <section className="hero-daylight py-14 lg:py-20">
             <div className="container-custom">
               <div className="max-w-3xl">
-                <p className="text-secondary font-heading text-lg uppercase tracking-widest mb-4">{content.heroTagline}</p>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading text-primary-foreground leading-tight mb-6">
-                  {content.heroHeading} <span className="text-secondary">{content.heroHeadingHighlight}</span>
+                <div className="flex items-center gap-3 mb-2.5">
+                  <span className="w-8 h-[2.5px] bg-rust shrink-0" />
+                  <p className="eyebrow">{content.heroTagline}</p>
+                </div>
+                <h1 className="display-title text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.03]">
+                  {content.heroHeading} <span className="text-rust">{content.heroHeadingHighlight}</span>
                 </h1>
-                <p className="text-lg text-primary-foreground/80 max-w-2xl">{content.heroSubheading}</p>
+                <div className="rust-rule" />
+                <p className="text-lg text-ink-muted max-w-2xl leading-relaxed">{content.heroSubheading}</p>
               </div>
             </div>
           </section>
+          <MountainBand />
 
           {/* Mission Statement */}
           <section className="section-padding bg-background">

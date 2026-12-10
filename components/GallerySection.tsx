@@ -2,71 +2,106 @@
 
 import { useState } from 'react';
 import { Grid } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 
 interface GallerySectionProps {
   images: { src: string; alt: string }[];
   title?: string;
 }
 
-const GallerySection = ({ images, title = "Photo Gallery" }: GallerySectionProps) => {
+const GallerySection = ({ images, title }: GallerySectionProps) => {
+  const [activeIndex, setActiveIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
+
+  if (!images || images.length === 0) return null;
+
+  const activeImage = images[activeIndex] || images[0];
+  const previewThumbs = images.slice(0, 6);
 
   return (
     <div className="space-y-6">
-      <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
-        {title}
-      </h2>
-      
-      {/* Carousel for main view */}
-      <Carousel className="w-full max-w-5xl mx-auto">
-        <CarouselContent>
-          {images.map((image, index) => (
-            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-              <div className="p-2">
+      {title && (
+        <h2 className="display-title text-2xl md:text-3xl text-center mb-6">
+          {title}
+        </h2>
+      )}
+
+      {/* Brochure Interactive Gallery Stage */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-5 items-stretch">
+        <div className="relative aspect-[16/10] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-md">
+          <img
+            src={activeImage.src}
+            alt={activeImage.alt}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/55 to-transparent px-5 py-4">
+            <p className="font-heading font-extrabold text-[11px] uppercase tracking-[0.12em] text-[#F07B5B]">
+              Photo {activeIndex + 1} of {images.length}
+            </p>
+            <p className="text-white font-semibold text-sm sm:text-base line-clamp-1">
+              {activeImage.alt}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 lg:grid-cols-2 gap-3 content-start">
+          {previewThumbs.map((image, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                className={`group relative aspect-[4/3] rounded-[8px] overflow-hidden border-2 transition-all duration-150 ${
+                  isActive
+                    ? 'border-rust ring-2 ring-rust/25 shadow-sm'
+                    : 'border-navy/25 hover:border-navy'
+                }`}
+              >
                 <img
                   src={image.src}
                   alt={image.alt}
-                  className="w-full aspect-square object-cover rounded-lg shadow-md hover:shadow-lg transition-shadow"
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                 />
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className="hidden md:flex" />
-        <CarouselNext className="hidden md:flex" />
-      </Carousel>
-
-      {/* View All Photos Button */}
-      <div className="text-center">
-        <Button
-          variant="outline"
-          onClick={() => setShowAll(!showAll)}
-          className="gap-2"
-        >
-          <Grid className="h-4 w-4" />
-          {showAll ? 'Hide Photos' : `View All ${images.length} Photos`}
-        </Button>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Expanded Grid View */}
+      {/* Expand All Photos Toggle when > 6 */}
+      {images.length > 6 && (
+        <div className="text-center pt-2">
+          <button
+            type="button"
+            onClick={() => setShowAll(!showAll)}
+            className="btn-brochure-outline py-2.5 px-6 text-xs"
+          >
+            <Grid className="h-4 w-4" />
+            {showAll ? 'Hide Full Grid' : `View All ${images.length} Photos`}
+          </button>
+        </div>
+      )}
+
       {showAll && (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-2">
           {images.map((image, index) => (
-            <div key={index} className="aspect-square overflow-hidden rounded-lg">
+            <button
+              key={index}
+              type="button"
+              onClick={() => {
+                setActiveIndex(index);
+                setShowAll(false);
+              }}
+              className="aspect-[4/3] overflow-hidden rounded-[8px] border border-navy/30 hover:border-rust transition-colors"
+            >
               <img
                 src={image.src}
                 alt={image.alt}
+                loading="lazy"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
               />
-            </div>
+            </button>
           ))}
         </div>
       )}

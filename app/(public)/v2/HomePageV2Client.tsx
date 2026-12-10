@@ -636,8 +636,8 @@ export default function HomePageV2Client() {
                   </div>
                   <div className="font-semibold text-2xl tracking-tight">Premium Materials</div>
                   <p className="mt-3 text-white/70">
-                    LP SmartSide or metal siding, 29-gauge steel roofing, and 3/4&quot; tongue
-                    and groove floors.
+                    LP SmartSide or metal siding, 29-gauge steel roofing, and 5/8&quot; or
+                    3/4&quot; tongue-and-groove floors.
                   </p>
                 </div>
                 <div className="v2-value-prop bg-white/5 hover:bg-white/10 border border-white/10 rounded-3xl p-7 backdrop-blur">

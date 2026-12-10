@@ -21,8 +21,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ["var(--font-oswald)", "Oswald", "sans-serif"],
-        sans: ["var(--font-open-sans)", "Open Sans", "sans-serif"],
+        heading: ["var(--font-archivo)", "Archivo", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        sans: ["var(--font-outfit)", "Outfit", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -61,13 +61,25 @@ export default {
         navy: {
           DEFAULT: "hsl(var(--navy))",
           light: "hsl(var(--navy-light))",
+          soft: "hsl(var(--navy-light))",
           dark: "hsl(var(--navy-dark))",
+          deep: "hsl(var(--navy-dark))",
         },
         rust: {
           DEFAULT: "hsl(var(--rust))",
           light: "hsl(var(--rust-light))",
           dark: "hsl(var(--rust-dark))",
         },
+        paper: "hsl(var(--paper))",
+        "sky-top": "hsl(var(--sky-top))",
+        "sky-mid": "hsl(var(--sky-mid))",
+        "chip-bg": "hsl(var(--chip-bg))",
+        ink: {
+          DEFAULT: "hsl(var(--ink))",
+          muted: "hsl(var(--ink-muted))",
+        },
+        rule: "hsl(var(--rule))",
+        gold: "hsl(var(--gold))",
         cream: "hsl(var(--cream))",
         stone: "hsl(var(--stone))",
         sidebar: {

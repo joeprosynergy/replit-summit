@@ -16,10 +16,10 @@ interface HeaderNavLinksProps {
 
 function linkClass(useLightText: boolean, extra?: string) {
   return cn(
-    'font-medium transition-colors duration-200',
+    'font-semibold text-[15px] transition-colors duration-200',
     useLightText
-      ? 'text-primary-foreground/90 hover:text-secondary-foreground'
-      : 'text-foreground/80 hover:text-secondary',
+      ? 'text-white/90 hover:text-[#F07B5B]'
+      : 'text-navy hover:text-rust',
     extra
   );
 }
@@ -82,12 +82,12 @@ function DesktopDropdown({
         <ChevronDown className="w-4 h-4 opacity-70 transition-transform group-hover:rotate-180" />
       </Link>
       <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-        <div className="min-w-[220px] rounded-md border border-border bg-card shadow-lg py-2">
+        <div className="min-w-[240px] rounded-md border border-navy border-t-[3px] border-t-rust bg-white shadow-lg py-2">
           {children.map((child) =>
             child.isGroupLabel ? (
               <div
                 key={child.id}
-                className="px-4 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"
+                className="px-4 pt-2.5 pb-1 font-heading text-[10px] font-extrabold uppercase tracking-[0.12em] text-rust"
               >
                 {child.label}
               </div>
@@ -96,7 +96,7 @@ function DesktopDropdown({
                 key={child.id}
                 link={child}
                 useLightText={false}
-                className="block px-4 py-2 text-sm text-foreground/80 hover:text-secondary hover:bg-muted"
+                className="block px-4 py-2 text-sm font-medium text-navy hover:text-rust hover:bg-sky-mid transition-colors"
               />
             )
           )}
