@@ -97,7 +97,7 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
                       >
                         {isEditMode ? (
                           <>
-                            <div className={isSingle ? "aspect-[4/3] overflow-hidden bg-sky-top" : "aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule"}>
+                            <div className={isSingle ? "w-full aspect-[4/3] md:aspect-auto md:h-full overflow-hidden bg-sky-top border-b border-rule md:border-b-0 md:border-r" : "w-full aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule"}>
                               <InlineEditableImage
                                 src={imgSrc}
                                 alt={`${option.name} modern storage shed - Summit Portable Buildings`}
@@ -152,7 +152,7 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
                               href={withStylesFromParam(option.link)}
                               target={option.openInNewTab ? '_blank' : undefined}
                               rel={option.openInNewTab ? 'noopener noreferrer' : undefined}
-                              className={isSingle ? "aspect-[4/3] overflow-hidden bg-sky-top block" : "aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule block"}
+                              className={isSingle ? "w-full aspect-[4/3] md:aspect-auto md:h-full overflow-hidden bg-sky-top border-b border-rule md:border-b-0 md:border-r block" : "w-full aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule block"}
                             >
                               <img
                                 src={imgSrc}
