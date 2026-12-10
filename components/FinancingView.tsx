@@ -1,7 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2, Calendar, DollarSign, Home, FileText, CreditCard, Key, Truck, ShieldCheck, Percent, Building } from "lucide-react";
 import { financingDefaults, type FinancingContent } from "@/data/defaults/financingDefaults";
 
@@ -34,8 +32,7 @@ export const FinancingView = ({ content, mode = "full" }: FinancingViewProps) =>
   const heroButton2NewTab = isRentToOwn ? false : hero.button2OpenInNewTab;
 
   return (
-    <>
-      <main>
+    <div className="bg-white">
       {/* Hero Section */}
       <section className="hero-daylight py-7 md:py-10 border-b border-rule relative overflow-hidden">
         <div className="container-custom relative z-10">
@@ -76,16 +73,16 @@ export const FinancingView = ({ content, mode = "full" }: FinancingViewProps) =>
       </section>
 
       {/* Existing-customer RTO payment helper (data-no-dni keeps payment lookups on main IVR) */}
-      <section className="bg-muted/70 border-b border-border py-3.5" data-no-dni>
+      <section className="section-paper border-b border-rule py-3.5" data-no-dni>
         <div className="container-custom">
-          <p className="text-sm text-foreground text-center max-w-4xl mx-auto">
-            <strong className="font-semibold">Making a Rent-to-Own payment?</strong>{' '}
+          <p className="text-sm text-ink text-center max-w-4xl mx-auto">
+            <strong className="font-bold text-navy">Making a Rent-to-Own payment?</strong>{' '}
             Existing Summit Portable Buildings RTO contracts are serviced through SmartPay — use the online payment link on your rental agreement, or call{' '}
-            <a href="tel:5737474700" className="font-semibold underline hover:text-primary">
+            <a href="tel:5737474700" className="font-bold text-rust underline hover:text-navy transition-colors">
               (573) 747-4700
             </a>{' '}
             and press option 4 for payment info.{' '}
-            <span className="text-muted-foreground">
+            <span className="text-ink-muted">
               Looking for Summit Management Group? That is a separate company not affiliated with Summit Portable Buildings.
             </span>
           </p>
@@ -93,28 +90,32 @@ export const FinancingView = ({ content, mode = "full" }: FinancingViewProps) =>
       </section>
 
       {/* How It Works Section */}
-      <section className="py-16 bg-background">
+      <section className="section-padding bg-white">
         <div className="container-custom">
-          <h2 className="font-heading text-3xl md:text-4xl text-center mb-12">
-            {howItWorks.heading}
-          </h2>
+          <div className="text-center mb-14">
+            <p className="eyebrow mb-2">Simple Process</p>
+            <h2 className="display-title text-3xl md:text-4xl">
+              {howItWorks.heading}
+            </h2>
+            <div className="rust-rule-centered" />
+          </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             {howItWorks.steps.map((item, index) => {
               const IconComponent = stepIcons[index] || Home;
               return (
                 <div key={item.id} className="text-center relative">
                   {index < howItWorks.steps.length - 1 && (
-                    <div className="hidden lg:block absolute top-10 left-[60%] w-[80%] h-0.5 bg-border" />
+                    <div className="hidden lg:block absolute top-10 left-[60%] w-[80%] h-[2px] bg-rule" />
                   )}
                   <div className="relative z-10">
-                    <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                      <IconComponent className="w-10 h-10 text-primary-foreground" />
+                    <div className="w-20 h-20 bg-navy rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
+                      <IconComponent className="w-9 h-9 text-white" />
                     </div>
-                    <span className="inline-block bg-secondary text-secondary-foreground text-sm font-bold px-3 py-1 rounded-full mb-3">
+                    <span className="inline-block bg-rust text-white font-heading font-extrabold uppercase tracking-[0.08em] text-xs px-3.5 py-1 rounded-full mb-3">
                       Step {item.step}
                     </span>
-                    <h3 className="font-heading text-xl text-foreground mb-2">{item.title}</h3>
-                    <p className="text-muted-foreground">{item.description}</p>
+                    <h3 className="font-heading text-lg font-extrabold uppercase text-navy mb-2">{item.title}</h3>
+                    <p className="text-ink-muted text-sm leading-relaxed">{item.description}</p>
                   </div>
                 </div>
               );
@@ -124,219 +125,223 @@ export const FinancingView = ({ content, mode = "full" }: FinancingViewProps) =>
       </section>
 
       {/* Rent to Own Section */}
-      <section id="rent-to-own" className="py-16 bg-muted scroll-mt-24">
+      <section id="rent-to-own" className="section-padding section-paper border-y border-rule scroll-mt-24">
         <div className="container-custom">
           <div className="max-w-5xl mx-auto">
             {!isRentToOwn && (
-            <div className="text-center mb-12">
-              <span className="inline-block bg-secondary text-secondary-foreground px-4 py-2 rounded-full text-sm font-semibold mb-4">
-                {rentToOwn.badge}
-              </span>
-              <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-4">
-                {rentToOwn.heading}
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                {rentToOwn.description}
-              </p>
-            </div>
+              <div className="text-center mb-12">
+                <span className="inline-block bg-rust text-white font-heading font-extrabold uppercase tracking-[0.1em] px-4 py-1.5 rounded-full text-xs mb-3">
+                  {rentToOwn.badge}
+                </span>
+                <h2 className="display-title text-3xl md:text-4xl">
+                  {rentToOwn.heading}
+                </h2>
+                <div className="rust-rule-centered" />
+                <p className="text-lg text-ink-muted max-w-3xl mx-auto">
+                  {rentToOwn.description}
+                </p>
+              </div>
             )}
 
-            <div className="grid md:grid-cols-2 gap-8 mb-12">
-              <Card className="border-2 border-secondary">
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
-                      <Percent className="w-6 h-6 text-secondary" />
-                    </div>
-                    <h3 className="font-heading text-xl text-foreground">{rentToOwn.card1Title}</h3>
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-8 mb-12">
+              <div className="bg-white rounded-[12px] p-6 md:p-7 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="w-12 h-12 bg-rust/10 border border-rust/20 rounded-full flex items-center justify-center shrink-0">
+                    <Percent className="w-6 h-6 text-rust" />
                   </div>
-                  <p className="text-muted-foreground">{rentToOwn.card1Description}</p>
-                </CardContent>
-              </Card>
+                  <h3 className="font-heading text-lg md:text-xl font-extrabold uppercase text-navy">{rentToOwn.card1Title}</h3>
+                </div>
+                <p className="text-ink-muted leading-relaxed">{rentToOwn.card1Description}</p>
+              </div>
 
-              <Card className="border-2 border-secondary">
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
-                      <ShieldCheck className="w-6 h-6 text-secondary" />
-                    </div>
-                    <h3 className="font-heading text-xl text-foreground">{rentToOwn.card2Title}</h3>
+              <div className="bg-white rounded-[12px] p-6 md:p-7 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="w-12 h-12 bg-rust/10 border border-rust/20 rounded-full flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-6 h-6 text-rust" />
                   </div>
-                  <p className="text-muted-foreground">{rentToOwn.card2Description}</p>
-                </CardContent>
-              </Card>
+                  <h3 className="font-heading text-lg md:text-xl font-extrabold uppercase text-navy">{rentToOwn.card2Title}</h3>
+                </div>
+                <p className="text-ink-muted leading-relaxed">{rentToOwn.card2Description}</p>
+              </div>
 
-              <Card className="border-2 border-secondary">
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
-                      <Truck className="w-6 h-6 text-secondary" />
-                    </div>
-                    <h3 className="font-heading text-xl text-foreground">{rentToOwn.card3Title}</h3>
+              <div className="bg-white rounded-[12px] p-6 md:p-7 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="w-12 h-12 bg-rust/10 border border-rust/20 rounded-full flex items-center justify-center shrink-0">
+                    <Truck className="w-6 h-6 text-rust" />
                   </div>
-                  <p className="text-muted-foreground">{rentToOwn.card3Description}</p>
-                </CardContent>
-              </Card>
+                  <h3 className="font-heading text-lg md:text-xl font-extrabold uppercase text-navy">{rentToOwn.card3Title}</h3>
+                </div>
+                <p className="text-ink-muted leading-relaxed">{rentToOwn.card3Description}</p>
+              </div>
 
-              <Card className="border-2 border-secondary">
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
-                      <Building className="w-6 h-6 text-secondary" />
-                    </div>
-                    <h3 className="font-heading text-xl text-foreground">{rentToOwn.card4Title}</h3>
+              <div className="bg-white rounded-[12px] p-6 md:p-7 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="w-12 h-12 bg-rust/10 border border-rust/20 rounded-full flex items-center justify-center shrink-0">
+                    <Building className="w-6 h-6 text-rust" />
                   </div>
-                  <p className="text-muted-foreground">{rentToOwn.card4Description}</p>
-                </CardContent>
-              </Card>
+                  <h3 className="font-heading text-lg md:text-xl font-extrabold uppercase text-navy">{rentToOwn.card4Title}</h3>
+                </div>
+                <p className="text-ink-muted leading-relaxed">{rentToOwn.card4Description}</p>
+              </div>
             </div>
 
             {/* Down Payment Info */}
-            <div className="bg-card rounded-xl p-8 border border-border mb-12">
-              <h3 className="font-heading text-2xl text-foreground mb-6 text-center">
+            <div className="bg-white rounded-[12px] p-7 md:p-8 border-[1.25px] border-navy shadow-sm mb-12">
+              <h3 className="display-title text-2xl mb-6 text-center">
                 {rentToOwn.downPaymentHeading}
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-muted rounded-lg p-6">
-                  <h3 className="font-heading text-lg text-secondary mb-2">{rentToOwn.term24_36Title}</h3>
-                  <p className="text-foreground">{rentToOwn.term24_36Description}</p>
-                  <p className="text-sm text-muted-foreground mt-1">{rentToOwn.term24_36Note}</p>
+                <div className="section-sky rounded-[10px] p-6 border border-rule border-t-[3px] border-t-rust">
+                  <h3 className="font-heading text-lg font-extrabold uppercase text-rust mb-2">{rentToOwn.term24_36Title}</h3>
+                  <p className="text-ink font-medium">{rentToOwn.term24_36Description}</p>
+                  <p className="text-sm text-ink-muted mt-1">{rentToOwn.term24_36Note}</p>
                 </div>
-                <div className="bg-muted rounded-lg p-6">
-                  <h3 className="font-heading text-lg text-secondary mb-2">{rentToOwn.term48_60Title}</h3>
-                  <p className="text-foreground">{rentToOwn.term48_60Description}</p>
-                  <p className="text-sm text-muted-foreground mt-1">{rentToOwn.term48_60Note}</p>
+                <div className="section-sky rounded-[10px] p-6 border border-rule border-t-[3px] border-t-rust">
+                  <h3 className="font-heading text-lg font-extrabold uppercase text-rust mb-2">{rentToOwn.term48_60Title}</h3>
+                  <p className="text-ink font-medium">{rentToOwn.term48_60Description}</p>
+                  <p className="text-sm text-ink-muted mt-1">{rentToOwn.term48_60Note}</p>
                 </div>
               </div>
-              <p className="text-center text-muted-foreground mt-6 text-sm">{rentToOwn.customNote}</p>
+              <p className="text-center text-ink-muted mt-6 text-sm">{rentToOwn.customNote}</p>
             </div>
 
             {/* All Benefits */}
-            <h3 className="font-heading text-2xl text-foreground mb-6 text-center">
+            <h3 className="display-title text-2xl mb-6 text-center">
               {rentToOwn.benefitsHeading}
             </h3>
-            <div className="grid sm:grid-cols-2 gap-4 mb-8">
+            <div className="grid sm:grid-cols-2 gap-4 mb-10">
               {(rentToOwn.benefits || []).map((benefit, index) => (
-                <div key={index} className="flex items-start gap-3 bg-card rounded-lg p-4 border border-border">
-                  <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                  <span className="text-foreground">{benefit}</span>
+                <div key={index} className="flex items-start gap-3 bg-white rounded-[10px] p-4 border border-rule shadow-sm">
+                  <CheckCircle2 className="w-5 h-5 text-rust flex-shrink-0 mt-0.5" />
+                  <span className="text-ink font-medium">{benefit}</span>
                 </div>
               ))}
             </div>
 
             <div className="text-center">
-              <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 text-lg px-8 py-6" asChild>
-                <a href={rentToOwn.buttonLink} target={rentToOwn.buttonOpenInNewTab ? '_blank' : undefined} rel={rentToOwn.buttonOpenInNewTab ? 'noopener noreferrer' : undefined}>
-                  {rentToOwn.buttonText}
-                </a>
-              </Button>
+              <a
+                href={rentToOwn.buttonLink}
+                target={rentToOwn.buttonOpenInNewTab ? '_blank' : undefined}
+                rel={rentToOwn.buttonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                className="btn-brochure-rust px-8 py-4"
+              >
+                {rentToOwn.buttonText}
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       {!isRentToOwn && (
-      <section id="financing" className="py-16 bg-primary scroll-mt-24">
-        <div className="container-custom">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="inline-block bg-secondary text-secondary-foreground px-4 py-2 rounded-full text-sm font-semibold mb-4">
-                {financing.badge}
-              </span>
-              <h2 className="font-heading text-3xl md:text-4xl text-primary-foreground mb-4">
-                {financing.heading}
-              </h2>
-              <p className="text-lg text-primary-foreground/80 max-w-3xl mx-auto">
-                {financing.description}
-              </p>
-            </div>
+        <section id="financing" className="section-padding section-sky border-b border-rule scroll-mt-24">
+          <div className="container-custom">
+            <div className="max-w-5xl mx-auto">
+              <div className="text-center mb-12">
+                <span className="inline-block bg-navy text-white font-heading font-extrabold uppercase tracking-[0.1em] px-4 py-1.5 rounded-full text-xs mb-3">
+                  {financing.badge}
+                </span>
+                <h2 className="display-title text-3xl md:text-4xl">
+                  {financing.heading}
+                </h2>
+                <div className="rust-rule-centered" />
+                <p className="text-lg text-ink-muted max-w-3xl mx-auto">
+                  {financing.description}
+                </p>
+              </div>
 
-            <div className="grid md:grid-cols-3 gap-6 mb-12">
-              <Card className="bg-primary-foreground/10 border-primary-foreground/20">
-                <CardContent className="pt-6 text-center">
-                  <div className="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Percent className="w-8 h-8 text-secondary" />
+              <div className="grid md:grid-cols-3 gap-6 mb-12">
+                <div className="bg-white rounded-[12px] p-6 md:p-7 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md text-center">
+                  <div className="w-14 h-14 bg-rust/10 border border-rust/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Percent className="w-7 h-7 text-rust" />
                   </div>
-                  <h3 className="font-heading text-lg text-primary-foreground mb-2">{financingCards.card1Title}</h3>
-                  <p className="text-3xl font-bold text-secondary">{financingCards.card1Value}</p>
-                  <p className="text-primary-foreground/70 text-sm mt-1">{financingCards.card1Subtitle}</p>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-primary-foreground/10 border-primary-foreground/20">
-                <CardContent className="pt-6 text-center">
-                  <div className="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <DollarSign className="w-8 h-8 text-secondary" />
-                  </div>
-                  <h3 className="font-heading text-lg text-primary-foreground mb-2">{financingCards.card2Title}</h3>
-                  <p className="text-3xl font-bold text-secondary">{financingCards.card2Value}</p>
-                  <p className="text-primary-foreground/70 text-sm mt-1">{financingCards.card2Subtitle}</p>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-primary-foreground/10 border-primary-foreground/20">
-                <CardContent className="pt-6 text-center">
-                  <div className="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Calendar className="w-8 h-8 text-secondary" />
-                  </div>
-                  <h3 className="font-heading text-lg text-primary-foreground mb-2">{financingCards.card3Title}</h3>
-                  <p className="text-3xl font-bold text-secondary">{financingCards.card3Value}</p>
-                  <p className="text-primary-foreground/70 text-sm mt-1">{financingCards.card3Subtitle}</p>
-                </CardContent>
-              </Card>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-              {(financing.benefits || []).map((benefit, index) => (
-                <div key={index} className="flex items-start gap-3 bg-primary-foreground/10 rounded-lg p-4">
-                  <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                  <span className="text-primary-foreground">{benefit}</span>
+                  <h3 className="font-heading text-base font-extrabold uppercase tracking-[0.04em] text-navy mb-2">{financingCards.card1Title}</h3>
+                  <p className="font-heading text-3xl md:text-4xl font-black text-rust">{financingCards.card1Value}</p>
+                  <p className="text-ink-muted text-sm mt-1">{financingCards.card1Subtitle}</p>
                 </div>
-              ))}
-            </div>
 
-            <div className="text-center">
-              <p className="text-primary-foreground/80 mb-6">{financing.applyText}</p>
-              <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 text-lg px-8 py-6" asChild>
-                <a href={financing.buttonLink} target={financing.buttonOpenInNewTab ? '_blank' : undefined} rel={financing.buttonOpenInNewTab ? 'noopener noreferrer' : undefined}>
+                <div className="bg-white rounded-[12px] p-6 md:p-7 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md text-center">
+                  <div className="w-14 h-14 bg-rust/10 border border-rust/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <DollarSign className="w-7 h-7 text-rust" />
+                  </div>
+                  <h3 className="font-heading text-base font-extrabold uppercase tracking-[0.04em] text-navy mb-2">{financingCards.card2Title}</h3>
+                  <p className="font-heading text-3xl md:text-4xl font-black text-rust">{financingCards.card2Value}</p>
+                  <p className="text-ink-muted text-sm mt-1">{financingCards.card2Subtitle}</p>
+                </div>
+
+                <div className="bg-white rounded-[12px] p-6 md:p-7 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md text-center">
+                  <div className="w-14 h-14 bg-rust/10 border border-rust/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Calendar className="w-7 h-7 text-rust" />
+                  </div>
+                  <h3 className="font-heading text-base font-extrabold uppercase tracking-[0.04em] text-navy mb-2">{financingCards.card3Title}</h3>
+                  <p className="font-heading text-3xl md:text-4xl font-black text-rust">{financingCards.card3Value}</p>
+                  <p className="text-ink-muted text-sm mt-1">{financingCards.card3Subtitle}</p>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+                {(financing.benefits || []).map((benefit, index) => (
+                  <div key={index} className="flex items-start gap-3 bg-white rounded-[10px] p-4 border border-rule shadow-sm">
+                    <CheckCircle2 className="w-5 h-5 text-rust flex-shrink-0 mt-0.5" />
+                    <span className="text-ink font-medium">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="text-center">
+                <p className="text-ink-muted mb-6">{financing.applyText}</p>
+                <a
+                  href={financing.buttonLink}
+                  target={financing.buttonOpenInNewTab ? '_blank' : undefined}
+                  rel={financing.buttonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                  className="btn-brochure-navy px-8 py-4"
+                >
                   {financing.buttonText}
                 </a>
-              </Button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
       )}
 
       {/* CTA Section */}
-      <section className="py-16 bg-muted">
+      <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust">
         <div className="container-custom text-center">
-          <h2 className="font-heading text-2xl md:text-3xl text-foreground mb-4">
+          <p className="eyebrow text-[#F07B5B] mb-2">Ready To Get Started?</p>
+          <h2 className="display-title text-3xl md:text-4xl text-white">
             {cta.heading}
           </h2>
-          <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
+          <div className="rust-rule-centered" />
+          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
             {cta.description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90" asChild>
-              <a href={cta.button1Link} target={cta.button1OpenInNewTab ? '_blank' : undefined} rel={cta.button1OpenInNewTab ? 'noopener noreferrer' : undefined}>
-                {cta.button1Text}
-              </a>
-            </Button>
-            <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90" asChild>
-              <a href={cta.button2Link} target={cta.button2OpenInNewTab ? '_blank' : undefined} rel={cta.button2OpenInNewTab ? 'noopener noreferrer' : undefined}>
-                {cta.button2Text}
-              </a>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <a href={cta.button3Link} target={cta.button3OpenInNewTab ? '_blank' : undefined} rel={cta.button3OpenInNewTab ? 'noopener noreferrer' : undefined}>
-                {cta.button3Text}
-              </a>
-            </Button>
+            <a
+              href={cta.button1Link}
+              target={cta.button1OpenInNewTab ? '_blank' : undefined}
+              rel={cta.button1OpenInNewTab ? 'noopener noreferrer' : undefined}
+              className="btn-brochure-rust px-8 py-4"
+            >
+              {cta.button1Text}
+            </a>
+            <a
+              href={cta.button2Link}
+              target={cta.button2OpenInNewTab ? '_blank' : undefined}
+              rel={cta.button2OpenInNewTab ? 'noopener noreferrer' : undefined}
+              className="btn-brochure-outline-white px-8 py-4"
+            >
+              {cta.button2Text}
+            </a>
+            <a
+              href={cta.button3Link}
+              target={cta.button3OpenInNewTab ? '_blank' : undefined}
+              rel={cta.button3OpenInNewTab ? 'noopener noreferrer' : undefined}
+              className="btn-brochure-outline-white px-8 py-4"
+            >
+              {cta.button3Text}
+            </a>
           </div>
         </div>
       </section>
-    </main>
-    </>
+    </div>
   );
 };

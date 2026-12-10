@@ -8,7 +8,8 @@
  * Bundle: admin-bundle.js (separate chunk)
  */
 
-import { Phone, Mail, MapPin, Clock, Facebook } from 'lucide-react';
+import Link from 'next/link';
+import { Phone, Mail, MapPin, Clock, Facebook, ArrowRight } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 
 // ADMIN IMPORTS - Only loaded for admins
@@ -42,282 +43,308 @@ export default function ContactUsEditable({ initialContent }: ContactUsEditableP
         }
 
         return (
-          <>
-            <div className="min-h-screen bg-background">
-              {/* Hero Section */}
-              <section className="py-8 lg:py-10 bg-gradient-to-b from-primary/10 to-background">
-                <div className="container-custom">
-                  <div className="text-center max-w-3xl mx-auto">
-                    <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
+          <div className="bg-white">
+            {/* Hero Section */}
+            <section className="hero-daylight py-7 lg:py-9 border-b border-rule">
+              <div className="container-custom">
+                <div className="text-center max-w-3xl mx-auto">
+                  <p className="eyebrow mb-1.5">Get In Touch</p>
+                  <h1 className="display-title text-3xl md:text-4xl lg:text-[2.85rem]">
+                    <InlineEditable
+                      value={content.heroHeading}
+                      fieldName="heroHeading"
+                      onChange={(value) => updateField('heroHeading', value)}
+                      isEditMode={isEditMode}
+                      as="span"
+                    />{' '}
+                    <span className="text-rust">
                       <InlineEditable
-                        value={content.heroHeading}
-                        fieldName="heroHeading"
-                        onChange={(value) => updateField('heroHeading', value)}
+                        value={content.heroHeadingHighlight}
+                        fieldName="heroHeadingHighlight"
+                        onChange={(value) => updateField('heroHeadingHighlight', value)}
                         isEditMode={isEditMode}
                         as="span"
-                      />{' '}
-                      <span className="text-secondary">
-                        <InlineEditable
-                          value={content.heroHeadingHighlight}
-                          fieldName="heroHeadingHighlight"
-                          onChange={(value) => updateField('heroHeadingHighlight', value)}
-                          isEditMode={isEditMode}
-                          as="span"
-                        />
-                      </span>
-                    </h1>
-                    <InlineEditable
-                      value={content.heroSubheading}
-                      fieldName="heroSubheading"
-                      type="textarea"
-                      onChange={(value) => updateField('heroSubheading', value)}
-                      isEditMode={isEditMode}
-                      as="p"
-                      className="text-lg text-muted-foreground"
-                    />
-                  </div>
+                      />
+                    </span>
+                  </h1>
+                  <div className="rust-rule-centered !my-3" />
+                  <InlineEditable
+                    value={content.heroSubheading}
+                    fieldName="heroSubheading"
+                    type="textarea"
+                    onChange={(value) => updateField('heroSubheading', value)}
+                    isEditMode={isEditMode}
+                    as="p"
+                    className="text-base md:text-lg text-ink-muted"
+                  />
                 </div>
-              </section>
+              </div>
+            </section>
 
-              {/* Contact Form & Info Section */}
-              <section className="py-16">
-                <div className="container-custom">
-                  <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-                    {/* Contact Form */}
-                    <div className="bg-card rounded-2xl p-8 shadow-lg border border-border/50">
+            {/* Contact Form & Info Section */}
+            <section className="py-10 md:py-14 section-sky-contact border-b border-rule">
+              <div className="container-custom">
+                <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto">
+                  {/* Contact Form */}
+                  <div className="bg-white rounded-[12px] p-7 md:p-8 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                    <InlineEditable
+                      value={content.formHeading}
+                      fieldName="formHeading"
+                      onChange={(value) => updateField('formHeading', value)}
+                      isEditMode={isEditMode}
+                      as="h2"
+                      className="display-title text-2xl md:text-[1.65rem]"
+                    />
+                    <div className="rust-rule !mt-2.5 !mb-6" />
+                    <ContactForm />
+                  </div>
+
+                  {/* Contact Info */}
+                  <div className="space-y-6">
+                    <div className="bg-white rounded-[12px] p-7 md:p-8 border-[1.25px] border-navy shadow-sm">
                       <InlineEditable
-                        value={content.formHeading}
-                        fieldName="formHeading"
-                        onChange={(value) => updateField('formHeading', value)}
+                        value={content.contactInfoHeading}
+                        fieldName="contactInfoHeading"
+                        onChange={(value) => updateField('contactInfoHeading', value)}
                         isEditMode={isEditMode}
                         as="h2"
-                        className="font-heading text-2xl font-bold text-foreground mb-6"
+                        className="display-title text-2xl md:text-[1.65rem]"
                       />
-                      <ContactForm />
-                    </div>
-
-                    {/* Contact Info */}
-                    <div className="space-y-8">
-                      <div className="bg-card rounded-2xl p-8 shadow-lg border border-border/50">
-                        <InlineEditable
-                          value={content.contactInfoHeading}
-                          fieldName="contactInfoHeading"
-                          onChange={(value) => updateField('contactInfoHeading', value)}
-                          isEditMode={isEditMode}
-                          as="h2"
-                          className="font-heading text-2xl font-bold text-foreground mb-6"
-                        />
-                        <div className="space-y-6">
-                          <a
-                            href={content.phone}
-                            className="flex items-start gap-4 group hover:text-secondary transition-colors"
-                          >
-                            <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-secondary/10 transition-colors">
-                              <Phone className="w-6 h-6 text-primary group-hover:text-secondary" />
-                            </div>
-                            <div>
-                              <p className="font-semibold text-foreground">Phone</p>
+                      <div className="rust-rule !mt-2.5 !mb-6" />
+                      <div className="space-y-6">
+                        <a
+                          href={content.phone}
+                          className="flex items-start gap-4 group hover:text-rust transition-colors"
+                        >
+                          <div className="w-11 h-11 bg-rust/10 border border-rust/20 rounded-[10px] flex items-center justify-center flex-shrink-0 group-hover:bg-rust group-hover:border-rust transition-colors">
+                            <Phone className="w-5 h-5 text-rust group-hover:text-white transition-colors" />
+                          </div>
+                          <div>
+                            <p className="font-heading text-sm font-extrabold uppercase tracking-[0.04em] text-navy">Phone</p>
+                            <InlineEditable
+                              value={content.phoneDisplay}
+                              fieldName="phoneDisplay"
+                              onChange={(value) => updateField('phoneDisplay', value)}
+                              isEditMode={isEditMode}
+                              as="p"
+                              className="text-ink-muted"
+                            />
+                          </div>
+                        </a>
+                        <a
+                          href={`mailto:${content.email}`}
+                          className="flex items-start gap-4 group hover:text-rust transition-colors"
+                        >
+                          <div className="w-11 h-11 bg-rust/10 border border-rust/20 rounded-[10px] flex items-center justify-center flex-shrink-0 group-hover:bg-rust group-hover:border-rust transition-colors">
+                            <Mail className="w-5 h-5 text-rust group-hover:text-white transition-colors" />
+                          </div>
+                          <div>
+                            <p className="font-heading text-sm font-extrabold uppercase tracking-[0.04em] text-navy">Email</p>
+                            <InlineEditable
+                              value={content.email}
+                              fieldName="email"
+                              onChange={(value) => updateField('email', value)}
+                              isEditMode={isEditMode}
+                              as="p"
+                              className="text-ink-muted"
+                            />
+                          </div>
+                        </a>
+                        <a
+                          href={content.addressMapLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-start gap-4 group hover:text-rust transition-colors"
+                        >
+                          <div className="w-11 h-11 bg-rust/10 border border-rust/20 rounded-[10px] flex items-center justify-center flex-shrink-0 group-hover:bg-rust group-hover:border-rust transition-colors">
+                            <MapPin className="w-5 h-5 text-rust group-hover:text-white transition-colors" />
+                          </div>
+                          <div>
+                            <p className="font-heading text-sm font-extrabold uppercase tracking-[0.04em] text-navy">Address</p>
+                            <p className="text-ink-muted">
                               <InlineEditable
-                                value={content.phoneDisplay}
-                                fieldName="phoneDisplay"
-                                onChange={(value) => updateField('phoneDisplay', value)}
+                                value={content.addressLine1}
+                                fieldName="addressLine1"
+                                onChange={(value) => updateField('addressLine1', value)}
                                 isEditMode={isEditMode}
-                                as="p"
-                                className="text-muted-foreground"
-                              />
-                            </div>
-                          </a>
-                          <a
-                            href={`mailto:${content.email}`}
-                            className="flex items-start gap-4 group hover:text-secondary transition-colors"
-                          >
-                            <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-secondary/10 transition-colors">
-                              <Mail className="w-6 h-6 text-primary group-hover:text-secondary" />
-                            </div>
-                            <div>
-                              <p className="font-semibold text-foreground">Email</p>
+                                as="span"
+                              /><br />
                               <InlineEditable
-                                value={content.email}
-                                fieldName="email"
-                                onChange={(value) => updateField('email', value)}
+                                value={content.addressLine2}
+                                fieldName="addressLine2"
+                                onChange={(value) => updateField('addressLine2', value)}
                                 isEditMode={isEditMode}
-                                as="p"
-                                className="text-muted-foreground"
+                                as="span"
+                              /><br />
+                              <InlineEditable
+                                value={content.addressLine3}
+                                fieldName="addressLine3"
+                                onChange={(value) => updateField('addressLine3', value)}
+                                isEditMode={isEditMode}
+                                as="span"
                               />
-                            </div>
-                          </a>
-                          <a
-                            href={content.addressMapLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-start gap-4 group hover:text-secondary transition-colors"
-                          >
-                            <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-secondary/10 transition-colors">
-                              <MapPin className="w-6 h-6 text-primary group-hover:text-secondary" />
-                            </div>
-                            <div>
-                              <p className="font-semibold text-foreground">Address</p>
-                              <p className="text-muted-foreground">
-                                <InlineEditable
-                                  value={content.addressLine1}
-                                  fieldName="addressLine1"
-                                  onChange={(value) => updateField('addressLine1', value)}
-                                  isEditMode={isEditMode}
-                                  as="span"
-                                /><br />
-                                <InlineEditable
-                                  value={content.addressLine2}
-                                  fieldName="addressLine2"
-                                  onChange={(value) => updateField('addressLine2', value)}
-                                  isEditMode={isEditMode}
-                                  as="span"
-                                /><br />
-                                <InlineEditable
-                                  value={content.addressLine3}
-                                  fieldName="addressLine3"
-                                  onChange={(value) => updateField('addressLine3', value)}
-                                  isEditMode={isEditMode}
-                                  as="span"
-                                />
-                              </p>
-                            </div>
-                          </a>
-                          <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                              <Clock className="w-6 h-6 text-primary" />
-                            </div>
-                            <div>
-                              <p className="font-semibold text-foreground">Hours</p>
-                              <p className="text-muted-foreground">
-                                <InlineEditable
-                                  value={content.hoursLine1}
-                                  fieldName="hoursLine1"
-                                  onChange={(value) => updateField('hoursLine1', value)}
-                                  isEditMode={isEditMode}
-                                  as="span"
-                                /><br />
-                                <InlineEditable
-                                  value={content.hoursLine2}
-                                  fieldName="hoursLine2"
-                                  onChange={(value) => updateField('hoursLine2', value)}
-                                  isEditMode={isEditMode}
-                                  as="span"
-                                /><br />
-                                <InlineEditable
-                                  value={content.hoursLine3}
-                                  fieldName="hoursLine3"
-                                  onChange={(value) => updateField('hoursLine3', value)}
-                                  isEditMode={isEditMode}
-                                  as="span"
-                                />
-                              </p>
-                            </div>
+                            </p>
+                          </div>
+                        </a>
+                        <div className="flex items-start gap-4">
+                          <div className="w-11 h-11 bg-rust/10 border border-rust/20 rounded-[10px] flex items-center justify-center flex-shrink-0">
+                            <Clock className="w-5 h-5 text-rust" />
+                          </div>
+                          <div>
+                            <p className="font-heading text-sm font-extrabold uppercase tracking-[0.04em] text-navy">Hours</p>
+                            <p className="text-ink-muted">
+                              <InlineEditable
+                                value={content.hoursLine1}
+                                fieldName="hoursLine1"
+                                onChange={(value) => updateField('hoursLine1', value)}
+                                isEditMode={isEditMode}
+                                as="span"
+                              /><br />
+                              <InlineEditable
+                                value={content.hoursLine2}
+                                fieldName="hoursLine2"
+                                onChange={(value) => updateField('hoursLine2', value)}
+                                isEditMode={isEditMode}
+                                as="span"
+                              /><br />
+                              <InlineEditable
+                                value={content.hoursLine3}
+                                fieldName="hoursLine3"
+                                onChange={(value) => updateField('hoursLine3', value)}
+                                isEditMode={isEditMode}
+                                as="span"
+                              />
+                            </p>
                           </div>
                         </div>
                       </div>
+                    </div>
 
-                      {/* Social Links */}
-                      <div className="bg-card rounded-2xl p-8 shadow-lg border border-border/50">
+                    {/* Social Links */}
+                    <div className="bg-white rounded-[12px] p-6 md:p-7 border border-rule border-t-[3px] border-t-rust shadow-sm">
+                      <InlineEditable
+                        value={content.socialHeading}
+                        fieldName="socialHeading"
+                        onChange={(value) => updateField('socialHeading', value)}
+                        isEditMode={isEditMode}
+                        as="h3"
+                        className="font-heading text-lg font-extrabold uppercase tracking-[0.02em] text-navy mb-4"
+                      />
+                      <a
+                        href={content.facebookLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-3 text-ink-muted hover:text-rust transition-colors group"
+                      >
+                        <div className="w-10 h-10 bg-navy/5 border border-navy/15 rounded-[8px] flex items-center justify-center text-navy group-hover:bg-rust group-hover:border-rust group-hover:text-white transition-colors">
+                          <Facebook className="w-5 h-5" />
+                        </div>
                         <InlineEditable
-                          value={content.socialHeading}
-                          fieldName="socialHeading"
-                          onChange={(value) => updateField('socialHeading', value)}
+                          value={content.facebookText}
+                          fieldName="facebookText"
+                          onChange={(value) => updateField('facebookText', value)}
                           isEditMode={isEditMode}
-                          as="h3"
-                          className="font-heading text-xl font-bold text-foreground mb-4"
+                          as="span"
+                          className="font-semibold text-navy group-hover:text-rust transition-colors"
                         />
-                        <a
-                          href={content.facebookLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-3 text-muted-foreground hover:text-secondary transition-colors"
-                        >
-                          <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center hover:bg-secondary/10 transition-colors">
-                            <Facebook className="w-5 h-5" />
-                          </div>
-                          <InlineEditable
-                            value={content.facebookText}
-                            fieldName="facebookText"
-                            onChange={(value) => updateField('facebookText', value)}
-                            isEditMode={isEditMode}
-                            as="span"
-                            className="font-medium"
-                          />
-                        </a>
-                      </div>
+                      </a>
                     </div>
                   </div>
                 </div>
-              </section>
+              </div>
+            </section>
 
-              {/* FAQ Section */}
-              <section id="faq" className="py-16 bg-muted/30 scroll-mt-24">
-                <div className="container-custom">
-                  <div className="text-center mb-12">
-                    <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+            {/* FAQ Section */}
+            <section id="faq" className="section-padding section-paper border-b border-rule scroll-mt-24">
+              <div className="container-custom">
+                <div className="text-center mb-12">
+                  <p className="eyebrow mb-2">Common Questions</p>
+                  <h2 className="display-title text-3xl md:text-4xl lg:text-[2.6rem]">
+                    <InlineEditable
+                      value={content.faqHeading}
+                      fieldName="faqHeading"
+                      onChange={(value) => updateField('faqHeading', value)}
+                      isEditMode={isEditMode}
+                      as="span"
+                    />{' '}
+                    <span className="text-rust">
                       <InlineEditable
-                        value={content.faqHeading}
-                        fieldName="faqHeading"
-                        onChange={(value) => updateField('faqHeading', value)}
+                        value={content.faqHeadingHighlight}
+                        fieldName="faqHeadingHighlight"
+                        onChange={(value) => updateField('faqHeadingHighlight', value)}
                         isEditMode={isEditMode}
                         as="span"
-                      />{' '}
-                      <span className="text-secondary">
+                      />
+                    </span>
+                  </h2>
+                  <div className="rust-rule-centered" />
+                  <InlineEditable
+                    value={content.faqSubheading}
+                    fieldName="faqSubheading"
+                    type="textarea"
+                    onChange={(value) => updateField('faqSubheading', value)}
+                    isEditMode={isEditMode}
+                    as="p"
+                    className="text-lg text-ink-muted max-w-2xl mx-auto"
+                  />
+                </div>
+
+                <div className="max-w-4xl mx-auto space-y-5">
+                  {faqs.map((faq) => (
+                    <div
+                      key={faq.index}
+                      className="bg-white rounded-[12px] p-6 border border-rule border-l-[3px] border-l-rust shadow-sm hover:border-navy transition-colors"
+                    >
+                      <h3 className="font-heading text-lg font-extrabold uppercase tracking-[0.01em] text-navy mb-2.5 flex items-start gap-3">
+                        <span className="text-rust font-black">Q:</span>
                         <InlineEditable
-                          value={content.faqHeadingHighlight}
-                          fieldName="faqHeadingHighlight"
-                          onChange={(value) => updateField('faqHeadingHighlight', value)}
+                          value={faq.question}
+                          fieldName={`faq${faq.index}Question`}
+                          onChange={(value) => updateField(`faq${faq.index}Question` as keyof ContactUsContent, value)}
                           isEditMode={isEditMode}
                           as="span"
                         />
-                      </span>
-                    </h2>
-                    <InlineEditable
-                      value={content.faqSubheading}
-                      fieldName="faqSubheading"
-                      type="textarea"
-                      onChange={(value) => updateField('faqSubheading', value)}
-                      isEditMode={isEditMode}
-                      as="p"
-                      className="text-lg text-muted-foreground max-w-2xl mx-auto"
-                    />
-                  </div>
-
-                  <div className="max-w-4xl mx-auto space-y-6">
-                    {faqs.map((faq) => (
-                      <div
-                        key={faq.index}
-                        className="bg-card rounded-xl p-6 shadow-sm border border-border/50 hover:shadow-md transition-shadow"
-                      >
-                        <h3 className="font-heading text-lg font-semibold text-foreground mb-3 flex items-start gap-3">
-                          <span className="text-secondary font-bold">Q:</span>
-                          <InlineEditable
-                            value={faq.question}
-                            fieldName={`faq${faq.index}Question`}
-                            onChange={(value) => updateField(`faq${faq.index}Question` as keyof ContactUsContent, value)}
-                            isEditMode={isEditMode}
-                            as="span"
-                          />
-                        </h3>
-                        <div className="text-muted-foreground leading-relaxed pl-7">
-                          <span className="text-primary font-semibold">A:</span>{' '}
-                          <InlineEditable
-                            value={faq.answer}
-                            fieldName={`faq${faq.index}Answer`}
-                            type="textarea"
-                            onChange={(value) => updateField(`faq${faq.index}Answer` as keyof ContactUsContent, value)}
-                            isEditMode={isEditMode}
-                            as="span"
-                          />
-                        </div>
+                      </h3>
+                      <div className="text-ink-muted leading-relaxed pl-7">
+                        <span className="text-navy font-extrabold">A:</span>{' '}
+                        <InlineEditable
+                          value={faq.answer}
+                          fieldName={`faq${faq.index}Answer`}
+                          type="textarea"
+                          onChange={(value) => updateField(`faq${faq.index}Answer` as keyof ContactUsContent, value)}
+                          isEditMode={isEditMode}
+                          as="span"
+                        />
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))}
                 </div>
-              </section>
+              </div>
+            </section>
 
-            </div>
-          </>
+            {/* Bottom CTA */}
+            <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust">
+              <div className="container-custom text-center">
+                <p className="eyebrow text-[#F07B5B] mb-2">Ready To Design?</p>
+                <h2 className="display-title text-3xl md:text-4xl text-white">
+                  Build Your Custom Storage Building Today
+                </h2>
+                <div className="rust-rule-centered" />
+                <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+                  Explore styles, sizes, colors, and options in our 3D Configurator or call our team directly for fast answers.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Link href="/3d-configurator" className="btn-brochure-rust px-8 py-4">
+                    Design in 3D
+                    <ArrowRight className="w-5 h-5" />
+                  </Link>
+                  <a href={content.phone} className="btn-brochure-outline-white px-8 py-4">
+                    Call {content.phoneDisplay}
+                  </a>
+                </div>
+              </div>
+            </section>
+          </div>
         );
       }}
     </EditablePageWrapper>
