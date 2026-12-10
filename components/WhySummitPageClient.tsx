@@ -447,7 +447,7 @@ export default function WhySummitPageClient({ slug, defaults }: WhySummitPageCli
 
                     <div className="flex flex-col sm:flex-row gap-4 items-start">
                       <a href={c.offerCtaLink}>
-                        <Button variant="hero" size="xl" className="text-lg px-10">
+                        <Button variant="hero" size="xl" className="text-base sm:text-lg px-6 sm:px-10">
                           <Phone className="w-5 h-5" />
                           {c.offerCta}
                         </Button>
