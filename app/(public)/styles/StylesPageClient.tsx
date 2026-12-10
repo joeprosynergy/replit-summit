@@ -73,7 +73,7 @@ export default function StylesPageClient({ initialContent }: { initialContent: a
                                 updateField('roofStyles', updated as unknown as StylesContent['roofStyles']);
                               }}
                               isEditMode={isEditMode}
-                              imageClassName="w-full h-full transition-transform duration-300 hover:scale-105 object-cover"
+                              imageClassName="w-full h-full transition-transform duration-300 hover:scale-105 object-contain"
                             />
                           </div>
                           <div className="p-6 text-center flex-1 flex flex-col justify-between">
@@ -127,7 +127,7 @@ export default function StylesPageClient({ initialContent }: { initialContent: a
                               src={imgSrc}
                               alt={`${style.name} storage building - Summit Portable Buildings`}
                               loading="lazy"
-                              className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                              className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain"
                             />
                           </div>
                           <div className="p-6 flex-1 flex flex-col justify-between text-center">
@@ -194,7 +194,7 @@ export default function StylesPageClient({ initialContent }: { initialContent: a
                                 updateField('specialtyStyles', updated as unknown as StylesContent['specialtyStyles']);
                               }}
                               isEditMode={isEditMode}
-                              imageClassName="w-full h-full transition-transform duration-300 hover:scale-105 object-cover"
+                              imageClassName="w-full h-full transition-transform duration-300 hover:scale-105 object-contain"
                             />
                           </div>
                           <div className="p-6 text-center">
@@ -246,7 +246,7 @@ export default function StylesPageClient({ initialContent }: { initialContent: a
                               src={imgSrc}
                               alt={`${style.name} storage building - Summit Portable Buildings`}
                               loading="lazy"
-                              className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                              className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain"
                             />
                           </div>
                           <div className="p-6 flex-1 flex flex-col justify-between text-center">

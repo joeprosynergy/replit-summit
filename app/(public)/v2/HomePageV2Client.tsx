@@ -454,7 +454,7 @@ export default function HomePageV2Client() {
                     <img
                       src={card.image}
                       alt={`${card.name} portable building`}
-                      className="v2-building-image w-full h-full object-cover"
+                      className="v2-building-image w-full h-full object-contain"
                     />
                     {card.badge && (
                       <div

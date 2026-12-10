@@ -148,7 +148,7 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
                             el.dataset.fallbackApplied = '1';
                             el.src = '/images/redesign/catalog-animal-shelter.jpg';
                           }}
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-contain object-center"
                         />
                       </div>
                       <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-muted">
@@ -162,7 +162,7 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
                             el.dataset.fallbackApplied = '1';
                             el.src = '/images/redesign/catalog-animal-shelter.jpg';
                           }}
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-contain object-center"
                         />
                       </div>
                     </div>

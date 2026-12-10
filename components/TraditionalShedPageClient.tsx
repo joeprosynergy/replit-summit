@@ -144,7 +144,7 @@ export default function TraditionalShedPageClient({ slug, defaults }: Traditiona
                           alt={`${tier.name} traditional A-frame shed`}
                           onImageChange={(url) => { const updated = [...c.tiers]; updated[index] = { ...updated[index], image: url }; updateField('tiers', updated as unknown as string); }}
                           isEditMode={isEditMode}
-                          imageClassName="w-full h-full object-cover object-center"
+                          imageClassName="w-full h-full object-contain object-center"
                         />
                         {(tier.badge || isEditMode) && (
                           <span className="absolute top-4 right-4 bg-secondary text-secondary-foreground text-xs font-heading font-bold uppercase px-3 py-1 rounded-full">
@@ -199,7 +199,7 @@ export default function TraditionalShedPageClient({ slug, defaults }: Traditiona
                       alt={c.featuresImageAlt}
                       onImageChange={(url) => updateField('featuresImage', url)}
                       isEditMode={isEditMode}
-                      imageClassName="w-full h-full object-cover object-center"
+                      imageClassName="w-full h-full object-contain object-center"
                     />
                   </div>
                 </div>
@@ -221,7 +221,7 @@ export default function TraditionalShedPageClient({ slug, defaults }: Traditiona
                         alt={img.alt}
                         onImageChange={(url) => { const updated = [...c.galleryImages]; updated[index] = { ...updated[index], src: url }; updateField('galleryImages', updated as unknown as string); }}
                         isEditMode={isEditMode}
-                        imageClassName="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
+                        imageClassName="w-full h-full object-contain object-center hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                   ))}

@@ -126,7 +126,7 @@ export default function DynamicPageClient({ slug, initialContent }: DynamicPageC
                         <img
                           src={heroImage}
                           alt={heroImageAlt || title}
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-contain object-center"
                         />
                       </div>
                     </div>
@@ -185,7 +185,7 @@ export default function DynamicPageClient({ slug, initialContent }: DynamicPageC
                                   (content.card1ImageAlt as string) ||
                                   (content.card1Title as string)
                                 }
-                                className="w-full h-full object-cover object-center"
+                                className="w-full h-full object-contain object-center"
                               />
                             </div>
                           )}
@@ -225,7 +225,7 @@ export default function DynamicPageClient({ slug, initialContent }: DynamicPageC
                                   (content.card2ImageAlt as string) ||
                                   (content.card2Title as string)
                                 }
-                                className="w-full h-full object-cover object-center"
+                                className="w-full h-full object-contain object-center"
                               />
                             </div>
                           )}

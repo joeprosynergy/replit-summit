@@ -60,7 +60,7 @@ export default function StylesUtilityPageClient({ initialContent }: { initialCon
                 alt={`${option.name} utility storage shed - Summit Portable Buildings`}
                 onImageChange={(url) => updateOption('image', url)}
                 isEditMode={isEditMode}
-                imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain"
               />
             </div>
             <div className="p-6 flex-1 flex flex-col">
@@ -115,7 +115,7 @@ export default function StylesUtilityPageClient({ initialContent }: { initialCon
                 src={imgSrc}
                 alt={`${option.name} utility storage shed - Summit Portable Buildings`}
                 loading="lazy"
-                className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain"
               />
             </div>
             <div className="p-6 flex-1 flex flex-col">
@@ -295,7 +295,7 @@ export default function StylesUtilityPageClient({ initialContent }: { initialCon
                                 updateField('otherStyles', updated as unknown as StylesUtilityContent['otherStyles']);
                               }}
                               isEditMode={isEditMode}
-                              imageClassName="w-full h-full transition-transform duration-300 hover:scale-105 object-cover"
+                              imageClassName="w-full h-full transition-transform duration-300 hover:scale-105 object-contain"
                             />
                           </div>
                           <div className="p-4">
@@ -347,7 +347,7 @@ export default function StylesUtilityPageClient({ initialContent }: { initialCon
                               src={imgSrc}
                               alt={`${style.name} storage shed style - Summit Portable Buildings`}
                               loading="lazy"
-                              className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                              className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain"
                             />
                           </div>
                           <div className="p-4">

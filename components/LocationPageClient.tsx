@@ -559,7 +559,7 @@ export default function LocationPageClient({ slug, defaults }: LocationPageClien
                                     updateField('productsStyles', updated as unknown as string);
                                   }}
                                   isEditMode={isEditMode}
-                                  imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover object-center"
+                                  imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain object-center"
                                 />
                               </div>
                             </Link>

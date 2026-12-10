@@ -122,7 +122,7 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
                       <img
                         src={content.card1Image}
                         alt={content.card1ImageAlt}
-                        className="w-full h-full object-cover object-center"
+                        className="w-full h-full object-contain object-center"
                       />
                     </div>
                     <div className="p-6">
@@ -149,7 +149,7 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
                       <img
                         src={content.card2Image}
                         alt={content.card2ImageAlt}
-                        className="w-full h-full object-cover object-center"
+                        className="w-full h-full object-contain object-center"
                       />
                     </div>
                     <div className="p-6">

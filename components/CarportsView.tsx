@@ -35,7 +35,7 @@ function ProductSection({ product, reversed = false }: { product: CarportProduct
                 <img
                   src={product.image}
                   alt={product.imageAlt}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-contain object-center"
                 />
               </div>
               <div className="absolute -bottom-3 -right-3 bg-secondary text-primary-foreground px-4 py-2 rounded-lg font-heading text-sm">
@@ -164,7 +164,7 @@ export function CarportsView({ content }: CarportsViewProps) {
                       <img
                         src={content.rvProduct.image}
                         alt={content.rvProduct.imageAlt}
-                        className="w-full h-full object-cover object-center"
+                        className="w-full h-full object-contain object-center"
                       />
                     </div>
                     <div className="absolute -bottom-3 -left-3 bg-secondary text-primary-foreground px-4 py-2 rounded-lg font-heading text-sm">

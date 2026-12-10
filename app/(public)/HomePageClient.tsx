@@ -224,7 +224,7 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                       decoding="async"
                       width={1200}
                       height={900}
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-contain object-center"
                     />
                   </div>
 
@@ -491,7 +491,7 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                       src="/images/redesign/guide-metal-shed.jpg"
                       alt="Summit Portable Buildings craftsmanship"
                       loading="lazy"
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-contain object-center"
                     />
                   </div>
                 </div>
@@ -728,7 +728,7 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                             updateField('productsStyles', updated as unknown as string);
                           }}
                           isEditMode={isEditMode}
-                          imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                          imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain"
                         />
                       </div>
                     </Link>
@@ -836,7 +836,7 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                         src={photo.src}
                         alt={photo.alt}
                         loading="lazy"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                       />
                     </div>
                   ))}
@@ -1343,7 +1343,7 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                       src="/images/redesign/contact-scenic.jpg"
                       alt="Summit Portable Buildings Farmington MO lot"
                       decoding="async"
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-contain object-center"
                     />
                   </div>
                 </div>

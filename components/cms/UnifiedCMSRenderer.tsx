@@ -349,7 +349,7 @@ function SectionRenderer({ section, editable }: SectionRendererProps) {
                       key={key}
                       src={src as string}
                       alt={alt}
-                      className="w-full aspect-video object-cover rounded-lg"
+                      className="w-full aspect-video object-contain bg-sky-top rounded-lg"
                     />
                   );
                 })}

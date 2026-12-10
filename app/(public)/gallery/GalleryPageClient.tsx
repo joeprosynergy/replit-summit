@@ -352,7 +352,7 @@ function GalleryPageInner({
                       alt={image.title}
                       onImageChange={(url) => updateImage(image.id, 'url', url)}
                       isEditMode={isEditMode}
-                      imageClassName="w-full h-full object-cover object-center"
+                      imageClassName="w-full h-full object-contain object-center"
                     />
                     <button
                       type="button"
@@ -403,7 +403,7 @@ function GalleryPageInner({
                       loading={idx < 8 ? 'eager' : 'lazy'}
                       decoding="async"
                       onError={() => markFailed(image.url)}
-                      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-105"
                     />
                     <span
                       aria-hidden="true"

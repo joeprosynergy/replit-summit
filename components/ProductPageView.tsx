@@ -172,7 +172,7 @@ export function ProductPageView({ content, config }: ProductPageViewProps) {
                         <img
                           src={content.featureImage}
                           alt={content.featureImageAlt}
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-contain object-center"
                         />
                       </div>
                       {content.featureBadge && (
@@ -333,7 +333,7 @@ export function ProductPageView({ content, config }: ProductPageViewProps) {
                             src={addon.src}
                             alt={addon.alt}
                             loading="lazy"
-                            className="w-full h-full object-cover object-center"
+                            className="w-full h-full object-contain object-center"
                           />
                         </div>
                         <div className="p-3.5 border-t border-rule">

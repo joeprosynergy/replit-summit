@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { HeaderConfig } from '@/shared/navigationSchema';
 import { resolveHeaderConfig } from '@/shared/resolveHeaderConfig';
 import HeaderNavLinks from '@/components/HeaderNavLinks';
@@ -22,11 +21,7 @@ const HeaderEditable = ({ config, onSave, isSaving }: HeaderEditableProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [editedConfig, setEditedConfig] = useState<HeaderConfig>(resolveHeaderConfig(config));
   const [hasChanges, setHasChanges] = useState(false);
-  const pathname = usePathname();
-  const isHomePage = pathname === '/';
-  
-  const hasDarkHero = isHomePage;
-  const useLightText = hasDarkHero && !isScrolled;
+  const useLightText = false;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,12 +69,8 @@ const HeaderEditable = ({ config, onSave, isSaving }: HeaderEditableProps) => {
       )}
 
       <header
-        className={`fixed ${hasChanges ? 'top-10' : 'top-0'} left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-card/95 backdrop-blur-md shadow-md'
-            : hasDarkHero
-            ? 'bg-transparent'
-            : 'bg-card/95 backdrop-blur-md shadow-md'
+        className={`fixed ${hasChanges ? 'top-10' : 'top-0'} left-0 right-0 z-50 transition-all duration-300 bg-white border-b border-rule ${
+          isScrolled ? 'shadow-md' : ''
         }`}
       >
         <div className="container-custom">

@@ -86,7 +86,7 @@ export function CabinView({ content }: CabinViewProps) {
                       <img
                         src={content.featuresImage}
                         alt={content.featuresImageAlt}
-                        className="w-full h-full object-cover object-center"
+                        className="w-full h-full object-contain object-center"
                       />
                     </div>
                     <div className="absolute -bottom-3 -right-3 bg-secondary text-primary-foreground px-4 py-2 rounded-lg font-heading text-sm">
@@ -178,7 +178,7 @@ export function CabinView({ content }: CabinViewProps) {
                           src={addon.src}
                           alt={addon.alt}
                           loading="lazy"
-                          className="w-full h-full object-cover object-center"
+                          className="w-full h-full object-contain object-center"
                         />
                       </div>
                       <div className="p-3">

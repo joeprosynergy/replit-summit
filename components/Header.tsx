@@ -82,7 +82,7 @@ const Header = ({ serverConfig, isDarkHeroOverride }: HeaderProps = {}) => {
             </span>
           </div>
         </div>
-        <header className="bg-white/95 backdrop-blur-md border-b border-rule">
+        <header className="bg-white border-b border-rule">
           <div className="container-custom">
             <div className="flex items-center justify-between h-20" />
           </div>
@@ -115,7 +115,7 @@ const Header = ({ serverConfig, isDarkHeroOverride }: HeaderProps = {}) => {
 
       {/* Main Sticky Header */}
       <header
-        className={`transition-all duration-200 bg-white/97 backdrop-blur-md border-b border-rule ${
+        className={`transition-all duration-200 bg-white border-b border-rule ${
           isScrolled ? 'shadow-md' : ''
         }`}
       >

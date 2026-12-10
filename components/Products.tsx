@@ -85,7 +85,7 @@ const Products = () => {
                       src={style.image}
                       alt={style.alt}
                       loading="lazy"
-                      className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                      className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain"
                     />
                   </div>
                   <h4 className="font-heading font-bold text-lg text-foreground group-hover:text-secondary transition-colors uppercase tracking-wide">

@@ -40,7 +40,7 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
             src={activeImage.src}
             alt={activeImage.alt}
             onError={() => markFailed(activeImage.src)}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-contain object-center"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/55 to-transparent px-5 py-4">
             <p className="font-heading font-extrabold text-[11px] uppercase tracking-[0.12em] text-[#F07B5B]">
@@ -60,7 +60,7 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
                 key={index}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className={`group relative aspect-[4/3] rounded-[8px] overflow-hidden border-2 transition-all duration-150 ${
+                className={`group relative aspect-[4/3] rounded-[8px] overflow-hidden bg-sky-top border-2 transition-all duration-150 ${
                   isActive
                     ? 'border-rust ring-2 ring-rust/25 shadow-sm'
                     : 'border-navy/25 hover:border-navy'
@@ -71,7 +71,7 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
                   alt={image.alt}
                   decoding="async"
                   onError={() => markFailed(image.src)}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-200"
+                  className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-200"
                 />
               </button>
             );
@@ -103,13 +103,13 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
                 setActiveIndex(index);
                 setShowAll(false);
               }}
-              className="aspect-[4/3] overflow-hidden rounded-[8px] border border-navy/30 hover:border-rust transition-colors"
+              className="aspect-[4/3] overflow-hidden rounded-[8px] bg-sky-top border border-navy/30 hover:border-rust transition-colors"
             >
               <img
                 src={image.src}
                 alt={image.alt}
                 loading="lazy"
-                className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-contain object-center hover:scale-105 transition-transform duration-300"
               />
             </button>
           ))}

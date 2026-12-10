@@ -103,7 +103,7 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
                                 alt={`${option.name} modern storage shed - Summit Portable Buildings`}
                                 onImageChange={(url) => updateOption(option.id, 'image', url)}
                                 isEditMode={isEditMode}
-                                imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover object-center"
+                                imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain object-center"
                               />
                             </div>
                             <div className="p-7 flex flex-col justify-center">
@@ -157,7 +157,7 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
                               <img
                                 src={imgSrc}
                                 alt={`${option.name} modern storage shed - Summit Portable Buildings`}
-                                className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover object-center"
+                                className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain object-center"
                               />
                             </Link>
                             <div className="p-7 flex flex-col justify-center">

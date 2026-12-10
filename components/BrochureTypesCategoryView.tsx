@@ -185,7 +185,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                 alt={`${item.name} portable building - Summit Portable Buildings`}
                                 onImageChange={(url) => updateQuickNavItem(index, 'image', url)}
                                 isEditMode={isEditMode}
-                                imageClassName="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                imageClassName="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                               />
                             </div>
                             <div className="p-3.5">
@@ -212,7 +212,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                   img.dataset.fallbackApplied = '1';
                                   img.src = fallbackImg;
                                 }}
-                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                               />
                             </div>
                             <div className="p-3.5">
@@ -355,7 +355,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                   alt={`${model.name} storage building - Summit Portable Buildings`}
                                   onImageChange={(url) => updateModel(index, 'image', url)}
                                   isEditMode={isEditMode}
-                                  imageClassName="w-full h-full object-cover"
+                                  imageClassName="w-full h-full object-contain"
                                 />
                               ) : (
                                 <img
@@ -368,7 +368,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                     img.dataset.fallbackApplied = '1';
                                     img.src = fallbackImg;
                                   }}
-                                  className="w-full h-full object-cover"
+                                  className="w-full h-full object-contain"
                                 />
                               )}
                             </div>
@@ -387,7 +387,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                           alt={`${model.name} gallery ${i + 1}`}
                                           onImageChange={(url) => updateModelGallery(index, i, url)}
                                           isEditMode={isEditMode}
-                                          imageClassName="w-full h-full object-cover object-center hover:scale-105 transition-transform cursor-pointer"
+                                          imageClassName="w-full h-full object-contain object-center hover:scale-105 transition-transform cursor-pointer"
                                         />
                                         <button
                                           onClick={() => deleteModelGalleryImage(index, i)}
@@ -408,7 +408,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                           el.dataset.fallbackApplied = '1';
                                           el.src = mainImgSrc;
                                         }}
-                                        className="w-full h-full object-cover object-center hover:scale-105 transition-transform"
+                                        className="w-full h-full object-contain object-center hover:scale-105 transition-transform"
                                       />
                                     )}
                                   </div>

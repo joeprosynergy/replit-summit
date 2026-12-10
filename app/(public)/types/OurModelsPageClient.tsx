@@ -129,14 +129,14 @@ export default function OurModelsPageClient({ initialContent }: { initialContent
                                   alt={`${model.name} portable building - Summit Portable Buildings`}
                                   onImageChange={(url) => updateModel(categoryIndex, modelIndex, 'image', url)}
                                   isEditMode={isEditMode}
-                                  imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                                  imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain"
                                 />
                               ) : (
                                 <img
                                   src={imgSrc}
                                   alt={`${model.name} portable building - Summit Portable Buildings`}
                                   loading="lazy"
-                                  className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                                  className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-contain"
                                 />
                               )}
                             </div>

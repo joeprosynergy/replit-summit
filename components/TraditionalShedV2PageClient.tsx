@@ -291,7 +291,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                           updateField('tiers', updated as unknown as string);
                         }}
                         isEditMode={isEditMode}
-                        imageClassName="w-full h-full object-cover object-center"
+                        imageClassName="w-full h-full object-contain object-center"
                       />
                       {(tier.badge || isEditMode) && (
                         <span className="absolute top-4 right-4 bg-secondary text-secondary-foreground text-xs font-heading font-bold uppercase px-3 py-1 rounded-full">
@@ -593,7 +593,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                         updateField('galleryImages', updated as unknown as string);
                       }}
                       isEditMode={isEditMode}
-                      imageClassName="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
+                      imageClassName="w-full h-full object-contain object-center hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                 ))}
