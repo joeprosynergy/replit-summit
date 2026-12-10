@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { getBackendClient, isBackendAvailable } from '@/lib/backendClient';
 import { toast } from 'sonner';
 
@@ -234,20 +234,39 @@ export interface PageMetadata {
   isCanonical: boolean;
 }
 
+export interface UseSectionContentOptions<T extends SectionContent> {
+  /** Pre-fetched SSR content; merged with defaults so non-admin visitors skip client refetches. */
+  initialContent?: Partial<T> | null;
+  /** Skip client-side Supabase fetches (used for public visitors when SSR content is already provided). */
+  skipClientFetch?: boolean;
+  /** Whether admin inline edit mode is active. */
+  isEditMode?: boolean;
+}
+
 export function useSectionContent<T extends SectionContent>(
   pageSlug: string,
   sectionName: string,
-  defaultContent: T
+  defaultContent: T,
+  options?: UseSectionContentOptions<T>
 ) {
-  // Lifecycle guard: ensures merged content is set exactly once per section lifecycle
+  const skipClientFetch = Boolean(options?.skipClientFetch);
+  const initialResolved = useMemo(
+    () =>
+      options?.initialContent
+        ? deepMergeWithDefaults(defaultContent, options.initialContent)
+        : defaultContent,
+    [defaultContent, options?.initialContent]
+  );
+
+  // Lifecycle guard: ensures client-fetched merged content is set at most once per section lifecycle
   const hasResolvedRef = useRef(false);
   // Stable baseline content ref - holds the resolved content without causing re-renders
-  const baselineContentRef = useRef<T>(defaultContent);
+  const baselineContentRef = useRef<T>(initialResolved);
   // Track current section identity to reset on navigation
   const sectionIdentityRef = useRef(`${pageSlug}/${sectionName}`);
 
-  const [editedContent, setEditedContent] = useState<T>(defaultContent);
-  const [isLoading, setIsLoading] = useState(true);
+  const [editedContent, setEditedContent] = useState<T>(initialResolved);
+  const [isLoading, setIsLoading] = useState(!skipClientFetch);
   const [isSaving, setIsSaving] = useState(false);
   const [pageMetadata, setPageMetadata] = useState<PageMetadata>({
     pageId: null,
@@ -262,10 +281,17 @@ export function useSectionContent<T extends SectionContent>(
   if (sectionIdentityRef.current !== currentIdentity) {
     sectionIdentityRef.current = currentIdentity;
     hasResolvedRef.current = false;
-    baselineContentRef.current = defaultContent;
+    baselineContentRef.current = initialResolved;
   }
 
   useEffect(() => {
+    // Public visitors with SSR initialContent do not need redundant client Supabase queries.
+    // Leave hasResolvedRef false so if isAdmin becomes true after auth hydration, live CMS + pageMetadata still loads.
+    if (skipClientFetch) {
+      setIsLoading(false);
+      return;
+    }
+
     const fetchContent = async () => {
       // LIFECYCLE GUARD: If already resolved, do not re-fetch or re-merge
       if (hasResolvedRef.current) {
@@ -493,10 +519,13 @@ export function useSectionContent<T extends SectionContent>(
     };
 
     fetchContent();
-  }, [pageSlug, sectionName]);
+  }, [pageSlug, sectionName, skipClientFetch]);
 
-  // Compare against stable baseline ref (baselineVersion forces recalc after save)
-  const hasChanges = JSON.stringify(baselineContentRef.current) !== JSON.stringify(editedContent);
+  // Compare against stable baseline ref; fast-path reference equality avoids JSON.stringify on every render.
+  const hasChanges = useMemo(() => {
+    if (baselineContentRef.current === editedContent) return false;
+    return JSON.stringify(baselineContentRef.current) !== JSON.stringify(editedContent);
+  }, [editedContent, baselineVersion]);
 
   const save = useCallback(async () => {
     const client = getBackendClient();

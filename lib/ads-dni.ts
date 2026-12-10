@@ -214,15 +214,48 @@ export function initAdsDni(): () => void {
 
     let applying = false;
     let rafId: number | null = null;
+    const pendingNodes = new Set<Node>();
+    let fullRescanQueued = false;
     // Declare observer before runApply so a first-pass throw can disconnect it
     // (avoids TDZ ReferenceError if applyDni throws before observer is assigned).
     let observer: MutationObserver | null = null;
 
-    const runApply = () => {
+    const applyToNode = (node: Node) => {
+      if (!node.isConnected) return;
+      if (node.nodeType === Node.TEXT_NODE) {
+        const val = node.nodeValue || '';
+        if (!val.includes('4700') || isInsideSkippedRegion(node)) return;
+        const after = replaceMainNumberInText(val);
+        if (after !== val) node.nodeValue = after;
+        return;
+      }
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        const el = node as Element;
+        if (el.matches('a[href^="tel:"], a[href^="TEL:"]') && !isInsideSkippedRegion(el)) {
+          const href = el.getAttribute('href') || '';
+          if (isMainNumberTelHref(href)) {
+            el.setAttribute('href', ADS_TEL_HREF);
+          }
+        }
+        applyDni(el);
+      }
+    };
+
+    const runApply = (fullPass: boolean) => {
       if (applying) return;
       applying = true;
       try {
-        applyDni(document.body || document.documentElement);
+        if (fullPass) {
+          pendingNodes.clear();
+          fullRescanQueued = false;
+          applyDni(document.body || document.documentElement);
+        } else {
+          const nodes = Array.from(pendingNodes);
+          pendingNodes.clear();
+          for (const node of nodes) {
+            applyToNode(node);
+          }
+        }
       } catch {
         // Hard fail-safe: stop observing so we never thrash a broken page
         try {
@@ -243,13 +276,27 @@ export function initAdsDni(): () => void {
       if (rafId != null) return;
       rafId = requestAnimationFrame(() => {
         rafId = null;
-        runApply();
+        runApply(fullRescanQueued);
       });
     };
 
-    observer = new MutationObserver(() => {
+    observer = new MutationObserver((records) => {
       if (applying) return;
-      scheduleApply();
+      for (const record of records) {
+        if (record.type === 'characterData') {
+          pendingNodes.add(record.target);
+        } else if (record.type === 'childList') {
+          record.addedNodes.forEach((n) => pendingNodes.add(n));
+        }
+        if (pendingNodes.size > 50) {
+          fullRescanQueued = true;
+          pendingNodes.clear();
+          break;
+        }
+      }
+      if (fullRescanQueued || pendingNodes.size > 0) {
+        scheduleApply();
+      }
     });
 
     const target = document.body || document.documentElement;
@@ -260,7 +307,7 @@ export function initAdsDni(): () => void {
     });
 
     // First pass after observer is live so fail-safe disconnect works.
-    runApply();
+    runApply(true);
 
     cleanup = () => {
       try {

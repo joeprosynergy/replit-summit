@@ -69,14 +69,15 @@ function dedupeByUrl(images: GalleryImage[]): GalleryImage[] {
 }
 
 export default function GalleryPageClient({
-  initialContent: _initialContent,
+  initialContent,
 }: {
-  initialContent?: unknown;
+  initialContent?: Partial<GalleryContent> | null;
 }) {
   return (
     <EditablePageWrapper<GalleryContent>
       slug="gallery"
       defaultContent={galleryDefaults}
+      initialContent={initialContent}
     >
       {({ content, isEditMode, updateField }) => (
         <GalleryPageInner

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { CMSFallbackManager } from '@/lib/cmsFallback';
 import { useOptionalAdminAuth } from '@/contexts/useOptionalAdminAuth';
 import { isBackendAvailable, getBackendClient } from '@/lib/backendClient';
@@ -34,8 +34,11 @@ export function useCMSContent<T extends Record<string, unknown> = Record<string,
   const [source, setSource] = useState<'cms' | 'cache' | 'defaults'>('defaults');
   const hasLoadedRef = useRef(false);
   
-  // Track if content has been modified
-  const hasChanges = JSON.stringify(content) !== JSON.stringify(originalContent);
+  // Track if content has been modified (fast-path reference equality avoids JSON.stringify on every render)
+  const hasChanges = useMemo(() => {
+    if (content === originalContent) return false;
+    return JSON.stringify(content) !== JSON.stringify(originalContent);
+  }, [content, originalContent]);
 
   // Helper: Fix a Vite-era image path to work in Next.js, or return null if unfixable
   const fixImagePath = (value: string): string | null => {

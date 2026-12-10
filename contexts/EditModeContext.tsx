@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo, ReactNode } from 'react';
 
 interface PageManagement {
   pageSlug: string;
@@ -61,7 +61,10 @@ export const EditModeProvider: React.FC<EditModeProviderProps> = ({
   const [content, setContent] = useState<Record<string, unknown>>(initialContent);
   const [originalContent, setOriginalContent] = useState<Record<string, unknown>>(initialContent);
 
-  const hasChanges = JSON.stringify(content) !== JSON.stringify(originalContent);
+  const hasChanges = useMemo(() => {
+    if (!isEditMode || content === originalContent) return false;
+    return JSON.stringify(content) !== JSON.stringify(originalContent);
+  }, [isEditMode, content, originalContent]);
 
   const updateField = useCallback((field: string, value: unknown) => {
     setContent(prev => ({ ...prev, [field]: value }));
@@ -93,20 +96,33 @@ export const EditModeProvider: React.FC<EditModeProviderProps> = ({
     setOriginalContent(initialContent);
   }, [initialContent]);
 
+  const contextValue = useMemo<EditModeContextValue>(
+    () => ({
+      isEditMode,
+      hasChanges,
+      isSaving,
+      content,
+      updateField,
+      startEditing,
+      save,
+      cancel,
+      pageManagement: pageManagement ?? null,
+    }),
+    [
+      isEditMode,
+      hasChanges,
+      isSaving,
+      content,
+      updateField,
+      startEditing,
+      save,
+      cancel,
+      pageManagement,
+    ]
+  );
+
   return (
-    <EditModeContext.Provider
-      value={{
-        isEditMode,
-        hasChanges,
-        isSaving,
-        content,
-        updateField,
-        startEditing,
-        save,
-        cancel,
-        pageManagement: pageManagement ?? null,
-      }}
-    >
+    <EditModeContext.Provider value={contextValue}>
       {children}
     </EditModeContext.Provider>
   );

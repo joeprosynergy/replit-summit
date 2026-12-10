@@ -1,8 +1,11 @@
-import { headers } from "next/headers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CatalogPopup from "@/components/CatalogPopup";
 import { fetchNavigationConfig } from "@/lib/supabase/server";
+
+// Enable ISR for public routes so Next.js Full Route Cache and <Link> prefetching work.
+// Admin CMS updates propagate automatically within 60 seconds (and admins fetch live when logged in).
+export const revalidate = 60;
 
 export default async function PublicLayout({
   children,
@@ -10,18 +13,10 @@ export default async function PublicLayout({
   children: React.ReactNode;
 }) {
   const navConfig = await fetchNavigationConfig();
-  const hdr = await headers();
-  const variant = hdr.get("x-summit-homepage-variant");
-  // V2 has a light cream hero — override the / dark-hero default so the
-  // header stays solid with dark text/logo while at the top of the page.
-  const isDarkHeroOverride = variant === "v2" ? false : undefined;
 
   return (
     <>
-      <Header
-        serverConfig={navConfig?.headerConfig ?? null}
-        isDarkHeroOverride={isDarkHeroOverride}
-      />
+      <Header serverConfig={navConfig?.headerConfig ?? null} />
       <main>{children}</main>
       <Footer serverConfig={navConfig?.footerConfig ?? null} />
       <CatalogPopup />

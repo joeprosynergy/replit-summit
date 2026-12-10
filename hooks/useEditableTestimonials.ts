@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { getBackendClient, isBackendAvailable } from '@/lib/backendClient';
 import { toast } from 'sonner';
 
@@ -92,7 +92,10 @@ export function useEditableTestimonials() {
     fetchTestimonials();
   }, []);
 
-  const hasChanges = JSON.stringify(testimonials) !== JSON.stringify(editedTestimonials);
+  const hasChanges = useMemo(() => {
+    if (testimonials === editedTestimonials) return false;
+    return JSON.stringify(testimonials) !== JSON.stringify(editedTestimonials);
+  }, [testimonials, editedTestimonials]);
 
   const updateTestimonial = useCallback((id: string, field: keyof Testimonial, value: string | number | boolean) => {
     setEditedTestimonials(prev => 

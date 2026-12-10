@@ -88,6 +88,7 @@ export default function HomePageClient({ initialContent }: { initialContent: any
     <EditablePageWrapper<HomeContent>
       slug="home"
       defaultContent={homeDefaults}
+      initialContent={initialContent}
     >
       {({ content: editableContent, isEditMode, updateField }) => (
         <div className="min-h-screen bg-white text-ink">

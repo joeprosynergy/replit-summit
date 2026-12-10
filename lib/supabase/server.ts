@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
 import type { HeaderConfig, FooterConfig } from "@/shared/navigationSchema";
@@ -124,10 +126,9 @@ function sanitizeCmsContent(obj: any): any {
 }
 
 /**
- * Fetch CMS content for a page by slug.
- * Used in Server Components to SSR page content.
+ * Fetch CMS content for a page by slug (uncached implementation).
  */
-export async function fetchPageContent(slug: string) {
+async function fetchPageContentUncached(slug: string) {
   const supabase = createServerSupabaseClient();
   if (!supabase) return null;
 
@@ -166,10 +167,21 @@ export async function fetchPageContent(slug: string) {
 }
 
 /**
- * Fetch navigation config (header + footer) server-side.
- * Returns pre-fetched configs so Header/Footer render instantly without client-side loading.
+ * Fetch CMS content for a page by slug.
+ * Deduplicated per-request via React cache() and cached across requests via unstable_cache (60s ISR).
  */
-export async function fetchNavigationConfig() {
+export const fetchPageContent = cache(async (slug: string) => {
+  return unstable_cache(
+    async () => fetchPageContentUncached(slug),
+    ["cms-page-content", slug],
+    { revalidate: 60, tags: ["cms", `cms-page-${slug}`] }
+  )();
+});
+
+/**
+ * Fetch navigation config (header + footer) server-side (uncached implementation).
+ */
+async function fetchNavigationConfigUncached() {
   const supabase = createServerSupabaseClient();
   if (!supabase) return null;
 
@@ -204,10 +216,21 @@ export async function fetchNavigationConfig() {
 }
 
 /**
- * Fetch section content for a specific page and section.
- * Used for pages with multiple named sections (e.g., homepage).
+ * Fetch navigation config (header + footer) server-side.
+ * Deduplicated per-request via React cache() and cached across requests via unstable_cache (60s ISR).
  */
-export async function fetchSectionContent(
+export const fetchNavigationConfig = cache(async () => {
+  return unstable_cache(
+    async () => fetchNavigationConfigUncached(),
+    ["cms-navigation-config"],
+    { revalidate: 60, tags: ["cms", "cms-navigation"] }
+  )();
+});
+
+/**
+ * Fetch section content for a specific page and section (uncached implementation).
+ */
+async function fetchSectionContentUncached(
   pageSlug: string,
   sectionName: string
 ) {
@@ -234,3 +257,17 @@ export async function fetchSectionContent(
     return null;
   }
 }
+
+/**
+ * Fetch section content for a specific page and section.
+ * Deduplicated per-request via React cache() and cached across requests via unstable_cache (60s ISR).
+ */
+export const fetchSectionContent = cache(
+  async (pageSlug: string, sectionName: string) => {
+    return unstable_cache(
+      async () => fetchSectionContentUncached(pageSlug, sectionName),
+      ["cms-section-content", pageSlug, sectionName],
+      { revalidate: 60, tags: ["cms", `cms-section-${pageSlug}-${sectionName}`] }
+    )();
+  }
+);

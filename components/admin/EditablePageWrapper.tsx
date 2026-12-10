@@ -17,6 +17,7 @@ interface EditablePageWrapperProps<T extends SectionContent> {
   }) => ReactNode);
   slug: string;
   defaultContent: T;
+  initialContent?: Partial<T> | null;
   sectionName?: string;
   pageSlug?: string;
 }
@@ -25,10 +26,13 @@ export function EditablePageWrapper<T extends SectionContent>({
   children,
   slug,
   defaultContent,
+  initialContent,
   sectionName = 'main',
   pageSlug,
 }: EditablePageWrapperProps<T>) {
   const { isAdmin, isRevalidating } = useOptionalAdminAuth();
+  const [isEditMode, setIsEditMode] = useState(false);
+
   const {
     content,
     isLoading,
@@ -39,7 +43,11 @@ export function EditablePageWrapper<T extends SectionContent>({
     save: saveContent,
     reset,
     pageMetadata,
-  } = useSectionContent<T>(slug, sectionName, defaultContent);
+  } = useSectionContent<T>(slug, sectionName, defaultContent, {
+    initialContent,
+    skipClientFetch: initialContent !== undefined && !isAdmin,
+    isEditMode,
+  });
 
   const effectivePageSlug = pageSlug || slug;
   const {
@@ -54,8 +62,6 @@ export function EditablePageWrapper<T extends SectionContent>({
     duplicatePage,
     deletePage,
   } = usePageManagement(effectivePageSlug);
-
-  const [isEditMode, setIsEditMode] = useState(false);
 
   const handleDuplicatePage = useCallback(async (targetSlug: string) => {
     return duplicatePage(targetSlug, content as Record<string, any>, pageMetadata.layoutConfig);

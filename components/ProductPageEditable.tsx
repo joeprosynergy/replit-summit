@@ -56,6 +56,7 @@ export default function ProductPageEditable({
     <EditablePageWrapper<ProductPageContent>
       slug={config.slug}
       defaultContent={initialContent}
+      initialContent={initialContent}
     >
       {({ content, isEditMode, updateField, updateDynamicField }) => {
         // Extract dynamic content - support both array format and dynamic fields
