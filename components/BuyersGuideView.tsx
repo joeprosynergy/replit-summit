@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { ChevronRight, Download, Loader2 } from "lucide-react";
 import {
   CoverPage,
   Step1Page,
@@ -104,20 +104,38 @@ export const BuyersGuideView = ({ content }: BuyersGuideViewProps) => {
   };
 
   return (
-    <>
-      <main className="bg-muted min-h-screen pt-20">
-      <div className="flex flex-col items-center py-10 px-4">
+    <div className="bg-paper min-h-screen">
+      {/* Compact Breadcrumb Bar */}
+      <div className="bg-paper border-b border-rule py-3.5 md:py-4 print:hidden">
+        <div className="container-custom max-w-4xl">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted mb-1.5">
+            <Link href="/" className="hover:text-rust transition-colors">
+              Home
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-ink-muted/60" />
+            <span className="text-navy">Buyer&apos;s Guide</span>
+          </nav>
+          <h1 className="display-title text-2xl md:text-3xl">
+            Storage Building <span className="text-rust">Buyer&apos;s Guide</span>
+          </h1>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center py-8 md:py-10 px-4">
         {/* Page Navigation */}
-        <nav className="sticky top-24 z-40 bg-background/90 backdrop-blur-md px-4 md:px-5 py-3 rounded-2xl md:rounded-full shadow-lg mb-8 flex flex-col md:flex-row gap-2 md:gap-2 justify-center items-center print:hidden">
-          <div className="flex gap-1 md:gap-2 justify-center">
+        <nav
+          aria-label="Buyer's Guide pages"
+          className="sticky top-0 z-30 w-full max-w-4xl bg-white/95 backdrop-blur-md border border-rule border-t-[3px] border-t-rust rounded-[12px] shadow-sm px-3 md:px-5 py-3 mb-8 flex flex-col md:flex-row gap-2 justify-between items-center print:hidden"
+        >
+          <div className="flex flex-wrap gap-1 md:gap-1.5 justify-center">
             {navButtons.map((btn) => (
               <button
                 key={btn.page}
                 onClick={() => setActivePage(btn.page)}
-                className={`px-3 md:px-5 py-2 rounded-full font-semibold text-xs md:text-sm transition-all ${
+                className={`px-3 md:px-4 py-2 rounded-[6px] font-heading font-bold uppercase tracking-[0.05em] text-xs transition-all ${
                   activePage === btn.page
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-transparent text-primary hover:bg-primary/10"
+                    ? "bg-navy text-white shadow-sm"
+                    : "bg-transparent text-navy hover:bg-paper hover:text-rust"
                 }`}
               >
                 <span className="md:hidden">{btn.mobileLabel}</span>
@@ -126,13 +144,12 @@ export const BuyersGuideView = ({ content }: BuyersGuideViewProps) => {
             ))}
           </div>
 
-          <div className="hidden md:block h-6 w-px bg-border mx-2" />
+          <div className="hidden md:block h-6 w-px bg-rule mx-1" />
 
-          <Button
+          <button
+            type="button"
             onClick={handleDownloadPDF}
-            variant="hero"
-            size="sm"
-            className="gap-2 w-full md:w-auto"
+            className="btn-brochure-rust px-5 py-2.5 text-xs w-full md:w-auto disabled:opacity-60 disabled:pointer-events-none"
             disabled={isGeneratingPDF}
           >
             {isGeneratingPDF ? (
@@ -141,7 +158,7 @@ export const BuyersGuideView = ({ content }: BuyersGuideViewProps) => {
               <Download className="w-4 h-4" />
             )}
             {isGeneratingPDF ? nav.generatingText : nav.downloadButtonText}
-          </Button>
+          </button>
         </nav>
 
         {/* On-screen content (single page at a time) */}
@@ -172,7 +189,6 @@ export const BuyersGuideView = ({ content }: BuyersGuideViewProps) => {
           </div>
         )}
       </div>
-    </main>
-    </>
+    </div>
   );
 };

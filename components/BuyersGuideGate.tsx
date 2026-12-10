@@ -284,15 +284,19 @@ export function BuyersGuideGate({ children, bypassGate = false }: BuyersGuideGat
         <div className="filter blur-sm pointer-events-none opacity-50">
           {children}
         </div>
-        <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-paper/80 backdrop-blur-sm" />
       </div>
 
       {/* Modal Form */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md bg-white border-[1.25px] border-navy border-t-[3px] border-t-rust rounded-[12px] shadow-lg">
           <DialogHeader>
-            <DialogTitle>Access Buyers Guide</DialogTitle>
-            <DialogDescription>
+            <div className="flex items-center gap-2.5 mb-1">
+              <span className="w-6 h-[2.5px] bg-rust inline-block" />
+              <span className="eyebrow">Free Resource</span>
+            </div>
+            <DialogTitle className="display-title text-2xl">Access Buyers Guide</DialogTitle>
+            <DialogDescription className="text-ink-muted">
               Please fill out this form to access our comprehensive Buyers Guide.
             </DialogDescription>
           </DialogHeader>
@@ -311,15 +315,15 @@ export function BuyersGuideGate({ children, bypassGate = false }: BuyersGuideGat
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="name">
-                Name <span className="text-destructive">*</span>
+              <Label htmlFor="name" className="text-navy font-semibold">
+                Name <span className="text-rust">*</span>
               </Label>
               <Input
                 id="name"
                 value={formData.name}
                 onChange={(e) => handleInputChange('name', e.target.value)}
                 placeholder="John Doe"
-                className={cn(errors.name && 'border-destructive')}
+                className={cn('border-rule focus-visible:ring-rust', errors.name && 'border-destructive')}
               />
               {errors.name && (
                 <p className="text-sm text-destructive">{errors.name}</p>
@@ -327,8 +331,8 @@ export function BuyersGuideGate({ children, bypassGate = false }: BuyersGuideGat
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="phone">
-                Phone Number <span className="text-destructive">*</span>
+              <Label htmlFor="phone" className="text-navy font-semibold">
+                Phone Number <span className="text-rust">*</span>
               </Label>
               <Input
                 id="phone"
@@ -336,7 +340,7 @@ export function BuyersGuideGate({ children, bypassGate = false }: BuyersGuideGat
                 value={formData.phone}
                 onChange={(e) => handleInputChange('phone', e.target.value)}
                 placeholder="(555) 123-4567"
-                className={cn(errors.phone && 'border-destructive')}
+                className={cn('border-rule focus-visible:ring-rust', errors.phone && 'border-destructive')}
               />
               {errors.phone && (
                 <p className="text-sm text-destructive">{errors.phone}</p>
@@ -344,8 +348,8 @@ export function BuyersGuideGate({ children, bypassGate = false }: BuyersGuideGat
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">
-                Email <span className="text-destructive">*</span>
+              <Label htmlFor="email" className="text-navy font-semibold">
+                Email <span className="text-rust">*</span>
               </Label>
               <Input
                 id="email"
@@ -353,7 +357,7 @@ export function BuyersGuideGate({ children, bypassGate = false }: BuyersGuideGat
                 value={formData.email}
                 onChange={(e) => handleInputChange('email', e.target.value)}
                 placeholder="john@example.com"
-                className={cn(errors.email && 'border-destructive')}
+                className={cn('border-rule focus-visible:ring-rust', errors.email && 'border-destructive')}
               />
               {errors.email && (
                 <p className="text-sm text-destructive">{errors.email}</p>
@@ -361,8 +365,8 @@ export function BuyersGuideGate({ children, bypassGate = false }: BuyersGuideGat
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="zipCode">
-                Zip Code <span className="text-destructive">*</span>
+              <Label htmlFor="zipCode" className="text-navy font-semibold">
+                Zip Code <span className="text-rust">*</span>
               </Label>
               <Input
                 id="zipCode"
@@ -370,14 +374,14 @@ export function BuyersGuideGate({ children, bypassGate = false }: BuyersGuideGat
                 onChange={(e) => handleInputChange('zipCode', e.target.value)}
                 placeholder="12345"
                 maxLength={10}
-                className={cn(errors.zipCode && 'border-destructive')}
+                className={cn('border-rule focus-visible:ring-rust', errors.zipCode && 'border-destructive')}
               />
               {errors.zipCode && (
                 <p className="text-sm text-destructive">{errors.zipCode}</p>
               )}
             </div>
 
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
+            <Button type="submit" className="btn-brochure-rust w-full h-auto" disabled={isSubmitting}>
               {isSubmitting ? 'Submitting...' : 'Get Access'}
             </Button>
           </form>
