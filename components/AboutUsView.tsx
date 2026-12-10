@@ -37,18 +37,18 @@ export function AboutUsView({ content }: AboutUsViewProps) {
       <div className="min-h-screen">
         <main>
           {/* Hero Section */}
-          <section className="hero-daylight py-14 lg:py-20">
+          <section className="hero-daylight py-7 lg:py-10">
             <div className="container-custom">
               <div className="max-w-3xl">
-                <div className="flex items-center gap-3 mb-2.5">
+                <div className="flex items-center gap-3 mb-2">
                   <span className="w-8 h-[2.5px] bg-rust shrink-0" />
                   <p className="eyebrow">{content.heroTagline}</p>
                 </div>
-                <h1 className="display-title text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.03]">
+                <h1 className="display-title text-3xl md:text-4xl lg:text-[2.85rem] leading-[1.04]">
                   {content.heroHeading} <span className="text-rust">{content.heroHeadingHighlight}</span>
                 </h1>
-                <div className="rust-rule" />
-                <p className="text-lg text-ink-muted max-w-2xl leading-relaxed">{content.heroSubheading}</p>
+                <div className="rust-rule !my-3" />
+                <p className="text-base md:text-lg text-ink-muted max-w-2xl leading-relaxed">{content.heroSubheading}</p>
               </div>
             </div>
           </section>

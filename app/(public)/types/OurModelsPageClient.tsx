@@ -45,14 +45,14 @@ export default function OurModelsPageClient({ initialContent }: { initialContent
         return (
           <main>
             {/* Daylight Brochure Hero */}
-            <section className="hero-daylight pt-28 md:pt-32 pb-14 md:pb-16 border-b border-rule">
+            <section className="hero-daylight py-6 md:py-8 border-b border-rule">
               <div className="container-custom text-center max-w-3xl mx-auto">
                 <InlineEditable
                   value={content.heroTagline}
                   fieldName="heroTagline"
                   onChange={(v) => updateField('heroTagline', v)}
                   isEditMode={isEditMode}
-                  className="eyebrow mb-3"
+                  className="eyebrow mb-1.5"
                   as="p"
                 />
                 <InlineEditable
@@ -60,16 +60,16 @@ export default function OurModelsPageClient({ initialContent }: { initialContent
                   fieldName="heroHeading"
                   onChange={(v) => updateField('heroHeading', v)}
                   isEditMode={isEditMode}
-                  className="display-title text-4xl md:text-5xl lg:text-[54px]"
+                  className="display-title text-3xl md:text-4xl lg:text-[42px]"
                   as="h1"
                 />
-                <div className="rust-rule-centered" />
+                <div className="rust-rule-centered !my-3" />
                 <InlineEditable
                   value={content.heroSubheading}
                   fieldName="heroSubheading"
                   onChange={(v) => updateField('heroSubheading', v)}
                   isEditMode={isEditMode}
-                  className="text-lg md:text-xl text-ink-muted leading-relaxed max-w-2xl mx-auto"
+                  className="text-base md:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto"
                   as="p"
                 />
               </div>
@@ -81,22 +81,22 @@ export default function OurModelsPageClient({ initialContent }: { initialContent
             {content.categories.map((category, categoryIndex) => (
               <section
                 key={category.id}
-                className={`section-padding border-t border-rule ${
+                className={`${categoryIndex === 0 ? 'pt-7 md:pt-9 pb-14 md:pb-16' : 'section-padding'} border-t border-rule ${
                   categoryIndex % 2 === 1 ? 'section-sky' : 'bg-white'
                 }`}
               >
                 <div className="container-custom">
-                  <div className="text-center max-w-2xl mx-auto mb-12">
-                    <p className="eyebrow mb-2">Building Category</p>
+                  <div className={`text-center max-w-2xl mx-auto ${categoryIndex === 0 ? 'mb-6' : 'mb-10'}`}>
+                    <p className="eyebrow mb-1.5">Building Category</p>
                     <InlineEditable
                       value={category.name}
                       fieldName={`category-${category.id}-name`}
                       onChange={(v) => updateCategory(categoryIndex, 'name', v)}
                       isEditMode={isEditMode}
-                      className="display-title text-3xl md:text-4xl"
+                      className="display-title text-2xl md:text-3xl"
                       as="h2"
                     />
-                    <div className="rust-rule-centered" />
+                    <div className="rust-rule-centered !my-2.5" />
                     <InlineEditable
                       value={category.description}
                       fieldName={`category-${category.id}-description`}

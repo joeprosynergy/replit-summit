@@ -12,9 +12,14 @@ interface GallerySectionProps {
 const GallerySection = ({ images, title }: GallerySectionProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, true>>({});
 
-  const validImages = filterValidGalleryImages(images);
+  const validImages = filterValidGalleryImages(images).filter((img) => !failedSrcs[img.src]);
   if (validImages.length === 0) return null;
+
+  const markFailed = (src: string) => {
+    setFailedSrcs((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  };
 
   const safeIndex = activeIndex < validImages.length ? activeIndex : 0;
   const activeImage = validImages[safeIndex] || validImages[0];
@@ -34,6 +39,7 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
           <img
             src={activeImage.src}
             alt={activeImage.alt}
+            onError={() => markFailed(activeImage.src)}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/55 to-transparent px-5 py-4">
@@ -63,7 +69,8 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
                 <img
                   src={image.src}
                   alt={image.alt}
-                  loading="lazy"
+                  decoding="async"
+                  onError={() => markFailed(image.src)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                 />
               </button>

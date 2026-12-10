@@ -27,14 +27,14 @@ export default function StylesPageClient({ initialContent }: { initialContent: a
       {({ content, isEditMode, updateField }) => (
         <main>
           {/* Daylight Brochure Hero */}
-          <section className="hero-daylight pt-28 md:pt-32 pb-14 md:pb-16 border-b border-rule">
+          <section className="hero-daylight py-6 md:py-8 border-b border-rule">
             <div className="container-custom text-center max-w-3xl mx-auto">
               <InlineEditable
                 value={content.heroTagline}
                 fieldName="heroTagline"
                 onChange={(v) => updateField('heroTagline', v)}
                 isEditMode={isEditMode}
-                className="eyebrow mb-3"
+                className="eyebrow mb-1.5"
                 as="p"
               />
               <InlineEditable
@@ -42,16 +42,16 @@ export default function StylesPageClient({ initialContent }: { initialContent: a
                 fieldName="heroHeading"
                 onChange={(v) => updateField('heroHeading', v)}
                 isEditMode={isEditMode}
-                className="display-title text-4xl md:text-5xl lg:text-[54px]"
+                className="display-title text-3xl md:text-4xl lg:text-[42px]"
                 as="h1"
               />
-              <div className="rust-rule-centered" />
+              <div className="rust-rule-centered !my-3" />
               <InlineEditable
                 value={content.heroSubheading}
                 fieldName="heroSubheading"
                 onChange={(v) => updateField('heroSubheading', v)}
                 isEditMode={isEditMode}
-                className="text-lg md:text-xl text-ink-muted leading-relaxed max-w-2xl mx-auto"
+                className="text-base md:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto"
                 as="p"
               />
             </div>
@@ -60,19 +60,19 @@ export default function StylesPageClient({ initialContent }: { initialContent: a
           <MountainBand />
 
           {/* Roof Styles Grid */}
-          <section className="section-padding bg-white">
+          <section className="pt-7 md:pt-9 pb-14 md:pb-16 bg-white">
             <div className="container-custom">
-              <div className="text-center max-w-2xl mx-auto mb-12">
-                <p className="eyebrow mb-2">Explore By Roof Profile</p>
+              <div className="text-center max-w-2xl mx-auto mb-6">
+                <p className="eyebrow mb-1.5">Explore By Roof Profile</p>
                 <InlineEditable
                   value={content.roofStylesHeader}
                   fieldName="roofStylesHeader"
                   onChange={(v) => updateField('roofStylesHeader', v)}
                   isEditMode={isEditMode}
-                  className="display-title text-3xl md:text-4xl"
+                  className="display-title text-2xl md:text-3xl"
                   as="h2"
                 />
-                <div className="rust-rule-centered mb-0" />
+                <div className="rust-rule-centered !my-2.5 !mb-0" />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-5xl mx-auto">

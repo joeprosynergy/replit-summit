@@ -366,8 +366,8 @@ export function ProductPageView({ content, config }: ProductPageViewProps) {
                             <img
                               src={lineArt.src}
                               alt={lineArt.alt}
-                              loading="lazy"
-                              className="h-24 w-auto object-contain"
+                              decoding="async"
+                              className="w-full max-w-[220px] h-24 object-contain"
                             />
                           </div>
                         )}

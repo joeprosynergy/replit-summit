@@ -38,7 +38,7 @@ export default function AboutUsEditable({ initialContent }: AboutUsEditableProps
             <div className="min-h-screen">
               <main>
                 {/* Hero Section */}
-                <section className="pt-32 pb-20 bg-gradient-to-br from-navy via-navy-dark to-navy">
+                <section className="py-8 lg:py-10 bg-gradient-to-br from-navy via-navy-dark to-navy">
                   <div className="container-custom">
                     <div className="max-w-3xl">
                       <InlineEditable

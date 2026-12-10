@@ -132,19 +132,19 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
         return (
           <main>
             {/* Daylight Brochure Quick-Nav Hero */}
-            <section className="hero-daylight pt-28 md:pt-32 pb-14 md:pb-16 border-b border-rule">
+            <section className="hero-daylight py-6 md:py-8 border-b border-rule">
               <div className="container-custom">
-                <div className="text-center max-w-3xl mx-auto mb-10">
-                  <p className="eyebrow mb-3">{eyebrow}</p>
+                <div className="text-center max-w-3xl mx-auto mb-5">
+                  <p className="eyebrow mb-1.5">{eyebrow}</p>
                   <InlineEditable
                     value={content.quickNavTitle}
                     fieldName="quickNavTitle"
                     onChange={(v) => updateField('quickNavTitle' as keyof T, v as any)}
                     isEditMode={isEditMode}
-                    className="display-title text-4xl md:text-5xl lg:text-[52px]"
+                    className="display-title text-3xl md:text-4xl lg:text-[42px]"
                     as="h1"
                   />
-                  <div className="rust-rule-centered mb-0" />
+                  <div className="rust-rule-centered !my-2.5 !mb-0" />
                 </div>
 
                 <div
@@ -197,7 +197,13 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                               <img
                                 src={imgSrc}
                                 alt={`${item.name} portable building - Summit Portable Buildings`}
-                                loading="lazy"
+                                decoding="async"
+                                onError={(e) => {
+                                  const img = e.currentTarget;
+                                  if (img.dataset.fallbackApplied) return;
+                                  img.dataset.fallbackApplied = '1';
+                                  img.src = fallbackImg;
+                                }}
                                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                               />
                             </div>
@@ -349,7 +355,13 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                 <img
                                   src={mainImgSrc}
                                   alt={`${model.name} storage building - Summit Portable Buildings`}
-                                  loading="lazy"
+                                  decoding="async"
+                                  onError={(e) => {
+                                    const img = e.currentTarget;
+                                    if (img.dataset.fallbackApplied) return;
+                                    img.dataset.fallbackApplied = '1';
+                                    img.src = fallbackImg;
+                                  }}
                                   className="w-full h-full object-cover"
                                 />
                               )}
@@ -383,7 +395,13 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                       <img
                                         src={img}
                                         alt={`${model.name} view ${i + 1}`}
-                                        loading="lazy"
+                                        decoding="async"
+                                        onError={(e) => {
+                                          const el = e.currentTarget;
+                                          if (el.dataset.fallbackApplied) return;
+                                          el.dataset.fallbackApplied = '1';
+                                          el.src = mainImgSrc;
+                                        }}
                                         className="w-full h-full object-cover hover:scale-105 transition-transform"
                                       />
                                     )}

@@ -228,7 +228,7 @@ const ProductHero = ({
       </div>
 
       {/* Daylight Brochure Product Hero */}
-      <section className="hero-daylight py-10 lg:py-16">
+      <section className="hero-daylight py-6 lg:py-10">
         <div className="container-custom">
           <div className="grid lg:grid-cols-[1.02fr_0.98fr] gap-10 lg:gap-12 items-center">
             <div>

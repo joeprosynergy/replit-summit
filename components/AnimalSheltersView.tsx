@@ -14,6 +14,7 @@ import ProductHero from '@/components/ProductHero';
 import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { AnimalSheltersContent } from '@/data/defaults/animalSheltersDefaults';
 import { getCatalogHeroImage } from '@/lib/catalogImages';
+import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
 
 interface AnimalSheltersViewProps {
   content: AnimalSheltersContent;
@@ -137,13 +138,27 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
 
                     <div className={`grid grid-cols-2 gap-4 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
                       <img
-                        src={shelter.image1}
+                        src={sanitizeImageSrc(shelter.image1, '/images/redesign/catalog-animal-shelter.jpg')}
                         alt={shelter.image1Alt}
+                        decoding="async"
+                        onError={(e) => {
+                          const el = e.currentTarget;
+                          if (el.dataset.fallbackApplied) return;
+                          el.dataset.fallbackApplied = '1';
+                          el.src = '/images/redesign/catalog-animal-shelter.jpg';
+                        }}
                         className="rounded-xl shadow-lg w-full aspect-square object-cover"
                       />
                       <img
-                        src={shelter.image2}
+                        src={sanitizeImageSrc(shelter.image2, '/images/redesign/catalog-animal-shelter.jpg')}
                         alt={shelter.image2Alt}
+                        decoding="async"
+                        onError={(e) => {
+                          const el = e.currentTarget;
+                          if (el.dataset.fallbackApplied) return;
+                          el.dataset.fallbackApplied = '1';
+                          el.src = '/images/redesign/catalog-animal-shelter.jpg';
+                        }}
                         className="rounded-xl shadow-lg w-full aspect-square object-cover"
                       />
                     </div>

@@ -1344,7 +1344,7 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                     <img
                       src="/images/redesign/contact-scenic.jpg"
                       alt="Summit Portable Buildings Farmington MO lot"
-                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>

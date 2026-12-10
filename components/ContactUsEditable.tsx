@@ -45,7 +45,7 @@ export default function ContactUsEditable({ initialContent }: ContactUsEditableP
           <>
             <div className="min-h-screen bg-background">
               {/* Hero Section */}
-              <section className="pt-32 pb-16 bg-gradient-to-b from-primary/10 to-background">
+              <section className="py-8 lg:py-10 bg-gradient-to-b from-primary/10 to-background">
                 <div className="container-custom">
                   <div className="text-center max-w-3xl mx-auto">
                     <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">

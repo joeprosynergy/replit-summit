@@ -57,7 +57,7 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
         return (
           <main>
             {/* Daylight Brochure Hero */}
-            <section className="hero-daylight pt-28 md:pt-32 pb-14 md:pb-16 border-b border-rule">
+            <section className="hero-daylight py-6 md:py-8 border-b border-rule">
               <div className="container-custom text-center max-w-3xl mx-auto">
                 {isEditMode ? (
                   <InlineEditable
@@ -65,13 +65,13 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
                     fieldName="heroTagline"
                     onChange={(v) => updateField('heroTagline', v)}
                     isEditMode={isEditMode}
-                    className="eyebrow mb-3 inline-block"
+                    className="eyebrow mb-1.5 inline-block"
                     as="span"
                   />
                 ) : (
                   <Link
                     href="/styles"
-                    className="eyebrow mb-3 inline-flex items-center gap-1.5 hover:text-navy transition-colors"
+                    className="eyebrow mb-1.5 inline-flex items-center gap-1.5 hover:text-navy transition-colors"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     {content.heroTagline.replace(/^←\s*/, '')}
@@ -82,16 +82,16 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
                   fieldName="heroHeading"
                   onChange={(v) => updateField('heroHeading', v)}
                   isEditMode={isEditMode}
-                  className="display-title text-4xl md:text-5xl lg:text-[54px]"
+                  className="display-title text-3xl md:text-4xl lg:text-[42px]"
                   as="h1"
                 />
-                <div className="rust-rule-centered" />
+                <div className="rust-rule-centered !my-3" />
                 <InlineEditable
                   value={content.heroSubheading}
                   fieldName="heroSubheading"
                   onChange={(v) => updateField('heroSubheading', v)}
                   isEditMode={isEditMode}
-                  className="text-lg md:text-xl text-ink-muted leading-relaxed max-w-2xl mx-auto"
+                  className="text-base md:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto"
                   as="p"
                 />
               </div>
@@ -100,19 +100,19 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
             <MountainBand />
 
             {/* Featured Modern Shed Option */}
-            <section className="section-padding bg-white">
+            <section className="pt-7 md:pt-9 pb-14 md:pb-16 bg-white">
               <div className="container-custom">
-                <div className="text-center max-w-2xl mx-auto mb-12">
-                  <p className="eyebrow mb-2">Single-Slope Architecture</p>
+                <div className="text-center max-w-2xl mx-auto mb-6">
+                  <p className="eyebrow mb-1.5">Single-Slope Architecture</p>
                   <InlineEditable
                     value={content.sectionTitle}
                     fieldName="sectionTitle"
                     onChange={(v) => updateField('sectionTitle', v)}
                     isEditMode={isEditMode}
-                    className="display-title text-3xl md:text-4xl"
+                    className="display-title text-2xl md:text-3xl"
                     as="h2"
                   />
-                  <div className="rust-rule-centered mb-0" />
+                  <div className="rust-rule-centered !my-2.5 !mb-0" />
                 </div>
 
                 <div className={optionsToRender.length === 1 ? "max-w-4xl mx-auto" : "grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto"}>

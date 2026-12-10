@@ -30,15 +30,15 @@ export function ContactUsView({ content }: ContactUsViewProps) {
     <>
       <div className="min-h-screen bg-background">
         {/* Hero Section */}
-        <section className="hero-daylight py-14 lg:py-16">
+        <section className="hero-daylight py-7 lg:py-9">
           <div className="container-custom">
             <div className="text-center max-w-3xl mx-auto">
-              <p className="eyebrow mb-2">Get In Touch</p>
-              <h1 className="display-title text-4xl md:text-5xl lg:text-[3.4rem]">
+              <p className="eyebrow mb-1.5">Get In Touch</p>
+              <h1 className="display-title text-3xl md:text-4xl lg:text-[2.85rem]">
                 {content.heroHeading} <span className="text-rust">{content.heroHeadingHighlight}</span>
               </h1>
-              <div className="rust-rule-centered" />
-              <p className="text-lg text-ink-muted">
+              <div className="rust-rule-centered !my-3" />
+              <p className="text-base md:text-lg text-ink-muted">
                 {content.heroSubheading}
               </p>
             </div>
@@ -47,7 +47,7 @@ export function ContactUsView({ content }: ContactUsViewProps) {
         <MountainBand />
 
         {/* Contact Form & Info Section */}
-        <section className="py-16">
+        <section className="py-8 md:py-10">
           <div className="container-custom">
             <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
               {/* Contact Form */}

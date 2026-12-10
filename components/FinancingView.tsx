@@ -38,20 +38,20 @@ export const FinancingView = ({ content, mode = "full" }: FinancingViewProps) =>
     <>
       <main>
       {/* Hero Section */}
-      <section className="hero-daylight py-14 md:py-20 relative overflow-hidden">
+      <section className="hero-daylight py-7 md:py-10 relative overflow-hidden">
         <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <span className="inline-block bg-rust text-white font-heading font-extrabold uppercase tracking-[0.1em] px-4 py-1.5 rounded-full text-xs mb-5">
+            <span className="inline-block bg-rust text-white font-heading font-extrabold uppercase tracking-[0.1em] px-4 py-1.5 rounded-full text-xs mb-3">
               {heroBadge}
             </span>
-            <h1 className="display-title text-3xl md:text-5xl lg:text-[3.4rem]">
+            <h1 className="display-title text-3xl md:text-4xl lg:text-[2.85rem]">
               {heroHeading}
             </h1>
-            <div className="rust-rule-centered" />
-            <p className="text-ink text-xl md:text-2xl mb-3">
+            <div className="rust-rule-centered !my-3" />
+            <p className="text-ink text-lg md:text-xl mb-2.5">
               {heroDescription}
             </p>
-            <p className="font-heading font-extrabold uppercase tracking-[0.04em] text-rust text-base mb-8">
+            <p className="font-heading font-extrabold uppercase tracking-[0.04em] text-rust text-base mb-5">
               {hero.highlight}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
