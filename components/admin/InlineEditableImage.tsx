@@ -156,7 +156,7 @@ const InlineEditableImage = ({
   return (
     <>
       <div 
-        className={cn('relative', isEditMode && 'group cursor-pointer', className)}
+        className={cn('relative w-full h-full', isEditMode && 'group cursor-pointer', className)}
         onClick={isEditMode ? () => {
           setIsDialogOpen(true);
         } : undefined}

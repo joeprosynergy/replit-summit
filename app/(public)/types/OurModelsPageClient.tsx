@@ -1,29 +1,33 @@
 "use client";
 
 /**
- * OurModels (Types) Page - Refactored for CMS-First Architecture
+ * OurModels (Types) Page - Brochure Redesign + CMS-First Architecture
  * Uses EditablePageWrapper with consolidated defaults
  */
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableLink from '@/components/admin/InlineEditableLink';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
+import MountainBand from '@/components/MountainBand';
 import { ourModelsDefaults, OurModelsContent, CategoryItem, ModelItem } from '@/data/defaults/ourModelsDefaults';
+import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
 
 export default function OurModelsPageClient({ initialContent }: { initialContent: any }) {
   return (
     <EditablePageWrapper<OurModelsContent>
       slug="types"
       defaultContent={ourModelsDefaults}
+      initialContent={initialContent}
     >
       {({ content, isEditMode, updateField }) => {
         const updateCategory = (categoryIndex: number, field: keyof CategoryItem, value: string) => {
           const updated = [...content.categories];
           updated[categoryIndex] = { ...updated[categoryIndex], [field]: value };
-          updateField('categories', updated as unknown as string);
+          updateField('categories', updated as unknown as OurModelsContent['categories']);
         };
 
         const updateModel = (categoryIndex: number, modelIndex: number, field: keyof ModelItem, value: string | boolean) => {
@@ -34,178 +38,199 @@ export default function OurModelsPageClient({ initialContent }: { initialContent
               i === modelIndex ? { ...m, [field]: value } : m
             ),
           };
-          updateField('categories', updated as unknown as string);
+          updateField('categories', updated as unknown as OurModelsContent['categories']);
         };
 
         return (
-          <>
-            <main className="pt-20">
-              {/* Hero Section */}
-              <section className="bg-primary py-16 md:py-24">
-                <div className="container-custom text-center">
-                  <InlineEditable
-                    value={content.heroTagline}
-                    fieldName="heroTagline"
-                    onChange={(v) => updateField('heroTagline', v)}
-                    isEditMode={isEditMode}
-                    className="text-secondary font-semibold tracking-wider uppercase mb-4"
-                    as="p"
-                  />
-                  <div className="mb-6">
+          <main>
+            {/* Daylight Brochure Hero */}
+            <section className="hero-daylight pt-28 md:pt-32 pb-14 md:pb-16 border-b border-rule">
+              <div className="container-custom text-center max-w-3xl mx-auto">
+                <InlineEditable
+                  value={content.heroTagline}
+                  fieldName="heroTagline"
+                  onChange={(v) => updateField('heroTagline', v)}
+                  isEditMode={isEditMode}
+                  className="eyebrow mb-3"
+                  as="p"
+                />
+                <InlineEditable
+                  value={content.heroHeading}
+                  fieldName="heroHeading"
+                  onChange={(v) => updateField('heroHeading', v)}
+                  isEditMode={isEditMode}
+                  className="display-title text-4xl md:text-5xl lg:text-[54px]"
+                  as="h1"
+                />
+                <div className="rust-rule-centered" />
+                <InlineEditable
+                  value={content.heroSubheading}
+                  fieldName="heroSubheading"
+                  onChange={(v) => updateField('heroSubheading', v)}
+                  isEditMode={isEditMode}
+                  className="text-lg md:text-xl text-ink-muted leading-relaxed max-w-2xl mx-auto"
+                  as="p"
+                />
+              </div>
+            </section>
+
+            <MountainBand />
+
+            {/* Categories */}
+            {content.categories.map((category, categoryIndex) => (
+              <section
+                key={category.id}
+                className={`section-padding border-t border-rule ${
+                  categoryIndex % 2 === 1 ? 'section-sky' : 'bg-white'
+                }`}
+              >
+                <div className="container-custom">
+                  <div className="text-center max-w-2xl mx-auto mb-12">
+                    <p className="eyebrow mb-2">Building Category</p>
                     <InlineEditable
-                      value={content.heroHeading}
-                      fieldName="heroHeading"
-                      onChange={(v) => updateField('heroHeading', v)}
+                      value={category.name}
+                      fieldName={`category-${category.id}-name`}
+                      onChange={(v) => updateCategory(categoryIndex, 'name', v)}
                       isEditMode={isEditMode}
-                      className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-primary-foreground"
-                      as="h1"
+                      className="display-title text-3xl md:text-4xl"
+                      as="h2"
+                    />
+                    <div className="rust-rule-centered" />
+                    <InlineEditable
+                      value={category.description}
+                      fieldName={`category-${category.id}-description`}
+                      onChange={(v) => updateCategory(categoryIndex, 'description', v)}
+                      isEditMode={isEditMode}
+                      className="text-ink-muted text-base leading-relaxed"
+                      as="p"
                     />
                   </div>
-                  <InlineEditable
-                    value={content.heroSubheading}
-                    fieldName="heroSubheading"
-                    onChange={(v) => updateField('heroSubheading', v)}
-                    isEditMode={isEditMode}
-                    className="text-xl text-primary-foreground/80 max-w-2xl mx-auto"
-                    as="p"
-                  />
-                </div>
-              </section>
 
-              {/* Categories */}
-              <section className="bg-background">
-                {content.categories.map((category, categoryIndex) => (
-                  <div 
-                    key={category.id} 
-                    className={`py-16 md:py-24 ${categoryIndex % 2 === 1 ? 'bg-muted/30' : ''}`}
+                  <div
+                    className={`grid gap-6 mx-auto ${
+                      category.models.length <= 2
+                        ? 'grid-cols-1 sm:grid-cols-2 max-w-2xl'
+                        : category.models.length === 3
+                          ? 'grid-cols-1 sm:grid-cols-3 max-w-4xl'
+                          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-w-5xl'
+                    }`}
                   >
-                    <div className="container-custom">
-                      {/* Unified Card Container */}
-                      <div className="bg-card rounded-lg shadow-lg overflow-hidden">
-                        {/* Category Header - directly connected */}
-                        <div className="bg-primary py-5 px-6 text-center">
-                          <InlineEditable
-                            value={category.name}
-                            fieldName={`category-${category.id}-name`}
-                            onChange={(v) => updateCategory(categoryIndex, 'name', v)}
-                            isEditMode={isEditMode}
-                            className="text-2xl md:text-3xl font-heading font-bold text-primary-foreground uppercase tracking-wide"
-                            as="h2"
-                          />
-                          <InlineEditable
-                            value={category.description}
-                            fieldName={`category-${category.id}-description`}
-                            onChange={(v) => updateCategory(categoryIndex, 'description', v)}
-                            isEditMode={isEditMode}
-                            className="text-primary-foreground/80 mt-2"
-                            as="p"
-                          />
-                        </div>
+                    {category.models.map((model, modelIndex) => {
+                      const fallbackImg =
+                        ourModelsDefaults.categories[categoryIndex]?.models[modelIndex]?.image ||
+                        '/images/redesign/style-utility.jpg';
+                      const imgSrc = sanitizeImageSrc(model.image, fallbackImg);
 
-                        {/* Models Grid - no gap from header */}
-                        <div className="p-6 md:p-10">
-                          <div className={`grid gap-6 md:gap-8 ${
-                            category.models.length <= 2 
-                              ? 'grid-cols-2 max-w-md mx-auto' 
-                              : category.models.length === 3 
-                                ? 'grid-cols-3 max-w-2xl mx-auto' 
-                                : 'grid-cols-2 md:grid-cols-4 max-w-4xl mx-auto'
-                          }`}>
-                            {category.models.map((model, modelIndex) => (
-                              <div key={`${category.id}-${modelIndex}`} className="text-center group">
-                                <Link
-                                  href={model.link}
-                                  target={model.openInNewTab ? '_blank' : undefined}
-                                  rel={model.openInNewTab ? 'noopener noreferrer' : undefined}
-                                  className="block"
-                                  tabIndex={isEditMode ? -1 : 0}
-                                  aria-hidden={isEditMode}
-                                  onClick={isEditMode ? (e) => e.preventDefault() : undefined}
-                                >
-                                  <div className="aspect-square mb-4 overflow-hidden rounded-lg shadow-sm bg-muted">
-                                    <InlineEditableImage
-                                      src={model.image}
-                                      alt={`${model.name} portable building - Summit Portable Buildings`}
-                                      onImageChange={(url) => updateModel(categoryIndex, modelIndex, 'image', url)}
-                                      isEditMode={isEditMode}
-                                      imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
-                                    />
-                                  </div>
-                                </Link>
-                                {isEditMode ? (
-                                  <InlineEditableLink
-                                    text={model.name}
-                                    href={model.link}
-                                    onTextChange={(text) => updateModel(categoryIndex, modelIndex, 'name', text)}
-                                    onHrefChange={(href) => updateModel(categoryIndex, modelIndex, 'link', href)}
-                                    isEditMode={isEditMode}
-                                    isExternal={model.openInNewTab}
-                                    onExternalChange={(ext) => updateModel(categoryIndex, modelIndex, 'openInNewTab', ext)}
-                                    className="font-heading font-bold text-foreground hover:text-secondary transition-colors uppercase tracking-wide"
-                                  />
-                                ) : (
-                                  <Link
-                                    href={model.link}
-                                    target={model.openInNewTab ? '_blank' : undefined}
-                                    rel={model.openInNewTab ? 'noopener noreferrer' : undefined}
-                                    className="font-heading font-bold text-foreground group-hover:text-secondary transition-colors uppercase tracking-wide"
-                                  >
-                                    {model.name}
-                                  </Link>
-                                )}
-                              </div>
-                            ))}
+                      return (
+                        <div
+                          key={`${category.id}-${modelIndex}`}
+                          className="group bg-white rounded-[12px] border-[1.25px] border-navy shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 overflow-hidden text-center"
+                        >
+                          <Link
+                            href={model.link}
+                            target={model.openInNewTab ? '_blank' : undefined}
+                            rel={model.openInNewTab ? 'noopener noreferrer' : undefined}
+                            className="block"
+                            tabIndex={isEditMode ? -1 : 0}
+                            aria-hidden={isEditMode}
+                            onClick={isEditMode ? (e) => e.preventDefault() : undefined}
+                          >
+                            <div className="aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule">
+                              {isEditMode ? (
+                                <InlineEditableImage
+                                  src={imgSrc}
+                                  alt={`${model.name} portable building - Summit Portable Buildings`}
+                                  onImageChange={(url) => updateModel(categoryIndex, modelIndex, 'image', url)}
+                                  isEditMode={isEditMode}
+                                  imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                                />
+                              ) : (
+                                <img
+                                  src={imgSrc}
+                                  alt={`${model.name} portable building - Summit Portable Buildings`}
+                                  loading="lazy"
+                                  className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                                />
+                              )}
+                            </div>
+                          </Link>
+                          <div className="p-4">
+                            {isEditMode ? (
+                              <InlineEditableLink
+                                text={model.name}
+                                href={model.link}
+                                onTextChange={(text) => updateModel(categoryIndex, modelIndex, 'name', text)}
+                                onHrefChange={(href) => updateModel(categoryIndex, modelIndex, 'link', href)}
+                                isEditMode={isEditMode}
+                                isExternal={model.openInNewTab}
+                                onExternalChange={(ext) => updateModel(categoryIndex, modelIndex, 'openInNewTab', ext)}
+                                className="font-heading font-extrabold text-base text-navy hover:text-rust transition-colors uppercase tracking-wide"
+                              />
+                            ) : (
+                              <Link
+                                href={model.link}
+                                target={model.openInNewTab ? '_blank' : undefined}
+                                rel={model.openInNewTab ? 'noopener noreferrer' : undefined}
+                                className="inline-flex items-center justify-center gap-1.5 font-heading font-extrabold text-base text-navy group-hover:text-rust transition-colors uppercase tracking-wide"
+                              >
+                                {model.name}
+                                <ArrowRight className="w-3.5 h-3.5 text-rust transition-transform group-hover:translate-x-0.5" />
+                              </Link>
+                            )}
                           </div>
                         </div>
-                      </div>
-                    </div>
+                      );
+                    })}
                   </div>
-                ))}
-              </section>
-
-              {/* CTA Section */}
-              <section className="bg-primary py-16">
-                <div className="container-custom text-center">
-                  <InlineEditable
-                    value={content.ctaHeading}
-                    fieldName="ctaHeading"
-                    onChange={(v) => updateField('ctaHeading', v)}
-                    isEditMode={isEditMode}
-                    className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-6"
-                    as="h2"
-                  />
-                  <InlineEditable
-                    value={content.ctaDescription}
-                    fieldName="ctaDescription"
-                    type="textarea"
-                    onChange={(v) => updateField('ctaDescription', v)}
-                    isEditMode={isEditMode}
-                    className="text-primary-foreground/80 text-lg mb-8 max-w-2xl mx-auto"
-                    as="p"
-                  />
-                  <InlineEditableButton
-                    text={content.ctaButtonText}
-                    href={content.ctaButtonLink}
-                    onTextChange={(v) => updateField('ctaButtonText', v)}
-                    onHrefChange={(v) => updateField('ctaButtonLink', v)}
-                    isEditMode={isEditMode}
-                    isExternal={content.ctaButtonOpenInNewTab}
-                    onExternalChange={(v) => updateField('ctaButtonOpenInNewTab', v)}
-                  >
-                    <a
-                      href={content.ctaButtonLink}
-                      target={content.ctaButtonOpenInNewTab ? '_blank' : undefined}
-                      rel={content.ctaButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
-                      className="inline-block bg-secondary text-secondary-foreground font-bold px-8 py-4 rounded-md hover:brightness-110 transition-all"
-                    >
-                      {content.ctaButtonText}
-                    </a>
-                  </InlineEditableButton>
                 </div>
               </section>
-            </main>
+            ))}
 
-          </>
+            {/* Brochure Navy CTA */}
+            <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust">
+              <div className="container-custom text-center max-w-2xl mx-auto">
+                <p className="font-heading font-extrabold text-xs uppercase tracking-[0.14em] text-[#F07B5B] mb-2">
+                  Customize Online In 3D
+                </p>
+                <InlineEditable
+                  value={content.ctaHeading}
+                  fieldName="ctaHeading"
+                  onChange={(v) => updateField('ctaHeading', v)}
+                  isEditMode={isEditMode}
+                  className="font-heading font-black uppercase tracking-tight text-3xl md:text-4xl text-white mb-4"
+                  as="h2"
+                />
+                <InlineEditable
+                  value={content.ctaDescription}
+                  fieldName="ctaDescription"
+                  type="textarea"
+                  onChange={(v) => updateField('ctaDescription', v)}
+                  isEditMode={isEditMode}
+                  className="text-white/80 text-lg mb-8 leading-relaxed"
+                  as="p"
+                />
+                <InlineEditableButton
+                  text={content.ctaButtonText}
+                  href={content.ctaButtonLink}
+                  onTextChange={(v) => updateField('ctaButtonText', v)}
+                  onHrefChange={(v) => updateField('ctaButtonLink', v)}
+                  isEditMode={isEditMode}
+                  isExternal={content.ctaButtonOpenInNewTab}
+                  onExternalChange={(v) => updateField('ctaButtonOpenInNewTab', v)}
+                >
+                  <a
+                    href={content.ctaButtonLink}
+                    target={content.ctaButtonOpenInNewTab ? '_blank' : undefined}
+                    rel={content.ctaButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                    className="btn-brochure-rust"
+                  >
+                    {content.ctaButtonText}
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </InlineEditableButton>
+              </div>
+            </section>
+          </main>
         );
       }}
     </EditablePageWrapper>

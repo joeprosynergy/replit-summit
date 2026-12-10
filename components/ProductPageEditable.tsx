@@ -83,7 +83,7 @@ export default function ProductPageEditable({
         };
 
         const addGalleryImage = () => {
-          const newImages = [...galleryImages, { src: '/placeholder-shed.jpg', alt: 'New gallery image' }];
+          const newImages = [...galleryImages, { src: '/placeholder.svg', alt: 'New gallery image' }];
           updateField('galleryImages', newImages as unknown as string);
         };
 

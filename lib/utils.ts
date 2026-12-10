@@ -12,11 +12,17 @@ export function cn(...inputs: ClassValue[]) {
  * - Returns placeholder for empty/invalid URLs
  */
 export function normalizeImageUrl(url: string | undefined | null, fallback?: string): string {
+  const fb = fallback || '/placeholder.svg';
   if (!url || typeof url !== 'string' || url.trim() === '') {
-    return fallback || '/placeholder.svg';
+    return fb;
   }
   
   const trimmed = url.trim();
+
+  // Reject legacy dead Cloudinary cloud
+  if (trimmed.includes('res.cloudinary.com/dmbzcxslt')) {
+    return fb;
+  }
   
   // Already absolute - return as-is
   if (trimmed.startsWith('http://') || 
@@ -24,6 +30,19 @@ export function normalizeImageUrl(url: string | undefined | null, fallback?: str
       trimmed.startsWith('data:') ||
       trimmed.startsWith('//')) {
     return trimmed;
+  }
+
+  // Normalize legacy Vite /src/assets/ paths
+  if (trimmed.startsWith('/src/assets/')) {
+    return trimmed.replace('/src/assets/', '/assets/');
+  }
+  if (trimmed.startsWith('src/assets/')) {
+    return '/' + trimmed.replace('src/assets/', 'assets/');
+  }
+
+  // Reject Vite hashed asset paths
+  if (trimmed.startsWith('/assets/') && /-[A-Za-z0-9_]{6,}\.(jpg|jpeg|png|gif|webp|svg)$/i.test(trimmed)) {
+    return fb;
   }
   
   // Ensure relative paths start from root

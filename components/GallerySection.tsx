@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Grid } from 'lucide-react';
+import { filterValidGalleryImages } from '@/lib/resolveImageSrc';
 
 interface GallerySectionProps {
   images: { src: string; alt: string }[];
@@ -12,10 +13,12 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
 
-  if (!images || images.length === 0) return null;
+  const validImages = filterValidGalleryImages(images);
+  if (validImages.length === 0) return null;
 
-  const activeImage = images[activeIndex] || images[0];
-  const previewThumbs = images.slice(0, 6);
+  const safeIndex = activeIndex < validImages.length ? activeIndex : 0;
+  const activeImage = validImages[safeIndex] || validImages[0];
+  const previewThumbs = validImages.slice(0, 6);
 
   return (
     <div className="space-y-6">
@@ -35,7 +38,7 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/55 to-transparent px-5 py-4">
             <p className="font-heading font-extrabold text-[11px] uppercase tracking-[0.12em] text-[#F07B5B]">
-              Photo {activeIndex + 1} of {images.length}
+              Photo {safeIndex + 1} of {validImages.length}
             </p>
             <p className="text-white font-semibold text-sm sm:text-base line-clamp-1">
               {activeImage.alt}
@@ -70,7 +73,7 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
       </div>
 
       {/* Expand All Photos Toggle when > 6 */}
-      {images.length > 6 && (
+      {validImages.length > 6 && (
         <div className="text-center pt-2">
           <button
             type="button"
@@ -78,14 +81,14 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
             className="btn-brochure-outline py-2.5 px-6 text-xs"
           >
             <Grid className="h-4 w-4" />
-            {showAll ? 'Hide Full Grid' : `View All ${images.length} Photos`}
+            {showAll ? 'Hide Full Grid' : `View All ${validImages.length} Photos`}
           </button>
         </div>
       )}
 
       {showAll && (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-2">
-          {images.map((image, index) => (
+          {validImages.map((image, index) => (
             <button
               key={index}
               type="button"

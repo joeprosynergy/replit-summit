@@ -10,33 +10,9 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 import ProductHero from '@/components/ProductHero';
+import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { AnimalSheltersContent } from '@/data/defaults/animalSheltersDefaults';
-import { useGlobalColors } from '@/hooks/useGlobalColors';
-
-const ColorSwatch = ({ color }: { color: { name: string; color: string; image?: string } }) => (
-  <div className="flex flex-col items-center gap-2">
-    {color.image ? (
-      <div className="w-16 h-16 rounded-full border-4 border-card shadow-md overflow-hidden">
-        <img src={color.image} alt={color.name} className="w-full h-full object-cover" />
-      </div>
-    ) : (
-      <div
-        className="w-16 h-16 rounded-full border-4 border-card shadow-md"
-        style={{ backgroundColor: color.color }}
-      />
-    )}
-    <span className="text-xs text-muted-foreground text-center leading-tight max-w-[70px]">
-      {color.name}
-    </span>
-  </div>
-);
 
 interface AnimalSheltersViewProps {
   content: AnimalSheltersContent;
@@ -44,7 +20,6 @@ interface AnimalSheltersViewProps {
 
 export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
   const pathname = usePathname();
-  const { getColorsByCategory } = useGlobalColors();
 
   // Handle hash navigation
   useEffect(() => {
@@ -179,47 +154,10 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
 
           {/* Color & Material Options */}
           {content.sidingCategories.length > 0 && (
-            <section className="section-padding bg-muted/30">
-              <div className="container-custom">
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-secondary mb-8">
-                  {content.colorHeading}
-                </h2>
-
-                <div className="bg-card rounded-lg border border-border overflow-hidden">
-                  <Accordion
-                    type="single"
-                    collapsible
-                    defaultValue={content.sidingCategories[0]?.id}
-                    className="w-full"
-                  >
-                    {content.sidingCategories.map((category, index) => (
-                      <AccordionItem
-                        key={category.id}
-                        value={category.id}
-                        className={
-                          index < content.sidingCategories.length - 1
-                            ? 'border-b border-border'
-                            : 'border-none'
-                        }
-                      >
-                        <AccordionTrigger className="px-6 py-4 hover:no-underline">
-                          <span className="font-heading text-lg font-bold text-secondary uppercase">
-                            {category.title}
-                          </span>
-                        </AccordionTrigger>
-                        <AccordionContent className="px-6 pb-6">
-                          <div className="flex flex-wrap gap-6 pt-4">
-                            {getColorsByCategory(category.id).map((color) => (
-                              <ColorSwatch key={color.id} color={color} />
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </div>
-              </div>
-            </section>
+            <BrochureColorsSection
+              heading={content.colorHeading}
+              sidingCategories={content.sidingCategories}
+            />
           )}
 
           {/* CTA Section */}

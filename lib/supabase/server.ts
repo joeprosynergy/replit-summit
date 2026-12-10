@@ -56,6 +56,9 @@ export function createServerSupabaseAdminClient() {
  * Rejects Vite-era /src/assets/ paths and bare filenames.
  */
 function isValidImagePathServer(value: string): boolean {
+  if (!value || !value.trim()) return false;
+  // Reject legacy dead Cloudinary cloud
+  if (value.includes('res.cloudinary.com/dmbzcxslt')) return false;
   // Cloudinary / external URLs are always valid
   if (value.startsWith('http://') || value.startsWith('https://') || value.startsWith('//')) return true;
   // Data URIs

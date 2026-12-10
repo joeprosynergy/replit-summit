@@ -6,6 +6,7 @@ import { ArrowRight, Truck, CreditCard, Shield } from 'lucide-react';
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import { normalizeProductHeroTitle } from '@/lib/seo-overrides';
 import MountainBand from '@/components/MountainBand';
+import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
 
 interface CTAButton {
   text: string;
@@ -346,7 +347,7 @@ const ProductHero = ({
             <div className="relative">
               <div className="aspect-[4/3] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-lg">
                 <img
-                  src={image}
+                  src={sanitizeImageSrc(image, '/images/redesign/utility-hero.jpg')}
                   alt={imageAlt}
                   className="w-full h-full object-cover"
                 />

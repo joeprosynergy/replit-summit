@@ -8,35 +8,11 @@
 
 import { Button } from '@/components/ui/button';
 import { Check, ArrowRight, Shield, Sun, Cloud, Wind } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 import GallerySection from '@/components/GallerySection';
 import ProductHero from '@/components/ProductHero';
+import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { useBackPath } from '@/hooks/useBackPath';
 import { CarportsContent, CarportProduct } from '@/data/defaults/carportsDefaults';
-import { useGlobalColors } from '@/hooks/useGlobalColors';
-
-const ColorSwatch = ({ color }: { color: { name: string; color: string; image?: string } }) => (
-  <div className="flex flex-col items-center gap-2">
-    {color.image ? (
-      <div className="w-16 h-16 rounded-full border-4 border-card shadow-md overflow-hidden">
-        <img src={color.image} alt={color.name} className="w-full h-full object-cover" />
-      </div>
-    ) : (
-      <div
-        className="w-16 h-16 rounded-full border-4 border-card shadow-md"
-        style={{ backgroundColor: color.color }}
-      />
-    )}
-    <span className="text-xs text-muted-foreground text-center leading-tight max-w-[70px]">
-      {color.name}
-    </span>
-  </div>
-);
 
 // Product section component
 function ProductSection({ product, reversed = false }: { product: CarportProduct; reversed?: boolean }) {
@@ -90,7 +66,6 @@ interface CarportsViewProps {
 
 export function CarportsView({ content }: CarportsViewProps) {
   const backPath = useBackPath(content.backPath);
-  const { getColorsByCategory } = useGlobalColors();
 
   return (
     <>
@@ -107,21 +82,21 @@ export function CarportsView({ content }: CarportsViewProps) {
             isEditMode={false}
             onUpdateField={() => {}}
             extraContent={
-              <div className="flex flex-wrap gap-4 mb-8">
-                <div className="flex items-center gap-2 text-primary-foreground/80">
-                  <Shield className="w-5 h-5 text-secondary" />
+              <div className="flex flex-wrap gap-3 mb-7">
+                <div className="hero-badge-pill">
+                  <Shield className="w-4 h-4 text-rust" />
                   <span>Hurricane Rated</span>
                 </div>
-                <div className="flex items-center gap-2 text-primary-foreground/80">
-                  <Sun className="w-5 h-5 text-secondary" />
+                <div className="hero-badge-pill">
+                  <Sun className="w-4 h-4 text-rust" />
                   <span>UV Protection</span>
                 </div>
-                <div className="flex items-center gap-2 text-primary-foreground/80">
-                  <Cloud className="w-5 h-5 text-secondary" />
+                <div className="hero-badge-pill">
+                  <Cloud className="w-4 h-4 text-rust" />
                   <span>Weather Resistant</span>
                 </div>
-                <div className="flex items-center gap-2 text-primary-foreground/80">
-                  <Wind className="w-5 h-5 text-secondary" />
+                <div className="hero-badge-pill">
+                  <Wind className="w-4 h-4 text-rust" />
                   <span>Wind Certified</span>
                 </div>
               </div>
@@ -233,47 +208,10 @@ export function CarportsView({ content }: CarportsViewProps) {
 
           {/* Color Options Section */}
           {content.sidingCategories.length > 0 && (
-            <section className="section-padding bg-background">
-              <div className="container-custom">
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-secondary mb-8">
-                  {content.colorHeading}
-                </h2>
-
-                <div className="bg-card rounded-lg border border-border overflow-hidden">
-                  <Accordion
-                    type="single"
-                    collapsible
-                    defaultValue={content.sidingCategories[0]?.id}
-                    className="w-full"
-                  >
-                    {content.sidingCategories.map((category, index) => (
-                      <AccordionItem
-                        key={category.id}
-                        value={category.id}
-                        className={
-                          index < content.sidingCategories.length - 1
-                            ? 'border-b border-border'
-                            : 'border-none'
-                        }
-                      >
-                        <AccordionTrigger className="px-6 py-4 hover:no-underline">
-                          <span className="font-heading text-lg font-bold text-secondary uppercase">
-                            {category.title}
-                          </span>
-                        </AccordionTrigger>
-                        <AccordionContent className="px-6 pb-6">
-                          <div className="flex flex-wrap gap-6 pt-4">
-                            {getColorsByCategory(category.id).map((color) => (
-                              <ColorSwatch key={color.id} color={color} />
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </div>
-              </div>
-            </section>
+            <BrochureColorsSection
+              heading={content.colorHeading}
+              sidingCategories={content.sidingCategories}
+            />
           )}
 
           {/* Important Notes */}

@@ -8,39 +8,16 @@
 
 import { Button } from '@/components/ui/button';
 import { Check, Home, Wrench, Briefcase, Palette, ExternalLink } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 import GallerySection from '@/components/GallerySection';
 import ProductHero from '@/components/ProductHero';
+import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { useBackPath } from '@/hooks/useBackPath';
 import { ModernShedContent, WhyReason } from '@/data/defaults/modernShedDefaults';
-import { useGlobalColors } from '@/hooks/useGlobalColors';
-
-const ColorSwatch = ({ color }: { color: { name: string; color: string; image?: string } }) => (
-  <div className="flex flex-col items-center gap-2">
-    {color.image ? (
-      <div className="w-6 h-6 rounded-full border-2 border-card shadow-md overflow-hidden">
-        <img src={color.image} alt={color.name} className="w-full h-full object-cover" />
-      </div>
-    ) : (
-      <div
-        className="w-6 h-6 rounded-full border-2 border-card shadow-md"
-        style={{ backgroundColor: color.color }}
-      />
-    )}
-    <span className="text-sm text-muted-foreground text-center leading-tight max-w-[70px]">
-      {color.name}
-    </span>
-  </div>
-);
+import { filterValidGalleryImages } from '@/lib/resolveImageSrc';
 
 // Icon mapping for "Why" reasons
 const WhyIcon = ({ type }: { type: WhyReason['iconType'] }) => {
-  const iconProps = { className: 'w-6 h-6 text-secondary' };
+  const iconProps = { className: 'w-6 h-6 text-rust' };
   switch (type) {
     case 'home':
       return <Home {...iconProps} />;
@@ -61,11 +38,11 @@ interface ModernShedViewProps {
 
 export function ModernShedView({ content }: ModernShedViewProps) {
   const backPath = useBackPath(content.backPath);
-  const { getColorsByCategory } = useGlobalColors();
+  const galleryImages = filterValidGalleryImages(content.galleryImages);
 
   return (
     <>
-      <main className="pt-20">
+      <main>
         {/* Hero Section */}
         <ProductHero
           backPath={backPath}
@@ -180,50 +157,11 @@ export function ModernShedView({ content }: ModernShedViewProps) {
         </section>
 
         {/* Color & Material Options */}
-        <section className="section-padding bg-background">
-          <div className="container-custom">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4 text-center">
-              {content.colorHeading}
-            </h2>
-            <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-              {content.colorDescription}
-            </p>
-
-            <div className="bg-card rounded-lg border border-border overflow-hidden max-w-4xl mx-auto">
-              <Accordion
-                type="single"
-                collapsible
-                defaultValue={content.sidingCategories[0]?.id}
-                className="w-full"
-              >
-                {content.sidingCategories.map((category, index) => (
-                  <AccordionItem
-                    key={category.id}
-                    value={category.id}
-                    className={
-                      index < content.sidingCategories.length - 1
-                        ? 'border-b border-border'
-                        : 'border-none'
-                    }
-                  >
-                    <AccordionTrigger className="px-6 py-4 hover:no-underline">
-                      <span className="font-heading text-lg font-bold text-secondary uppercase">
-                        {category.title}
-                      </span>
-                    </AccordionTrigger>
-                    <AccordionContent className="px-6 pb-6">
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-4">
-                        {getColorsByCategory(category.id).map((color) => (
-                          <ColorSwatch key={color.id} color={color} />
-                        ))}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-          </div>
-        </section>
+        <BrochureColorsSection
+          heading={content.colorHeading}
+          description={content.colorDescription}
+          sidingCategories={content.sidingCategories}
+        />
 
         {/* Upgrades Section */}
         <section className="section-padding bg-muted/30">

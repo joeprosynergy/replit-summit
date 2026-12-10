@@ -1,25 +1,31 @@
 "use client";
 
 /**
- * StylesModernPageClient - Next.js Client Component
- * Ported from Vite React page for CMS-First Architecture
- * Uses EditablePageWrapper with consolidated defaults
+ * StylesModernPageClient - Brochure Redesign + CMS-First Architecture
+ * Uses EditablePageWrapper with consolidated defaults.
+ * Filters out legacy Garage option so only the Modern style shed is shown.
  */
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { withStylesFromParam as withStylesFrom } from "@/shared/productStyleRoutes";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { withStylesFromParam } from "@/shared/productStyleRoutes";
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableLink from '@/components/admin/InlineEditableLink';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import { EditablePageWrapper } from '@/components/admin/EditablePageWrapper';
+import MountainBand from '@/components/MountainBand';
 import { stylesModernDefaults, StylesModernContent, OptionItem } from '@/data/defaults/stylesModernDefaults';
+import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
 
-import { imgDims } from "@/lib/imageDimensions";
+function isGarageOption(option: OptionItem): boolean {
+  const id = (option.id || '').toLowerCase();
+  const name = (option.name || '').toLowerCase();
+  const link = (option.link || '').toLowerCase();
+  return id.includes('garage') || name === 'garage' || link.endsWith('/garage');
+}
+
 export default function StylesModernPageClient({ initialContent }: { initialContent: any }) {
-  const currentPath = usePathname();
-
   return (
     <EditablePageWrapper<StylesModernContent>
       slug="styles-modern"
@@ -27,214 +33,250 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
       initialContent={initialContent}
     >
       {({ content, isEditMode, updateField }) => {
-        const updateOption = (index: number, field: keyof OptionItem, value: string | boolean | string[]) => {
-          const updated = [...content.options];
-          updated[index] = { ...updated[index], [field]: value };
-          updateField('options', updated as unknown as string);
+        const visibleOptions = (content.options || []).filter((opt) => !isGarageOption(opt));
+        const optionsToRender = visibleOptions.length > 0 ? visibleOptions : stylesModernDefaults.options;
+
+        const updateOption = (optionId: string, field: keyof OptionItem, value: string | boolean | string[]) => {
+          const updated = (content.options || []).map((opt) =>
+            opt.id === optionId ? { ...opt, [field]: value } : opt
+          );
+          updateField('options', updated as unknown as StylesModernContent['options']);
         };
 
-        const updateOptionFeature = (optionIndex: number, featureIndex: number, value: string) => {
-          const updated = [...content.options];
-          const features = [...updated[optionIndex].features];
-          features[featureIndex] = value;
-          updated[optionIndex] = { ...updated[optionIndex], features };
-          updateField('options', updated as unknown as string);
+        const updateOptionFeature = (optionId: string, featureIndex: number, value: string) => {
+          const updated = (content.options || []).map((opt) => {
+            if (opt.id !== optionId) return opt;
+            const features = [...opt.features];
+            features[featureIndex] = value;
+            return { ...opt, features };
+          });
+          updateField('options', updated as unknown as StylesModernContent['options']);
         };
 
         return (
-          <>
-            <main className="pt-20">
-              {/* Hero Section */}
-              <section className="bg-primary py-16 md:py-24">
-                <div className="container-custom text-center">
-                  {isEditMode ? (
-                    <InlineEditable
-                      value={content.heroTagline}
-                      fieldName="heroTagline"
-                      onChange={(v) => updateField('heroTagline', v)}
-                      isEditMode={isEditMode}
-                      className="text-secondary font-semibold tracking-wider uppercase mb-4 inline-block"
-                      as="span"
-                    />
-                  ) : (
-                    <Link href="/styles" className="text-secondary font-semibold tracking-wider uppercase mb-4 hover:underline inline-block">
-                      {content.heroTagline}
-                    </Link>
-                  )}
-                  <div className="mb-6">
-                    <InlineEditable
-                      value={content.heroHeading}
-                      fieldName="heroHeading"
-                      onChange={(v) => updateField('heroHeading', v)}
-                      isEditMode={isEditMode}
-                      className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-primary-foreground"
-                      as="h1"
-                    />
-                  </div>
+          <main>
+            {/* Daylight Brochure Hero */}
+            <section className="hero-daylight pt-28 md:pt-32 pb-14 md:pb-16 border-b border-rule">
+              <div className="container-custom text-center max-w-3xl mx-auto">
+                {isEditMode ? (
                   <InlineEditable
-                    value={content.heroSubheading}
-                    fieldName="heroSubheading"
-                    onChange={(v) => updateField('heroSubheading', v)}
+                    value={content.heroTagline}
+                    fieldName="heroTagline"
+                    onChange={(v) => updateField('heroTagline', v)}
                     isEditMode={isEditMode}
-                    className="text-xl text-primary-foreground/80 max-w-2xl mx-auto"
-                    as="p"
+                    className="eyebrow mb-3 inline-block"
+                    as="span"
                   />
-                </div>
-              </section>
+                ) : (
+                  <Link
+                    href="/styles"
+                    className="eyebrow mb-3 inline-flex items-center gap-1.5 hover:text-navy transition-colors"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    {content.heroTagline.replace(/^←\s*/, '')}
+                  </Link>
+                )}
+                <InlineEditable
+                  value={content.heroHeading}
+                  fieldName="heroHeading"
+                  onChange={(v) => updateField('heroHeading', v)}
+                  isEditMode={isEditMode}
+                  className="display-title text-4xl md:text-5xl lg:text-[54px]"
+                  as="h1"
+                />
+                <div className="rust-rule-centered" />
+                <InlineEditable
+                  value={content.heroSubheading}
+                  fieldName="heroSubheading"
+                  onChange={(v) => updateField('heroSubheading', v)}
+                  isEditMode={isEditMode}
+                  className="text-lg md:text-xl text-ink-muted leading-relaxed max-w-2xl mx-auto"
+                  as="p"
+                />
+              </div>
+            </section>
 
-              {/* Options Grid */}
-              <section className="bg-background py-16 md:py-24">
-                <div className="container-custom">
-                  <div className="bg-card rounded-lg shadow-lg overflow-hidden">
-                    <div className="bg-primary py-5 px-6">
-                      <InlineEditable
-                        value={content.sectionTitle}
-                        fieldName="sectionTitle"
-                        onChange={(v) => updateField('sectionTitle', v)}
-                        isEditMode={isEditMode}
-                        className="text-2xl md:text-3xl font-heading font-bold text-primary-foreground text-center uppercase tracking-wide"
-                        as="h2"
-                      />
-                    </div>
+            <MountainBand />
 
-                    <div className="p-6 md:p-10">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
-                        {content.options.map((option, index) => (
-                          <div key={option.id} className="group bg-muted/30 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
-                            {isEditMode ? (
-                              <>
-                                <div className="aspect-video overflow-hidden">
-                                  <InlineEditableImage
-                                    src={option.image}
-                                    alt={`${option.name} modern storage shed - Summit Portable Buildings`}
-                                    onImageChange={(url) => updateOption(index, 'image', url)}
-                                    isEditMode={isEditMode}
-                                    imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
-                                  />
-                                </div>
-                                <div className="p-5">
-                                  <InlineEditableLink
-                                    text={option.name}
-                                    href={option.link}
-                                    onTextChange={(text) => updateOption(index, 'name', text)}
-                                    onHrefChange={(href) => updateOption(index, 'link', href)}
-                                    isEditMode={isEditMode}
-                                    isExternal={option.openInNewTab}
-                                    onExternalChange={(ext) => updateOption(index, 'openInNewTab', ext)}
-                                    className="font-heading font-bold text-xl text-foreground group-hover:text-secondary transition-colors uppercase tracking-wide mb-2"
-                                  />
-                                  <InlineEditable
-                                    value={option.description}
-                                    fieldName={`${option.name} description`}
-                                    onChange={(v) => updateOption(index, 'description', v)}
-                                    isEditMode={isEditMode}
-                                    className="text-muted-foreground text-sm mb-4"
-                                    as="p"
-                                  />
-                                  <div className="space-y-1">
-                                    <p className="text-xs font-semibold text-foreground uppercase tracking-wide">Standard Features:</p>
-                                    <ul className="text-xs text-muted-foreground space-y-1">
-                                      {option.features.map((feature, idx) => (
-                                        <li key={idx} className="flex items-center gap-2">
-                                          <span className="w-1 h-1 bg-secondary rounded-full"></span>
-                                          <InlineEditable
-                                            value={feature}
-                                            fieldName={`${option.name} feature ${idx + 1}`}
-                                            onChange={(v) => updateOptionFeature(index, idx, v)}
-                                            isEditMode={isEditMode}
-                                            as="span"
-                                          />
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  </div>
-                                </div>
-                              </>
-                            ) : (
-                              <Link
-                                href={withStylesFrom(option.link)}
-                                target={option.openInNewTab ? '_blank' : undefined}
-                                rel={option.openInNewTab ? 'noopener noreferrer' : undefined}
-                                className="block"
-                              >
-                                <div className="aspect-video overflow-hidden">
-                                  <img {...imgDims(option.image)}
-                                    src={option.image}
-                                    alt={`${option.name} modern storage shed - Summit Portable Buildings`}
-                                    className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
-                                  />
-                                </div>
-                                <div className="p-5">
-                                  <h3 className="font-heading font-bold text-xl text-foreground group-hover:text-secondary transition-colors uppercase tracking-wide mb-2">
-                                    {option.name}
-                                  </h3>
-                                  <p className="text-muted-foreground text-sm mb-4">
-                                    {option.description}
-                                  </p>
-                                  <div className="space-y-1">
-                                    <p className="text-xs font-semibold text-foreground uppercase tracking-wide">Standard Features:</p>
-                                    <ul className="text-xs text-muted-foreground space-y-1">
-                                      {option.features.map((feature, idx) => (
-                                        <li key={idx} className="flex items-center gap-2">
-                                          <span className="w-1 h-1 bg-secondary rounded-full"></span>
-                                          {feature}
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  </div>
-                                </div>
-                              </Link>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              {/* CTA Section */}
-              <section className="bg-primary py-16">
-                <div className="container-custom text-center">
+            {/* Featured Modern Shed Option */}
+            <section className="section-padding bg-white">
+              <div className="container-custom">
+                <div className="text-center max-w-2xl mx-auto mb-12">
+                  <p className="eyebrow mb-2">Single-Slope Architecture</p>
                   <InlineEditable
-                    value={content.ctaHeading}
-                    fieldName="ctaHeading"
-                    onChange={(v) => updateField('ctaHeading', v)}
+                    value={content.sectionTitle}
+                    fieldName="sectionTitle"
+                    onChange={(v) => updateField('sectionTitle', v)}
                     isEditMode={isEditMode}
-                    className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-6"
+                    className="display-title text-3xl md:text-4xl"
                     as="h2"
                   />
-                  <InlineEditable
-                    value={content.ctaDescription}
-                    fieldName="ctaDescription"
-                    onChange={(v) => updateField('ctaDescription', v)}
-                    isEditMode={isEditMode}
-                    className="text-primary-foreground/80 text-lg mb-8 max-w-2xl mx-auto"
-                    as="p"
-                  />
-                  <InlineEditableButton
-                    text={content.ctaButtonText}
-                    href={content.ctaButtonLink}
-                    onTextChange={(v) => updateField('ctaButtonText', v)}
-                    onHrefChange={(v) => updateField('ctaButtonLink', v)}
-                    isEditMode={isEditMode}
-                    isExternal={content.ctaButtonOpenInNewTab}
-                    onExternalChange={(v) => updateField('ctaButtonOpenInNewTab', v)}
-                  >
-                    <a
-                      href={content.ctaButtonLink}
-                      target={content.ctaButtonOpenInNewTab ? '_blank' : undefined}
-                      rel={content.ctaButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
-                      className="inline-block bg-secondary text-secondary-foreground font-bold px-8 py-4 rounded-md hover:brightness-110 transition-all"
-                    >
-                      {content.ctaButtonText}
-                    </a>
-                  </InlineEditableButton>
+                  <div className="rust-rule-centered mb-0" />
                 </div>
-              </section>
-            </main>
 
-          </>
+                <div className={optionsToRender.length === 1 ? "max-w-4xl mx-auto" : "grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto"}>
+                  {optionsToRender.map((option) => {
+                    const imgSrc = sanitizeImageSrc(option.image, '/assets/modern-shed-1.jpg');
+                    const isSingle = optionsToRender.length === 1;
+
+                    return (
+                      <div
+                        key={option.id}
+                        className={`group bg-white rounded-[12px] border-[1.25px] border-navy shadow-sm hover:shadow-lg transition-all duration-200 overflow-hidden ${
+                          isSingle ? 'grid grid-cols-1 md:grid-cols-2 items-stretch' : 'flex flex-col'
+                        }`}
+                      >
+                        {isEditMode ? (
+                          <>
+                            <div className={isSingle ? "aspect-[4/3] md:aspect-auto overflow-hidden bg-sky-top" : "aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule"}>
+                              <InlineEditableImage
+                                src={imgSrc}
+                                alt={`${option.name} modern storage shed - Summit Portable Buildings`}
+                                onImageChange={(url) => updateOption(option.id, 'image', url)}
+                                isEditMode={isEditMode}
+                                imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                              />
+                            </div>
+                            <div className="p-7 flex flex-col justify-center">
+                              <InlineEditableLink
+                                text={option.name}
+                                href={option.link}
+                                onTextChange={(text) => updateOption(option.id, 'name', text)}
+                                onHrefChange={(href) => updateOption(option.id, 'link', href)}
+                                isEditMode={isEditMode}
+                                isExternal={option.openInNewTab}
+                                onExternalChange={(ext) => updateOption(option.id, 'openInNewTab', ext)}
+                                className="font-heading font-black text-2xl text-navy group-hover:text-rust transition-colors uppercase tracking-wide mb-2"
+                              />
+                              <InlineEditable
+                                value={option.description}
+                                fieldName={`${option.name} description`}
+                                onChange={(v) => updateOption(option.id, 'description', v)}
+                                isEditMode={isEditMode}
+                                className="text-ink-muted text-sm mb-5 leading-relaxed"
+                                as="p"
+                              />
+                              <div className="pt-4 border-t border-rule space-y-2">
+                                <p className="font-heading text-[11px] font-extrabold text-rust uppercase tracking-[0.12em]">
+                                  Standard Features
+                                </p>
+                                <ul className="text-sm text-ink-muted space-y-1.5">
+                                  {option.features.map((feature, idx) => (
+                                    <li key={idx} className="flex items-start gap-2">
+                                      <Check className="w-4 h-4 text-rust shrink-0 mt-0.5" />
+                                      <InlineEditable
+                                        value={feature}
+                                        fieldName={`${option.name} feature ${idx + 1}`}
+                                        onChange={(v) => updateOptionFeature(option.id, idx, v)}
+                                        isEditMode={isEditMode}
+                                        as="span"
+                                      />
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <Link
+                              href={withStylesFromParam(option.link)}
+                              target={option.openInNewTab ? '_blank' : undefined}
+                              rel={option.openInNewTab ? 'noopener noreferrer' : undefined}
+                              className={isSingle ? "aspect-[4/3] md:aspect-auto overflow-hidden bg-sky-top block" : "aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule block"}
+                            >
+                              <img
+                                src={imgSrc}
+                                alt={`${option.name} modern storage shed - Summit Portable Buildings`}
+                                className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                              />
+                            </Link>
+                            <div className="p-7 flex flex-col justify-center">
+                              <p className="eyebrow mb-1.5">Pro Series</p>
+                              <h3 className="font-heading font-black text-2xl text-navy uppercase tracking-wide mb-2">
+                                {option.name}
+                              </h3>
+                              <p className="text-ink-muted text-sm mb-5 leading-relaxed">
+                                {option.description}
+                              </p>
+                              <div className="pt-4 border-t border-rule space-y-2 mb-6">
+                                <p className="font-heading text-[11px] font-extrabold text-rust uppercase tracking-[0.12em]">
+                                  Standard Features
+                                </p>
+                                <ul className="text-sm text-ink-muted space-y-1.5">
+                                  {option.features.map((feature, idx) => (
+                                    <li key={idx} className="flex items-start gap-2">
+                                      <Check className="w-4 h-4 text-rust shrink-0 mt-0.5" />
+                                      <span>{feature}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                              <div>
+                                <Link
+                                  href={withStylesFromParam(option.link)}
+                                  target={option.openInNewTab ? '_blank' : undefined}
+                                  rel={option.openInNewTab ? 'noopener noreferrer' : undefined}
+                                  className="btn-brochure-navy"
+                                >
+                                  Explore Modern Shed
+                                  <ArrowRight className="w-4 h-4" />
+                                </Link>
+                              </div>
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+
+            {/* Brochure Navy CTA */}
+            <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust">
+              <div className="container-custom text-center max-w-2xl mx-auto">
+                <p className="font-heading font-extrabold text-xs uppercase tracking-[0.14em] text-[#F07B5B] mb-2">
+                  Customize Online In 3D
+                </p>
+                <InlineEditable
+                  value={content.ctaHeading}
+                  fieldName="ctaHeading"
+                  onChange={(v) => updateField('ctaHeading', v)}
+                  isEditMode={isEditMode}
+                  className="font-heading font-black uppercase tracking-tight text-3xl md:text-4xl text-white mb-4"
+                  as="h2"
+                />
+                <InlineEditable
+                  value={content.ctaDescription}
+                  fieldName="ctaDescription"
+                  onChange={(v) => updateField('ctaDescription', v)}
+                  isEditMode={isEditMode}
+                  className="text-white/80 text-lg mb-8 leading-relaxed"
+                  as="p"
+                />
+                <InlineEditableButton
+                  text={content.ctaButtonText}
+                  href={content.ctaButtonLink}
+                  onTextChange={(v) => updateField('ctaButtonText', v)}
+                  onHrefChange={(v) => updateField('ctaButtonLink', v)}
+                  isEditMode={isEditMode}
+                  isExternal={content.ctaButtonOpenInNewTab}
+                  onExternalChange={(v) => updateField('ctaButtonOpenInNewTab', v)}
+                >
+                  <a
+                    href={content.ctaButtonLink}
+                    target={content.ctaButtonOpenInNewTab ? '_blank' : undefined}
+                    rel={content.ctaButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                    className="btn-brochure-rust"
+                  >
+                    {content.ctaButtonText}
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </InlineEditableButton>
+              </div>
+            </section>
+          </main>
         );
       }}
     </EditablePageWrapper>

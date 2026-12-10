@@ -8,35 +8,12 @@
 
 import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import GallerySection from '@/components/GallerySection';
 import ProductHero from '@/components/ProductHero';
+import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { useBackPath } from '@/hooks/useBackPath';
 import { EconomyShedContent } from '@/data/defaults/economyShedDefaults';
-import { useGlobalColors } from '@/hooks/useGlobalColors';
-
-const ColorSwatch = ({ color }: { color: { name: string; color: string; image?: string } }) => (
-  <div className="flex flex-col items-center gap-2">
-    {color.image ? (
-      <div className="w-16 h-16 rounded-full border-4 border-card shadow-md overflow-hidden">
-        <img src={color.image} alt={color.name} className="w-full h-full object-cover" />
-      </div>
-    ) : (
-      <div
-        className="w-16 h-16 rounded-full border-4 border-card shadow-md"
-        style={{ backgroundColor: color.color }}
-      />
-    )}
-    <span className="text-xs text-muted-foreground text-center leading-tight max-w-[70px]">
-      {color.name}
-    </span>
-  </div>
-);
+import { filterValidGalleryImages, sanitizeImageSrc } from '@/lib/resolveImageSrc';
 
 interface EconomyShedViewProps {
   content: EconomyShedContent;
@@ -49,18 +26,18 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
     stylesPath: '/styles/utility',
     stylesLabel: '← Back to Styles',
   });
-  const { getColorsByCategory } = useGlobalColors();
 
   // Build gallery images array
-  const galleryImages: { src: string; alt: string }[] = [];
+  const rawGallery: { src: string; alt: string }[] = [];
   let i = 1;
   while (content[`galleryImage${i}`]) {
-    galleryImages.push({
+    rawGallery.push({
       src: content[`galleryImage${i}`] as string,
       alt: content[`galleryImage${i}Alt`] as string || '',
     });
     i++;
   }
+  const galleryImages = filterValidGalleryImages(rawGallery);
 
   const card1Features = [
     content.card1Feature1,
@@ -234,38 +211,21 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
           </section>
 
           {/* Color & Material Options */}
-          <section className="section-padding bg-muted/30">
-            <div className="container-custom">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-secondary mb-8">
-                {content.colorHeading}
-              </h2>
-              
-              <div className="bg-card rounded-lg border border-border overflow-hidden">
-                <Accordion type="single" collapsible defaultValue="metal" className="w-full">
-                  <AccordionItem value="metal" className="border-none">
-                    <AccordionTrigger className="px-6 py-4 hover:no-underline">
-                      <span className="font-heading text-lg font-bold text-secondary uppercase">
-                        {content.colorAccordionTitle}
-                      </span>
-                    </AccordionTrigger>
-                    <AccordionContent className="px-6 pb-6">
-                      <div className="flex flex-wrap gap-6 pt-4">
-                        {getColorsByCategory('metal').map((color) => (
-                          <ColorSwatch key={color.id} color={color} />
-                        ))}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-              </div>
-            </div>
-          </section>
+          <BrochureColorsSection
+            heading={content.colorHeading}
+            sidingCategories={[
+              {
+                id: 'metal',
+                title: content.colorAccordionTitle || 'Metal Siding & Roof Colors',
+              },
+            ]}
+          />
 
           {/* Important Notes */}
-          <section className="py-8 bg-background">
+          <section className="py-8 bg-white border-t border-rule">
             <div className="container-custom">
               <div className="max-w-3xl mx-auto text-center">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-ink-muted">
                   {content.importantNote}
                 </p>
               </div>
@@ -273,12 +233,15 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
           </section>
 
           {/* CTA */}
-          <section className="section-padding bg-gradient-to-r from-secondary to-primary">
-            <div className="container-custom text-center">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
+          <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust">
+            <div className="container-custom text-center max-w-2xl mx-auto">
+              <p className="font-heading font-extrabold text-xs uppercase tracking-[0.14em] text-[#F07B5B] mb-2">
+                Customize Online In 3D
+              </p>
+              <h2 className="font-heading font-black uppercase tracking-tight text-3xl md:text-4xl text-white mb-4">
                 {content.ctaHeading}
               </h2>
-              <p className="text-primary-foreground/90 text-lg mb-8 max-w-2xl mx-auto">
+              <p className="text-white/80 text-lg mb-8 leading-relaxed">
                 {content.ctaDescription}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -286,20 +249,18 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
                   href={content.ctaPrimaryButtonLink}
                   target={content.ctaPrimaryButtonOpenInNewTab ? '_blank' : undefined}
                   rel={content.ctaPrimaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                  className="btn-brochure-rust"
                 >
-                  <Button variant="heroOutline" size="xl" className="bg-primary-foreground text-foreground hover:bg-primary-foreground/90">
-                    {content.ctaPrimaryButton}
-                    <ArrowRight className="w-5 h-5" />
-                  </Button>
+                  {content.ctaPrimaryButton}
+                  <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href={content.ctaSecondaryButtonLink}
                   target={content.ctaSecondaryButtonOpenInNewTab ? '_blank' : undefined}
                   rel={content.ctaSecondaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                  className="btn-brochure-outline-white"
                 >
-                  <Button variant="heroOutline" size="xl">
-                    {content.ctaSecondaryButton}
-                  </Button>
+                  {content.ctaSecondaryButton}
                 </a>
               </div>
             </div>

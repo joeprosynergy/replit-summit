@@ -195,9 +195,9 @@ export const cloudinaryImages = {
   // Hero - full width, high priority
   heroShed: getHeroImage(IMAGES.heroShed),
   
-  // Social/OG Images
-  socialShare: getSocialImage(IMAGES.socialShare),
-  favicon: getCloudinaryUrl(IMAGES.favicon),
+  // Social/OG Images (verified working assets)
+  socialShare: '/images/redesign/hero-cover.jpg',
+  favicon: 'https://res.cloudinary.com/dwhwbbbev/image/upload/v1767270254/IMG_2791_aetiqb.png',
   
   // Budget Pro - Utility (card size for grids)
   budgetProUtility: getCardImage(IMAGES.budgetProUtility),
@@ -290,9 +290,9 @@ export const cloudinaryImages = {
   barnStyle: getCloudinaryUrl(IMAGES.barnStyle, { width: 800 }),
   modernStyle: getCloudinaryUrl(IMAGES.modernStyle, { width: 800 }),
   
-  // Modern Style Options
-  proModern: getCardImage(IMAGES.proModern),
-  garageModern: getCardImage(IMAGES.garageModern),
+  // Modern Style Options (verified working local assets)
+  proModern: '/assets/modern-shed-1.jpg',
+  garageModern: '/assets/garage-1.jpg',
   
   // Greenhouse
   greenhouse1: getCardImage(IMAGES.greenhouse1),

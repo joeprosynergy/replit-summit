@@ -58,9 +58,9 @@ export const metadata: Metadata = {
     siteName: "Summit Portable Buildings",
     images: [
       {
-        url: "https://res.cloudinary.com/dwhwbbbev/image/upload/f_auto,q_auto,w_1200/summit-buildings/social-share",
-        width: 1200,
-        height: 630,
+        url: "/images/redesign/hero-cover.jpg",
+        width: 1500,
+        height: 1166,
       },
     ],
   },
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@SummitBuildings",
     images: [
-      "https://res.cloudinary.com/dwhwbbbev/image/upload/f_auto,q_auto,w_1200/summit-buildings/social-share",
+      "/images/redesign/hero-cover.jpg",
     ],
   },
   icons: {

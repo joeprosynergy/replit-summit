@@ -187,7 +187,7 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                           <Button
                             variant="outline"
                             onClick={() => {
-                              const newImages = [...content.galleryImages, { src: '/placeholder-shed.jpg', alt: 'New gallery image' }];
+                              const newImages = [...content.galleryImages, { src: '/placeholder.svg', alt: 'New gallery image' }];
                               updateField('galleryImages', newImages as unknown as string);
                             }}
                             className="flex items-center gap-2"

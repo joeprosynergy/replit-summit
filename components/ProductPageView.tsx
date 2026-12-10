@@ -6,19 +6,12 @@
  * Used by public users and as preview/fallback for admins
  */
 
-import { useState } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 import GallerySection from '@/components/GallerySection';
 import ProductHero from '@/components/ProductHero';
+import BrochureColorsSection from '@/components/BrochureColorsSection';
 import { MountainSilhouetteSVG } from '@/components/MountainBand';
 import { useBackPath } from '@/hooks/useBackPath';
-import { useGlobalColors } from '@/hooks/useGlobalColors';
 import {
   ProductPageContent,
   ProductPageConfig,
@@ -30,6 +23,7 @@ import {
   BROCHURE_PHOTO_ADDONS,
   UPGRADE_CATEGORY_LINEART,
 } from '@/data/brochureVisuals';
+import { filterValidGalleryImages, sanitizeImageSrc } from '@/lib/resolveImageSrc';
 
 const WEB_ONLY_SLUGS = new Set(['modern-shed', 'greenhouse']);
 const BUDGET_PRO_SLUGS = new Set(['budget-pro-utility', 'budget-pro-lofted-barn']);
@@ -82,41 +76,6 @@ function getWarrantyBadgesForSlug(slug: string) {
   ];
 }
 
-// Interactive brochure color swatch
-const ColorSwatch = ({
-  color,
-  selected,
-  onSelect,
-}: {
-  color: { name: string; color: string; image?: string };
-  selected?: boolean;
-  onSelect?: () => void;
-}) => (
-  <button
-    type="button"
-    onClick={onSelect}
-    className={`flex flex-col items-center gap-2 p-2.5 rounded-[10px] border transition-all duration-150 ${
-      selected
-        ? 'border-rust bg-sky-mid shadow-sm ring-2 ring-rust/20'
-        : 'border-rule bg-white hover:border-navy'
-    }`}
-  >
-    {color.image ? (
-      <div className="w-14 h-14 rounded-lg border-2 border-white shadow-sm overflow-hidden">
-        <img src={color.image} alt={color.name} className="w-full h-full object-cover" />
-      </div>
-    ) : (
-      <div
-        className="w-14 h-14 rounded-lg border border-black/10 shadow-sm"
-        style={{ backgroundColor: color.color }}
-      />
-    )}
-    <span className="text-xs font-medium text-navy text-center leading-tight max-w-[96px]">
-      {color.name}
-    </span>
-  </button>
-);
-
 // ============================================================================
 // Main Component
 // ============================================================================
@@ -128,20 +87,13 @@ interface ProductPageViewProps {
 
 export function ProductPageView({ content, config }: ProductPageViewProps) {
   const backPath = useBackPath(content.backPath);
-  const { getColorsByCategory } = useGlobalColors();
-  const [selectedColor, setSelectedColor] = useState<{ name: string; color: string } | null>(null);
 
   // Extract dynamic content
-  const galleryImages = content.galleryImages || extractGalleryImages(content as Record<string, unknown>);
+  const galleryImages = filterValidGalleryImages(
+    content.galleryImages || extractGalleryImages(content as Record<string, unknown>)
+  );
   const features = content.features?.length ? content.features : extractFeatures(content as Record<string, unknown>);
   const uses = content.uses?.length ? content.uses : extractUses(content as Record<string, unknown>);
-  
-  // Get global colors for each siding category
-  // The sidingCategories from content tells us WHICH categories to show
-  // But the actual colors come from the global palette
-  const getSidingColors = (categoryId: string) => {
-    return getColorsByCategory(categoryId);
-  };
 
   return (
     <>
@@ -350,69 +302,10 @@ export function ProductPageView({ content, config }: ProductPageViewProps) {
 
           {/* Color & Siding Options Section */}
           {config.showSidingSection && content.sidingCategories?.length > 0 && (
-            <section className="section-padding section-sky">
-              <div className="container-custom">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                  <div>
-                    <p className="eyebrow mb-2">Colors &amp; Materials</p>
-                    <h2 className="display-title text-3xl md:text-4xl">
-                      {content.colorHeading}
-                    </h2>
-                    <div className="rust-rule mb-0" />
-                  </div>
-                  {selectedColor && (
-                    <div className="inline-flex items-center gap-2.5 bg-white border border-navy rounded-full px-4 py-2 shadow-sm">
-                      <span
-                        className="w-4 h-4 rounded-full border border-black/15"
-                        style={{ backgroundColor: selectedColor.color }}
-                      />
-                      <span className="text-xs font-heading font-extrabold uppercase tracking-wide text-navy">
-                        Selected: {selectedColor.name}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="bg-white rounded-[12px] border-[1.25px] border-navy shadow-sm overflow-hidden">
-                  <Accordion
-                    type="single"
-                    collapsible
-                    defaultValue={content.sidingCategories[0]?.id}
-                    className="w-full"
-                  >
-                    {content.sidingCategories.map((category, index) => (
-                      <AccordionItem
-                        key={category.id}
-                        value={category.id}
-                        className={
-                          index < content.sidingCategories.length - 1
-                            ? 'border-b border-rule'
-                            : 'border-none'
-                        }
-                      >
-                        <AccordionTrigger className="px-6 py-4 hover:no-underline hover:bg-sky-mid/50">
-                          <span className="font-heading text-base sm:text-lg font-extrabold text-navy uppercase tracking-[0.04em]">
-                            {category.title}
-                          </span>
-                        </AccordionTrigger>
-                        <AccordionContent className="px-6 pb-6">
-                          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-3 pt-4">
-                            {getSidingColors(category.id).map((color) => (
-                              <ColorSwatch
-                                key={color.id}
-                                color={color}
-                                selected={selectedColor?.name === color.name}
-                                onSelect={() => setSelectedColor({ name: color.name, color: color.color })}
-                              />
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </div>
-              </div>
-            </section>
+            <BrochureColorsSection
+              heading={content.colorHeading}
+              sidingCategories={content.sidingCategories}
+            />
           )}
 
           {/* Upgrades Section */}

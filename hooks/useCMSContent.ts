@@ -39,6 +39,9 @@ export function useCMSContent<T extends Record<string, unknown> = Record<string,
 
   // Helper: Fix a Vite-era image path to work in Next.js, or return null if unfixable
   const fixImagePath = (value: string): string | null => {
+    if (!value || !value.trim()) return null;
+    // Reject legacy dead Cloudinary cloud
+    if (value.includes('res.cloudinary.com/dmbzcxslt')) return null;
     // Cloudinary URLs are always valid
     if (value.includes('cloudinary.com') || value.includes('res.cloudinary')) return value;
     // External URLs are valid

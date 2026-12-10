@@ -84,7 +84,7 @@ export default function CabinEditable({ initialContent }: CabinEditableProps) {
 
         const addGalleryImage = () => {
           const nextIndex = galleryImages.length + 1;
-          updateDynamicField(`galleryImage${nextIndex}`, '/placeholder-shed.jpg');
+          updateDynamicField(`galleryImage${nextIndex}`, '/placeholder.svg');
           updateDynamicField(`galleryImage${nextIndex}Alt`, 'New gallery image');
         };
 
