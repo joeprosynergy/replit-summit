@@ -42,18 +42,30 @@ import {
 } from '@/data/defaults/galleryDefaults';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
 
-function isVerifiedLocalImage(url: unknown): url is string {
+function isValidGalleryImageUrl(url: unknown): url is string {
   if (typeof url !== 'string') return false;
   const cleaned = sanitizeImageSrc(url, '');
-  if (!cleaned) return false;
-  if (cleaned.includes('res.cloudinary.com') || cleaned === '/placeholder.svg') {
-    return false;
-  }
+  if (!cleaned || cleaned === '/placeholder.svg') return false;
   return (
+    cleaned.startsWith('https://') ||
+    cleaned.startsWith('http://') ||
     cleaned.startsWith('/images/') ||
     cleaned.startsWith('/assets/') ||
     cleaned.startsWith('/uploads/')
   );
+}
+
+function dedupeByUrl(images: GalleryImage[]): GalleryImage[] {
+  const seen = new Set<string>();
+  const unique: GalleryImage[] = [];
+  for (const img of images) {
+    if (!img || !isValidGalleryImageUrl(img.url)) continue;
+    const key = sanitizeImageSrc(img.url, '').trim();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push({ ...img, url: key });
+  }
+  return unique;
 }
 
 export default function GalleryPageClient({
@@ -93,20 +105,18 @@ function GalleryPageInner({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [failedSrcs, setFailedSrcs] = useState<Record<string, true>>({});
 
-  // Resolve images: in visitor view, prefer verified local photos so legacy CMS
-  // Cloudinary URLs or dead links never render broken cards.
+  // Resolve images: allow both verified Cloudinary URLs and local photos,
+  // deduplicated by URL, and hide any image that fails to load.
   const displayImages = useMemo<GalleryImage[]>(() => {
     const raw = Array.isArray(content.images) ? content.images : [];
     if (isEditMode) {
       return raw.length > 0 ? raw : galleryDefaults.images;
     }
-    const localCmsImages = raw.filter(
-      (img) => img && isVerifiedLocalImage(img.url) && !failedSrcs[img.url]
-    );
-    if (localCmsImages.length >= 6) {
-      return localCmsImages;
+    const validCmsImages = dedupeByUrl(raw).filter((img) => !failedSrcs[img.url]);
+    if (validCmsImages.length > 0) {
+      return validCmsImages;
     }
-    return galleryDefaults.images.filter((img) => !failedSrcs[img.url]);
+    return dedupeByUrl(galleryDefaults.images).filter((img) => !failedSrcs[img.url]);
   }, [content.images, isEditMode, failedSrcs]);
 
   // Derive categories so every tab matches actual photos present
