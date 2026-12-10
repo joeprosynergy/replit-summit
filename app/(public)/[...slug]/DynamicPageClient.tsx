@@ -122,11 +122,11 @@ export default function DynamicPageClient({ slug, initialContent }: DynamicPageC
                           )}
                         </div>
                       </div>
-                      <div className="relative">
+                      <div className="relative aspect-[4/3] rounded-lg overflow-hidden shadow-xl bg-muted">
                         <img
                           src={heroImage}
                           alt={heroImageAlt || title}
-                          className="rounded-lg shadow-xl w-full object-cover"
+                          className="w-full h-full object-cover object-center"
                         />
                       </div>
                     </div>
@@ -178,14 +178,16 @@ export default function DynamicPageClient({ slug, initialContent }: DynamicPageC
                       {content.card1Title && (
                         <div className="bg-card rounded-lg overflow-hidden shadow-lg">
                           {content.card1Image && (
-                            <img
-                              src={content.card1Image as string}
-                              alt={
-                                (content.card1ImageAlt as string) ||
-                                (content.card1Title as string)
-                              }
-                              className="w-full h-48 object-cover"
-                            />
+                            <div className="aspect-[4/3] overflow-hidden bg-muted">
+                              <img
+                                src={content.card1Image as string}
+                                alt={
+                                  (content.card1ImageAlt as string) ||
+                                  (content.card1Title as string)
+                                }
+                                className="w-full h-full object-cover object-center"
+                              />
+                            </div>
                           )}
                           <div className="p-6">
                             <h3 className="text-xl font-bold mb-2">
@@ -216,14 +218,16 @@ export default function DynamicPageClient({ slug, initialContent }: DynamicPageC
                       {content.card2Title && (
                         <div className="bg-card rounded-lg overflow-hidden shadow-lg">
                           {content.card2Image && (
-                            <img
-                              src={content.card2Image as string}
-                              alt={
-                                (content.card2ImageAlt as string) ||
-                                (content.card2Title as string)
-                              }
-                              className="w-full h-48 object-cover"
-                            />
+                            <div className="aspect-[4/3] overflow-hidden bg-muted">
+                              <img
+                                src={content.card2Image as string}
+                                alt={
+                                  (content.card2ImageAlt as string) ||
+                                  (content.card2Title as string)
+                                }
+                                className="w-full h-full object-cover object-center"
+                              />
+                            </div>
                           )}
                           <div className="p-6">
                             <h3 className="text-xl font-bold mb-2">

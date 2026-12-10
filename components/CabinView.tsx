@@ -82,11 +82,13 @@ export function CabinView({ content }: CabinViewProps) {
 
                 <div className="grid md:grid-cols-2 gap-8 items-center">
                   <div className="relative">
-                    <img
-                      src={content.featuresImage}
-                      alt={content.featuresImageAlt}
-                      className="rounded-xl shadow-lg w-full"
-                    />
+                    <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-muted">
+                      <img
+                        src={content.featuresImage}
+                        alt={content.featuresImageAlt}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
                     <div className="absolute -bottom-3 -right-3 bg-secondary text-primary-foreground px-4 py-2 rounded-lg font-heading text-sm">
                       {content.featuresBadge}
                     </div>
@@ -171,12 +173,14 @@ export function CabinView({ content }: CabinViewProps) {
                       key={addon.src}
                       className="bg-card rounded-xl overflow-hidden border border-border/50"
                     >
-                      <img
-                        src={addon.src}
-                        alt={addon.alt}
-                        loading="lazy"
-                        className="w-full h-36 object-cover"
-                      />
+                      <div className="aspect-[4/3] overflow-hidden bg-muted">
+                        <img
+                          src={addon.src}
+                          alt={addon.alt}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
                       <div className="p-3">
                         <p className="font-heading text-sm font-bold text-foreground">
                           {addon.label}

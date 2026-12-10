@@ -122,7 +122,7 @@ export default function GalleryPageClient({ initialContent }: { initialContent: 
                               alt={image.title}
                               onImageChange={(url) => updateImage(image.id, 'url', url)}
                               isEditMode={isEditMode}
-                              imageClassName="w-full h-full object-cover"
+                              imageClassName="w-full h-full object-cover object-center"
                             />
                             <button
                               onClick={() => deleteImage(image.id)}
@@ -156,7 +156,7 @@ export default function GalleryPageClient({ initialContent }: { initialContent: 
                               src={image.url}
                               alt={image.title}
                               loading="lazy"
-                              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer"
+                              className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105 cursor-pointer"
                               onClick={() => setSelectedImage(image)}
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

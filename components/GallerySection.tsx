@@ -35,12 +35,12 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
 
       {/* Brochure Interactive Gallery Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-5 items-stretch">
-        <div className="relative aspect-[16/10] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-md">
+        <div className="relative aspect-[4/3] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-md">
           <img
             src={activeImage.src}
             alt={activeImage.alt}
             onError={() => markFailed(activeImage.src)}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/55 to-transparent px-5 py-4">
             <p className="font-heading font-extrabold text-[11px] uppercase tracking-[0.12em] text-[#F07B5B]">
@@ -71,7 +71,7 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
                   alt={image.alt}
                   decoding="async"
                   onError={() => markFailed(image.src)}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-200"
                 />
               </button>
             );
@@ -109,7 +109,7 @@ const GallerySection = ({ images, title }: GallerySectionProps) => {
                 src={image.src}
                 alt={image.alt}
                 loading="lazy"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
               />
             </button>
           ))}

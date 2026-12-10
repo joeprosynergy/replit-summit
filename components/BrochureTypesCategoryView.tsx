@@ -378,7 +378,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                 {validGallery.map((img, i) => (
                                   <div
                                     key={i}
-                                    className="aspect-square rounded-md overflow-hidden border border-rule bg-sky-top relative group"
+                                    className="aspect-[4/3] rounded-md overflow-hidden border border-rule bg-sky-top relative group"
                                   >
                                     {isEditMode ? (
                                       <>
@@ -387,7 +387,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                           alt={`${model.name} gallery ${i + 1}`}
                                           onImageChange={(url) => updateModelGallery(index, i, url)}
                                           isEditMode={isEditMode}
-                                          imageClassName="w-full h-full object-cover hover:scale-105 transition-transform cursor-pointer"
+                                          imageClassName="w-full h-full object-cover object-center hover:scale-105 transition-transform cursor-pointer"
                                         />
                                         <button
                                           onClick={() => deleteModelGalleryImage(index, i)}
@@ -408,7 +408,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                           el.dataset.fallbackApplied = '1';
                                           el.src = mainImgSrc;
                                         }}
-                                        className="w-full h-full object-cover hover:scale-105 transition-transform"
+                                        className="w-full h-full object-cover object-center hover:scale-105 transition-transform"
                                       />
                                     )}
                                   </div>
@@ -416,7 +416,7 @@ export function BrochureTypesCategoryView<T extends TypesCategoryPageContent>({
                                 {isEditMode && validGallery.length < 6 && (
                                   <button
                                     onClick={() => addModelGalleryImage(index)}
-                                    className="aspect-square rounded-md overflow-hidden bg-sky-mid flex items-center justify-center border-2 border-dashed border-navy/30 hover:border-navy transition-colors"
+                                    className="aspect-[4/3] rounded-md overflow-hidden bg-sky-mid flex items-center justify-center border-2 border-dashed border-navy/30 hover:border-navy transition-colors"
                                     title="Add gallery image"
                                   >
                                     <Plus className="w-5 h-5 text-navy/50" />

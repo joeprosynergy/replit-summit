@@ -561,11 +561,11 @@ export default function BlockChartPage() {
                 </div>
                 
                 <div className="p-4">
-                  <div className="aspect-video bg-muted rounded-lg mb-4 overflow-hidden">
+                  <div className="aspect-[4/3] bg-muted/40 rounded-lg mb-4 overflow-hidden">
                     <img 
                       src={cloudinaryImages.proLoftedBarn || cloudinaryImages.loftedBarn1} 
                       alt="Pro Series Lofted Barn" 
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain object-center"
                     />
                   </div>
 
@@ -613,11 +613,11 @@ export default function BlockChartPage() {
                 </div>
                 
                 <div className="p-4">
-                  <div className="aspect-video bg-muted rounded-lg mb-4 overflow-hidden">
+                  <div className="aspect-[4/3] bg-muted/40 rounded-lg mb-4 overflow-hidden">
                     <img 
                       src={cloudinaryImages.proUtility || cloudinaryImages.utilityShed1} 
                       alt="Pro Series A-Frame" 
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain object-center"
                     />
                   </div>
 

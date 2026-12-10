@@ -223,7 +223,7 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                       decoding="async"
                       width={1200}
                       height={900}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                     />
                   </div>
 
@@ -485,12 +485,12 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                     </div>
                   </div>
 
-                  <div className="aspect-[16/9] rounded-[12px] overflow-hidden border-[1.25px] border-navy shadow-sm">
+                  <div className="aspect-[4/3] rounded-[12px] overflow-hidden border-[1.25px] border-navy shadow-sm bg-sky-top">
                     <img
                       src="/images/redesign/guide-metal-shed.jpg"
                       alt="Summit Portable Buildings craftsmanship"
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                     />
                   </div>
                 </div>
@@ -1337,12 +1337,12 @@ export default function HomePageClient({ initialContent }: { initialContent: any
                     </div>
                   </div>
 
-                  <div className="aspect-[16/10] rounded-[8px] overflow-hidden border border-white/20 mt-2">
+                  <div className="aspect-[21/9] rounded-[8px] overflow-hidden border border-white/20 mt-2 bg-navy-dark">
                     <img
                       src="/images/redesign/contact-scenic.jpg"
                       alt="Summit Portable Buildings Farmington MO lot"
                       decoding="async"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center"
                     />
                   </div>
                 </div>

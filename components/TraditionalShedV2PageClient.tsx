@@ -12,7 +12,7 @@ import { ArrowRight, Truck, CreditCard, Shield, Package, Home, Hammer, Heart, Cl
 import ContactForm from '@/components/ContactForm';
 import QuickQuoteForm from '@/components/QuickQuoteForm';
 import { Button } from '@/components/ui/button';
-import { cloudinaryImages, getMobileHeroImage, IMAGES } from '@/lib/cloudinary';
+import { getHeroImage, getMobileHeroImage, IMAGES } from '@/lib/cloudinary';
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
@@ -101,14 +101,14 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
             <picture className="absolute inset-0">
               <source media="(max-width: 768px)" srcSet={getMobileHeroImage((c as any).heroImageId || IMAGES.utilityShed3)} />
               <img
-                src={(c as any).heroImage || cloudinaryImages.utilityShed3}
+                src={(c as any).heroImage || getHeroImage(IMAGES.utilityShed3)}
                 alt={c.heroTagline || "Storage shed"}
                 fetchPriority="high"
                 loading="eager"
                 decoding="async"
                 width={1600}
                 height={900}
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-center"
               />
             </picture>
             <div className="absolute inset-0 bg-black/80" />
@@ -281,7 +281,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
               <div className="grid md:grid-cols-3 gap-8">
                 {c.tiers.map((tier, index) => (
                   <div key={index} className={`bg-card rounded-2xl shadow-lg overflow-hidden flex flex-col ${tier.badge ? 'border-2 border-secondary ring-2 ring-secondary/20 scale-[1.02]' : 'border border-border/50'}`}>
-                    <div className="relative">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-muted/30">
                       <InlineEditableImage
                         src={tier.image}
                         alt={`${tier.name} traditional A-frame shed`}
@@ -291,7 +291,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                           updateField('tiers', updated as unknown as string);
                         }}
                         isEditMode={isEditMode}
-                        imageClassName="w-full h-56 object-contain bg-muted/50 p-2"
+                        imageClassName="w-full h-full object-cover object-center"
                       />
                       {(tier.badge || isEditMode) && (
                         <span className="absolute top-4 right-4 bg-secondary text-secondary-foreground text-xs font-heading font-bold uppercase px-3 py-1 rounded-full">
@@ -583,7 +583,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {c.galleryImages.map((img, index) => (
-                  <div key={index} className="rounded-lg overflow-hidden shadow-md bg-muted/30">
+                  <div key={index} className="aspect-[4/3] rounded-lg overflow-hidden shadow-md bg-muted/30">
                     <InlineEditableImage
                       src={img.src}
                       alt={img.alt}
@@ -593,7 +593,7 @@ export default function TraditionalShedV2PageClient({ slug, defaults }: Traditio
                         updateField('galleryImages', updated as unknown as string);
                       }}
                       isEditMode={isEditMode}
-                      imageClassName="w-full h-48 md:h-64 object-contain p-2 hover:scale-105 transition-transform duration-300"
+                      imageClassName="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                 ))}

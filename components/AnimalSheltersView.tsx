@@ -137,30 +137,34 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
                     </div>
 
                     <div className={`grid grid-cols-2 gap-4 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                      <img
-                        src={sanitizeImageSrc(shelter.image1, '/images/redesign/catalog-animal-shelter.jpg')}
-                        alt={shelter.image1Alt}
-                        decoding="async"
-                        onError={(e) => {
-                          const el = e.currentTarget;
-                          if (el.dataset.fallbackApplied) return;
-                          el.dataset.fallbackApplied = '1';
-                          el.src = '/images/redesign/catalog-animal-shelter.jpg';
-                        }}
-                        className="rounded-xl shadow-lg w-full aspect-square object-cover"
-                      />
-                      <img
-                        src={sanitizeImageSrc(shelter.image2, '/images/redesign/catalog-animal-shelter.jpg')}
-                        alt={shelter.image2Alt}
-                        decoding="async"
-                        onError={(e) => {
-                          const el = e.currentTarget;
-                          if (el.dataset.fallbackApplied) return;
-                          el.dataset.fallbackApplied = '1';
-                          el.src = '/images/redesign/catalog-animal-shelter.jpg';
-                        }}
-                        className="rounded-xl shadow-lg w-full aspect-square object-cover"
-                      />
+                      <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-muted">
+                        <img
+                          src={sanitizeImageSrc(shelter.image1, '/images/redesign/catalog-animal-shelter.jpg')}
+                          alt={shelter.image1Alt}
+                          decoding="async"
+                          onError={(e) => {
+                            const el = e.currentTarget;
+                            if (el.dataset.fallbackApplied) return;
+                            el.dataset.fallbackApplied = '1';
+                            el.src = '/images/redesign/catalog-animal-shelter.jpg';
+                          }}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+                      <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-muted">
+                        <img
+                          src={sanitizeImageSrc(shelter.image2, '/images/redesign/catalog-animal-shelter.jpg')}
+                          alt={shelter.image2Alt}
+                          decoding="async"
+                          onError={(e) => {
+                            const el = e.currentTarget;
+                            if (el.dataset.fallbackApplied) return;
+                            el.dataset.fallbackApplied = '1';
+                            el.src = '/images/redesign/catalog-animal-shelter.jpg';
+                          }}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>

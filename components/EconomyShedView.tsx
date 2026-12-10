@@ -118,11 +118,11 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
                 <div className="grid md:grid-cols-2 gap-8">
                   {/* Economy Shed Card */}
                   <div className="bg-card rounded-xl overflow-hidden border border-border shadow-lg">
-                    <div className="relative">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                       <img
                         src={content.card1Image}
                         alt={content.card1ImageAlt}
-                        className="w-full aspect-video object-cover"
+                        className="w-full h-full object-cover object-center"
                       />
                     </div>
                     <div className="p-6">
@@ -145,11 +145,11 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
 
                   {/* Lofted Economy Shed Card */}
                   <div className="bg-card rounded-xl overflow-hidden border border-border shadow-lg">
-                    <div className="relative">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                       <img
                         src={content.card2Image}
                         alt={content.card2ImageAlt}
-                        className="w-full aspect-video object-cover"
+                        className="w-full h-full object-cover object-center"
                       />
                     </div>
                     <div className="p-6">

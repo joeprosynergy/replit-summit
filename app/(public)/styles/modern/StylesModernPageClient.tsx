@@ -97,13 +97,13 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
                       >
                         {isEditMode ? (
                           <>
-                            <div className={isSingle ? "aspect-[4/3] md:aspect-auto overflow-hidden bg-sky-top" : "aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule"}>
+                            <div className={isSingle ? "aspect-[4/3] overflow-hidden bg-sky-top" : "aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule"}>
                               <InlineEditableImage
                                 src={imgSrc}
                                 alt={`${option.name} modern storage shed - Summit Portable Buildings`}
                                 onImageChange={(url) => updateOption(option.id, 'image', url)}
                                 isEditMode={isEditMode}
-                                imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                                imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover object-center"
                               />
                             </div>
                             <div className="p-7 flex flex-col justify-center">
@@ -152,12 +152,12 @@ export default function StylesModernPageClient({ initialContent }: { initialCont
                               href={withStylesFromParam(option.link)}
                               target={option.openInNewTab ? '_blank' : undefined}
                               rel={option.openInNewTab ? 'noopener noreferrer' : undefined}
-                              className={isSingle ? "aspect-[4/3] md:aspect-auto overflow-hidden bg-sky-top block" : "aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule block"}
+                              className={isSingle ? "aspect-[4/3] overflow-hidden bg-sky-top block" : "aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule block"}
                             >
                               <img
                                 src={imgSrc}
                                 alt={`${option.name} modern storage shed - Summit Portable Buildings`}
-                                className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                                className="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover object-center"
                               />
                             </Link>
                             <div className="p-7 flex flex-col justify-center">

@@ -10,7 +10,7 @@ import Link from "next/link";
 import { ArrowRight, Truck, CreditCard, Shield, Package, Home, Hammer, Heart, Monitor, Car, TrendingUp, Lock, Clock, Phone, MapPin, Check, Frown, ThumbsDown, Star } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 import { Button } from '@/components/ui/button';
-import { cloudinaryImages, getMobileHeroImage, IMAGES } from '@/lib/cloudinary';
+import { getHeroImage, getMobileHeroImage, IMAGES } from '@/lib/cloudinary';
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
@@ -41,10 +41,10 @@ export default function TraditionalShedPageClient({ slug, defaults }: Traditiona
         <div className="min-h-screen">
           <div>
             {/* HERO SECTION */}
-            <section className="relative min-h-screen flex items-center overflow-hidden">
+            <section className="relative min-h-[540px] lg:min-h-[85vh] flex items-center overflow-hidden">
               <picture className="absolute inset-0">
                 <source media="(max-width: 768px)" srcSet={getMobileHeroImage(IMAGES.utilityShed3)} />
-                <img src={cloudinaryImages.utilityShed3} alt="Traditional A-Frame storage shed" fetchPriority="high" loading="eager" decoding="async" width={1600} height={900} className="w-full h-full object-cover object-top" />
+                <img src={getHeroImage(IMAGES.utilityShed3)} alt="Traditional A-Frame storage shed" fetchPriority="high" loading="eager" decoding="async" width={1600} height={900} className="w-full h-full object-cover object-center" />
               </picture>
               <div className="absolute inset-0 bg-black/85" />
               <div className="relative z-10 container-custom py-32 lg:py-40">
@@ -138,13 +138,13 @@ export default function TraditionalShedPageClient({ slug, defaults }: Traditiona
                 <div className="grid md:grid-cols-3 gap-8">
                   {c.tiers.map((tier, index) => (
                     <div key={index} className="bg-card rounded-2xl shadow-lg border border-border/50 overflow-hidden flex flex-col">
-                      <div className="relative">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-muted/30">
                         <InlineEditableImage
                           src={tier.image}
                           alt={`${tier.name} traditional A-frame shed`}
                           onImageChange={(url) => { const updated = [...c.tiers]; updated[index] = { ...updated[index], image: url }; updateField('tiers', updated as unknown as string); }}
                           isEditMode={isEditMode}
-                          imageClassName="w-full h-56 object-contain bg-muted/50 p-2"
+                          imageClassName="w-full h-full object-cover object-center"
                         />
                         {(tier.badge || isEditMode) && (
                           <span className="absolute top-4 right-4 bg-secondary text-secondary-foreground text-xs font-heading font-bold uppercase px-3 py-1 rounded-full">
@@ -193,13 +193,13 @@ export default function TraditionalShedPageClient({ slug, defaults }: Traditiona
                     </ul>
                     <InlineEditable value={c.featuresNote} fieldName="featuresNote" onChange={(v) => updateField('featuresNote', v)} isEditMode={isEditMode} className="text-sm text-muted-foreground italic" as="p" />
                   </div>
-                  <div className="relative">
+                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl bg-muted/30">
                     <InlineEditableImage
                       src={c.featuresImage}
                       alt={c.featuresImageAlt}
                       onImageChange={(url) => updateField('featuresImage', url)}
                       isEditMode={isEditMode}
-                      imageClassName="rounded-2xl shadow-xl w-full object-contain bg-muted/30 p-2"
+                      imageClassName="w-full h-full object-cover object-center"
                     />
                   </div>
                 </div>
@@ -215,13 +215,13 @@ export default function TraditionalShedPageClient({ slug, defaults }: Traditiona
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                   {c.galleryImages.map((img, index) => (
-                    <div key={index} className="rounded-lg overflow-hidden shadow-md bg-muted/30">
+                    <div key={index} className="aspect-[4/3] rounded-lg overflow-hidden shadow-md bg-muted/30">
                       <InlineEditableImage
                         src={img.src}
                         alt={img.alt}
                         onImageChange={(url) => { const updated = [...c.galleryImages]; updated[index] = { ...updated[index], src: url }; updateField('galleryImages', updated as unknown as string); }}
                         isEditMode={isEditMode}
-                        imageClassName="w-full h-48 md:h-64 object-contain p-2 hover:scale-105 transition-transform duration-300"
+                        imageClassName="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                   ))}

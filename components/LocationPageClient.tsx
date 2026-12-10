@@ -11,6 +11,7 @@ import { ArrowRight, Truck, CreditCard, Shield, Package, Home, Hammer, Heart, Mo
 import ContactForm from '@/components/ContactForm';
 import { Button } from '@/components/ui/button';
 import { cloudinaryImages, getMobileHeroImage, IMAGES } from '@/lib/cloudinary';
+import { getCatalogTileImage } from '@/lib/catalogImages';
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
@@ -58,10 +59,10 @@ export default function LocationPageClient({ slug, defaults }: LocationPageClien
           <div className="min-h-screen">
             <div>
               {/* HERO SECTION */}
-              <section className="relative min-h-screen flex items-center overflow-hidden">
+              <section className="relative min-h-[540px] lg:min-h-[85vh] flex items-center overflow-hidden">
                 <picture className="absolute inset-0">
                   <source media="(max-width: 768px)" srcSet={getMobileHeroImage(IMAGES.heroShed)} />
-                  <img src={cloudinaryImages.heroShed} alt="Summit Portable Buildings storage shed" fetchPriority="high" loading="eager" decoding="async" width={1600} height={900} className="w-full h-full object-cover" />
+                  <img src={cloudinaryImages.heroShed} alt="Summit Portable Buildings storage shed" fetchPriority="high" loading="eager" decoding="async" width={1600} height={900} className="w-full h-full object-cover object-center" />
                 </picture>
                 <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/80 to-black/60" />
                 <div className="relative z-10 container-custom py-32 lg:py-40">
@@ -548,9 +549,9 @@ export default function LocationPageClient({ slug, defaults }: LocationPageClien
                               aria-hidden={isEditMode}
                               onClick={isEditMode ? (e) => e.preventDefault() : undefined}
                             >
-                              <div className="aspect-square mb-4 overflow-hidden rounded-lg shadow-sm bg-muted">
+                              <div className="aspect-[4/3] mb-4 overflow-hidden rounded-lg shadow-sm bg-muted">
                                 <InlineEditableImage
-                                  src={style.image}
+                                  src={getCatalogTileImage({ link: style.link, name: style.name }, style.image)}
                                   alt={`${style.name} storage building style - Summit Portable Buildings`}
                                   onImageChange={(url) => {
                                     const updated = [...c.productsStyles];
@@ -558,7 +559,7 @@ export default function LocationPageClient({ slug, defaults }: LocationPageClien
                                     updateField('productsStyles', updated as unknown as string);
                                   }}
                                   isEditMode={isEditMode}
-                                  imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover"
+                                  imageClassName="w-full h-full transition-transform duration-300 group-hover:scale-105 object-cover object-center"
                                 />
                               </div>
                             </Link>

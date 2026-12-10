@@ -168,11 +168,11 @@ export function ProductPageView({ content, config }: ProductPageViewProps) {
 
                   <div className="grid md:grid-cols-2 gap-8 items-start">
                     <div className="relative">
-                      <div className="rounded-[12px] overflow-hidden border-[1.25px] border-navy shadow-md bg-white">
+                      <div className="aspect-[4/3] rounded-[12px] overflow-hidden border-[1.25px] border-navy shadow-md bg-sky-top">
                         <img
                           src={content.featureImage}
                           alt={content.featureImageAlt}
-                          className="w-full object-cover"
+                          className="w-full h-full object-cover object-center"
                         />
                       </div>
                       {content.featureBadge && (
@@ -328,12 +328,12 @@ export function ProductPageView({ content, config }: ProductPageViewProps) {
                         key={addon.src}
                         className="bg-white rounded-[10px] overflow-hidden border-[1.25px] border-navy shadow-sm"
                       >
-                        <div className="aspect-[4/3] overflow-hidden">
+                        <div className="aspect-[4/3] overflow-hidden bg-sky-top">
                           <img
                             src={addon.src}
                             alt={addon.alt}
                             loading="lazy"
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover object-center"
                           />
                         </div>
                         <div className="p-3.5 border-t border-rule">

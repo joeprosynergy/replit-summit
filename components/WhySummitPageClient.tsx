@@ -9,7 +9,7 @@
 import React from 'react';
 import { ArrowRight, Phone, MapPin, Clock, Check, Star, Truck, CreditCard, Shield, Hammer, Layers, Ruler, Users, Layout, Calendar, Percent, DollarSign, ChevronRight, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cloudinaryImages, getMobileHeroImage, IMAGES } from '@/lib/cloudinary';
+import { getHeroImage, getMobileHeroImage, IMAGES } from '@/lib/cloudinary';
 import { InlineEditable } from '@/components/admin/InlineEditable';
 import InlineEditableImage from '@/components/admin/InlineEditableImage';
 import InlineEditableButton from '@/components/admin/InlineEditableButton';
@@ -39,18 +39,18 @@ export default function WhySummitPageClient({ slug, defaults }: WhySummitPageCli
         <div className="min-h-screen">
 
           {/* ===== HERO ===== */}
-          <section className="relative flex items-center justify-center overflow-hidden min-h-[70vh] lg:min-h-[80vh]">
+          <section className="relative flex items-center justify-center overflow-hidden min-h-[520px] lg:min-h-[75vh]">
             <picture className="absolute inset-0">
               <source media="(max-width: 768px)" srcSet={getMobileHeroImage(IMAGES.loftedBarn1)} />
               <img
-                src={cloudinaryImages.loftedBarn1}
+                src={getHeroImage(IMAGES.loftedBarn1)}
                 alt="Summit portable building on a customer's property"
                 fetchPriority="high"
                 loading="eager"
                 decoding="async"
                 width={1600}
                 height={900}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
             </picture>
             <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/75 to-black/85" />

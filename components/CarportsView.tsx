@@ -31,11 +31,13 @@ function ProductSection({ product, reversed = false }: { product: CarportProduct
 
           <div className={`grid md:grid-cols-2 gap-8 items-center ${reversed ? 'md:flex-row-reverse' : ''}`}>
             <div className={`relative ${reversed ? 'md:order-2' : ''}`}>
-              <img
-                src={product.image}
-                alt={product.imageAlt}
-                className="rounded-xl shadow-lg w-full"
-              />
+              <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-muted">
+                <img
+                  src={product.image}
+                  alt={product.imageAlt}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
               <div className="absolute -bottom-3 -right-3 bg-secondary text-primary-foreground px-4 py-2 rounded-lg font-heading text-sm">
                 {product.badge}
               </div>
@@ -158,11 +160,13 @@ export function CarportsView({ content }: CarportsViewProps) {
                   </div>
 
                   <div className="relative">
-                    <img
-                      src={content.rvProduct.image}
-                      alt={content.rvProduct.imageAlt}
-                      className="rounded-xl shadow-lg w-full"
-                    />
+                    <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-muted">
+                      <img
+                        src={content.rvProduct.image}
+                        alt={content.rvProduct.imageAlt}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </div>
                     <div className="absolute -bottom-3 -left-3 bg-secondary text-primary-foreground px-4 py-2 rounded-lg font-heading text-sm">
                       {content.rvProduct.badge}
                     </div>

@@ -348,7 +348,7 @@ const ProductHero = ({
                 <img
                   src={sanitizeImageSrc(image, '/images/redesign/utility-hero.jpg')}
                   alt={imageAlt}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
 
