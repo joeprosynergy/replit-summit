@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2, Calendar, DollarSign, Home, FileText, CreditCard, Key, Truck, ShieldCheck, Percent, Building } from "lucide-react";
 import { financingDefaults, type FinancingContent } from "@/data/defaults/financingDefaults";
-import MountainBand from "@/components/MountainBand";
 
 interface FinancingViewProps {
   content: FinancingContent;
@@ -38,7 +37,7 @@ export const FinancingView = ({ content, mode = "full" }: FinancingViewProps) =>
     <>
       <main>
       {/* Hero Section */}
-      <section className="hero-daylight py-7 md:py-10 relative overflow-hidden">
+      <section className="hero-daylight py-7 md:py-10 border-b border-rule relative overflow-hidden">
         <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <span className="inline-block bg-rust text-white font-heading font-extrabold uppercase tracking-[0.1em] px-4 py-1.5 rounded-full text-xs mb-3">
@@ -75,7 +74,6 @@ export const FinancingView = ({ content, mode = "full" }: FinancingViewProps) =>
           </div>
         </div>
       </section>
-      <MountainBand />
 
       {/* Existing-customer RTO payment helper (data-no-dni keeps payment lookups on main IVR) */}
       <section className="bg-muted/70 border-b border-border py-3.5" data-no-dni>

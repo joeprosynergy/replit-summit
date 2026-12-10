@@ -34,7 +34,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
-import MountainBand, { MountainSilhouetteSVG } from '@/components/MountainBand';
+import { MountainSilhouetteSVG } from '@/components/MountainBand';
 import { Button } from '@/components/ui/button';
 import { useEditableTestimonials } from '@/hooks/useEditableTestimonials';
 import { InlineEditable } from '@/components/admin/InlineEditable';
@@ -254,11 +254,8 @@ export default function HomePageClient({ initialContent }: { initialContent: any
             </div>
           </section>
 
-          {/* SIGNATURE MOUNTAIN BAND */}
-          <MountainBand />
-
           {/* 2. STAKES SECTION (Navy Band — "We Understand") */}
-          <section className="section-padding section-navy">
+          <section className="section-padding section-navy border-t-[3px] border-t-rust">
             <div className="container-custom">
               <div className="text-center max-w-3xl mx-auto mb-14">
                 <InlineEditable

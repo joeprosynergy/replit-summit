@@ -18,7 +18,6 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { AboutUsContent } from '@/data/defaults/aboutUsDefaults';
-import MountainBand from '@/components/MountainBand';
 import {
   BROCHURE_MATERIAL_SWATCHES,
   BROCHURE_PRO_CUTAWAY,
@@ -37,7 +36,7 @@ export function AboutUsView({ content }: AboutUsViewProps) {
       <div className="min-h-screen">
         <main>
           {/* Hero Section */}
-          <section className="hero-daylight py-7 lg:py-10">
+          <section className="hero-daylight py-7 lg:py-10 border-b border-rule">
             <div className="container-custom">
               <div className="max-w-3xl">
                 <div className="flex items-center gap-3 mb-2">
@@ -52,7 +51,6 @@ export function AboutUsView({ content }: AboutUsViewProps) {
               </div>
             </div>
           </section>
-          <MountainBand />
 
           {/* Mission Statement */}
           <section className="section-padding bg-background">
