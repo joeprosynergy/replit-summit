@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/accordion';
 import GallerySection from '@/components/GallerySection';
 import ProductHero from '@/components/ProductHero';
+import { MountainSilhouetteSVG } from '@/components/MountainBand';
 import { useBackPath } from '@/hooks/useBackPath';
 
 // Admin imports
@@ -40,9 +41,7 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
       defaultContent={initialContent}
     >
       {({ content, isEditMode, updateField }) => (
-        <>
-          <div className="min-h-screen">
-            <main>
+          <div className="bg-white">
               {/* Hero Section */}
               <div className="relative">
                 <ProductHero
@@ -55,21 +54,21 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                   isEditMode={isEditMode}
                   onUpdateField={(field, value) => updateField(field as keyof CarportsContent, value as string)}
                   extraContent={
-                    <div className="flex flex-wrap gap-4 mb-8">
-                      <div className="flex items-center gap-2 text-primary-foreground/80">
-                        <Shield className="w-5 h-5 text-secondary" />
+                    <div className="flex flex-wrap gap-3 mb-7">
+                      <div className="hero-badge-pill">
+                        <Shield className="w-4 h-4 text-rust" />
                         <span>Hurricane Rated</span>
                       </div>
-                      <div className="flex items-center gap-2 text-primary-foreground/80">
-                        <Sun className="w-5 h-5 text-secondary" />
+                      <div className="hero-badge-pill">
+                        <Sun className="w-4 h-4 text-rust" />
                         <span>UV Protection</span>
                       </div>
-                      <div className="flex items-center gap-2 text-primary-foreground/80">
-                        <Cloud className="w-5 h-5 text-secondary" />
+                      <div className="hero-badge-pill">
+                        <Cloud className="w-4 h-4 text-rust" />
                         <span>Weather Resistant</span>
                       </div>
-                      <div className="flex items-center gap-2 text-primary-foreground/80">
-                        <Wind className="w-5 h-5 text-secondary" />
+                      <div className="hero-badge-pill">
+                        <Wind className="w-4 h-4 text-rust" />
                         <span>Wind Certified</span>
                       </div>
                     </div>
@@ -138,8 +137,13 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
 
               {/* Gallery Section */}
               {content.galleryImages.length > 0 && (
-                <section className="section-padding bg-background">
+                <section className="section-padding section-paper border-b border-rule">
                   <div className="container-custom">
+                    <div className="flanked-heading mb-9">
+                      <span className="font-heading font-black text-lg sm:text-xl uppercase tracking-[0.06em] text-navy">
+                        Photo Gallery
+                      </span>
+                    </div>
                     {isEditMode ? (
                       <>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
@@ -205,71 +209,79 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
               )}
 
               {/* Carport Product Section */}
-              <section className="section-padding bg-muted/30">
+              <section className="section-padding bg-white">
                 <div className="container-custom">
-                  <div className="max-w-4xl mx-auto">
-                    <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4 text-center">
-                      <InlineEditable
-                        value={content.carportProduct.heading}
-                        fieldName="carportProduct.heading"
-                        onChange={(val) => {
-                          const updated = { ...content.carportProduct, heading: val };
-                          updateField('carportProduct', updated as unknown as string);
-                        }}
-                        isEditMode={isEditMode}
-                        as="span"
-                      />
-                      {' '}
-                      <span className="text-secondary">
+                  <div className="max-w-5xl mx-auto">
+                    <div className="text-center mb-10">
+                      <p className="eyebrow mb-2">Steel Carport Line</p>
+                      <h2 className="display-title text-3xl md:text-4xl">
                         <InlineEditable
-                          value={content.carportProduct.highlight}
-                          fieldName="carportProduct.highlight"
+                          value={content.carportProduct.heading}
+                          fieldName="carportProduct.heading"
                           onChange={(val) => {
-                            const updated = { ...content.carportProduct, highlight: val };
+                            const updated = { ...content.carportProduct, heading: val };
                             updateField('carportProduct', updated as unknown as string);
                           }}
                           isEditMode={isEditMode}
                           as="span"
                         />
-                      </span>
-                    </h2>
-                    <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                      <InlineEditable
-                        value={content.carportProduct.description}
-                        fieldName="carportProduct.description"
-                        type="textarea"
-                        onChange={(val) => {
-                          const updated = { ...content.carportProduct, description: val };
-                          updateField('carportProduct', updated as unknown as string);
-                        }}
-                        isEditMode={isEditMode}
-                        as="span"
-                      />
-                    </p>
-
-                    <div className="grid md:grid-cols-2 gap-8 items-center">
-                      <div className="relative">
-                        <InlineEditableImage
-                          src={content.carportProduct.image}
-                          alt={content.carportProduct.imageAlt}
-                          onImageChange={(url) => {
-                            const updated = { ...content.carportProduct, image: url };
-                            updateField('carportProduct', updated as unknown as string);
-                          }}
-                          isEditMode={isEditMode}
-                          className="rounded-xl shadow-lg w-full"
-                        />
-                        <div className="absolute -bottom-3 -right-3 bg-secondary text-primary-foreground px-4 py-2 rounded-lg font-heading text-sm">
+                        {' '}
+                        <span className="text-rust">
                           <InlineEditable
-                            value={content.carportProduct.badge}
-                            fieldName="carportProduct.badge"
+                            value={content.carportProduct.highlight}
+                            fieldName="carportProduct.highlight"
                             onChange={(val) => {
-                              const updated = { ...content.carportProduct, badge: val };
+                              const updated = { ...content.carportProduct, highlight: val };
                               updateField('carportProduct', updated as unknown as string);
                             }}
                             isEditMode={isEditMode}
                             as="span"
                           />
+                        </span>
+                      </h2>
+                      <div className="rust-rule-centered" />
+                      <p className="text-ink-muted max-w-2xl mx-auto">
+                        <InlineEditable
+                          value={content.carportProduct.description}
+                          fieldName="carportProduct.description"
+                          type="textarea"
+                          onChange={(val) => {
+                            const updated = { ...content.carportProduct, description: val };
+                            updateField('carportProduct', updated as unknown as string);
+                          }}
+                          isEditMode={isEditMode}
+                          as="span"
+                        />
+                      </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-8 items-start">
+                      <div className="relative">
+                        <div className="aspect-[4/3] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-md">
+                          <InlineEditableImage
+                            src={content.carportProduct.image}
+                            alt={content.carportProduct.imageAlt}
+                            onImageChange={(url) => {
+                              const updated = { ...content.carportProduct, image: url };
+                              updateField('carportProduct', updated as unknown as string);
+                            }}
+                            isEditMode={isEditMode}
+                            className="w-full h-full object-contain object-center"
+                          />
+                        </div>
+                        <div className="brochure-stamp absolute -bottom-3 -right-2">
+                          <span className="font-heading font-extrabold uppercase text-xs tracking-[0.06em] text-navy">
+                            <InlineEditable
+                              value={content.carportProduct.badge}
+                              fieldName="carportProduct.badge"
+                              onChange={(val) => {
+                                const updated = { ...content.carportProduct, badge: val };
+                                updateField('carportProduct', updated as unknown as string);
+                              }}
+                              isEditMode={isEditMode}
+                              as="span"
+                            />
+                          </span>
                         </div>
                         {isEditMode && (
                           <div className="mt-4">
@@ -282,20 +294,22 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                               }}
                               isEditMode={isEditMode}
                               as="span"
-                              className="text-xs text-muted-foreground"
+                              className="text-xs text-ink-muted"
                             />
                           </div>
                         )}
                       </div>
 
-                      <div className="bg-card rounded-xl p-8 border border-border shadow-lg">
-                        <h3 className="font-heading text-2xl font-bold text-foreground mb-6">
+                      <div className="bg-white rounded-[12px] p-7 sm:p-8 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                        <h3 className="font-heading font-black uppercase tracking-[0.03em] text-xl text-navy mb-5 pb-3 border-b border-rule">
                           {content.carportProduct.highlight} Features
                         </h3>
                         <div className="space-y-3">
                           {content.carportProduct.features.map((feature, index) => (
-                            <div key={index} className="flex items-center gap-3 text-foreground">
-                              <Check className="w-5 h-5 text-secondary flex-shrink-0" />
+                            <div key={index} className="flex items-start gap-3 text-ink text-[15px]">
+                              <span className="w-5 h-5 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0 mt-0.5">
+                                <Check className="w-3.5 h-3.5" />
+                              </span>
                               <span>
                                 <InlineEditable
                                   value={feature}
@@ -320,57 +334,63 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
               </section>
 
               {/* RV Cover Product Section */}
-              <section className="section-padding bg-background">
+              <section className="section-padding section-paper border-y border-rule">
                 <div className="container-custom">
-                  <div className="max-w-4xl mx-auto">
-                    <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4 text-center">
-                      <InlineEditable
-                        value={content.rvProduct.heading}
-                        fieldName="rvProduct.heading"
-                        onChange={(val) => {
-                          const updated = { ...content.rvProduct, heading: val };
-                          updateField('rvProduct', updated as unknown as string);
-                        }}
-                        isEditMode={isEditMode}
-                        as="span"
-                      />
-                      {' '}
-                      <span className="text-secondary">
+                  <div className="max-w-5xl mx-auto">
+                    <div className="text-center mb-10">
+                      <p className="eyebrow mb-2">Tall-Clearance Protection</p>
+                      <h2 className="display-title text-3xl md:text-4xl">
                         <InlineEditable
-                          value={content.rvProduct.highlight}
-                          fieldName="rvProduct.highlight"
+                          value={content.rvProduct.heading}
+                          fieldName="rvProduct.heading"
                           onChange={(val) => {
-                            const updated = { ...content.rvProduct, highlight: val };
+                            const updated = { ...content.rvProduct, heading: val };
                             updateField('rvProduct', updated as unknown as string);
                           }}
                           isEditMode={isEditMode}
                           as="span"
                         />
-                      </span>
-                    </h2>
-                    <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                      <InlineEditable
-                        value={content.rvProduct.description}
-                        fieldName="rvProduct.description"
-                        type="textarea"
-                        onChange={(val) => {
-                          const updated = { ...content.rvProduct, description: val };
-                          updateField('rvProduct', updated as unknown as string);
-                        }}
-                        isEditMode={isEditMode}
-                        as="span"
-                      />
-                    </p>
+                        {' '}
+                        <span className="text-rust">
+                          <InlineEditable
+                            value={content.rvProduct.highlight}
+                            fieldName="rvProduct.highlight"
+                            onChange={(val) => {
+                              const updated = { ...content.rvProduct, highlight: val };
+                              updateField('rvProduct', updated as unknown as string);
+                            }}
+                            isEditMode={isEditMode}
+                            as="span"
+                          />
+                        </span>
+                      </h2>
+                      <div className="rust-rule-centered" />
+                      <p className="text-ink-muted max-w-2xl mx-auto">
+                        <InlineEditable
+                          value={content.rvProduct.description}
+                          fieldName="rvProduct.description"
+                          type="textarea"
+                          onChange={(val) => {
+                            const updated = { ...content.rvProduct, description: val };
+                            updateField('rvProduct', updated as unknown as string);
+                          }}
+                          isEditMode={isEditMode}
+                          as="span"
+                        />
+                      </p>
+                    </div>
 
-                    <div className="grid md:grid-cols-2 gap-8 items-center">
-                      <div className="bg-card rounded-xl p-8 border border-border shadow-lg">
-                        <h3 className="font-heading text-2xl font-bold text-foreground mb-6">
+                    <div className="grid md:grid-cols-2 gap-8 items-start">
+                      <div className="bg-white rounded-[12px] p-7 sm:p-8 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                        <h3 className="font-heading font-black uppercase tracking-[0.03em] text-xl text-navy mb-5 pb-3 border-b border-rule">
                           RV Cover Features
                         </h3>
                         <div className="space-y-3">
                           {content.rvProduct.features.map((feature, index) => (
-                            <div key={index} className="flex items-center gap-3 text-foreground">
-                              <Check className="w-5 h-5 text-secondary flex-shrink-0" />
+                            <div key={index} className="flex items-start gap-3 text-ink text-[15px]">
+                              <span className="w-5 h-5 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0 mt-0.5">
+                                <Check className="w-3.5 h-3.5" />
+                              </span>
                               <span>
                                 <InlineEditable
                                   value={feature}
@@ -391,27 +411,31 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                       </div>
 
                       <div className="relative">
-                        <InlineEditableImage
-                          src={content.rvProduct.image}
-                          alt={content.rvProduct.imageAlt}
-                          onImageChange={(url) => {
-                            const updated = { ...content.rvProduct, image: url };
-                            updateField('rvProduct', updated as unknown as string);
-                          }}
-                          isEditMode={isEditMode}
-                          className="rounded-xl shadow-lg w-full"
-                        />
-                        <div className="absolute -bottom-3 -left-3 bg-secondary text-primary-foreground px-4 py-2 rounded-lg font-heading text-sm">
-                          <InlineEditable
-                            value={content.rvProduct.badge}
-                            fieldName="rvProduct.badge"
-                            onChange={(val) => {
-                              const updated = { ...content.rvProduct, badge: val };
+                        <div className="aspect-[4/3] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-md">
+                          <InlineEditableImage
+                            src={content.rvProduct.image}
+                            alt={content.rvProduct.imageAlt}
+                            onImageChange={(url) => {
+                              const updated = { ...content.rvProduct, image: url };
                               updateField('rvProduct', updated as unknown as string);
                             }}
                             isEditMode={isEditMode}
-                            as="span"
+                            className="w-full h-full object-contain object-center"
                           />
+                        </div>
+                        <div className="brochure-stamp absolute -bottom-3 -left-2">
+                          <span className="font-heading font-extrabold uppercase text-xs tracking-[0.06em] text-navy">
+                            <InlineEditable
+                              value={content.rvProduct.badge}
+                              fieldName="rvProduct.badge"
+                              onChange={(val) => {
+                                const updated = { ...content.rvProduct, badge: val };
+                                updateField('rvProduct', updated as unknown as string);
+                              }}
+                              isEditMode={isEditMode}
+                              as="span"
+                            />
+                          </span>
                         </div>
                         {isEditMode && (
                           <div className="mt-4">
@@ -424,7 +448,7 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                               }}
                               isEditMode={isEditMode}
                               as="span"
-                              className="text-xs text-muted-foreground"
+                              className="text-xs text-ink-muted"
                             />
                           </div>
                         )}
@@ -445,11 +469,10 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                           href={content.designButtonLink || 'https://custom3dbuilder.legacybuildings.us/?dealer=SummitPortableBuildings'}
                           target={content.designButtonOpenInNewTab ? '_blank' : undefined}
                           rel={content.designButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                          className="btn-brochure-rust px-8 py-4"
                         >
-                          <Button variant="hero" size="xl">
-                            {content.rvDesignButtonText || 'Design Your RV Cover in 3D'}
-                            <ArrowRight className="w-5 h-5" />
-                          </Button>
+                          {content.rvDesignButtonText || 'Design Your RV Cover in 3D'}
+                          <ArrowRight className="w-4 h-4" />
                         </a>
                       </InlineEditableButton>
                     </div>
@@ -458,26 +481,32 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
               </section>
 
               {/* Uses Section */}
-              <section className="section-padding bg-muted/30">
+              <section className="section-padding bg-white">
                 <div className="container-custom">
-                  <div className="max-w-4xl mx-auto">
-                    <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-6 text-center">
-                      <InlineEditable
-                        value={content.usesHeading}
-                        fieldName="usesHeading"
-                        onChange={(val) => updateField('usesHeading', val)}
-                        isEditMode={isEditMode}
-                        as="span"
-                      />
-                    </h2>
-                    <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+                  <div className="max-w-5xl mx-auto">
+                    <div className="text-center mb-10">
+                      <p className="eyebrow mb-2">Built For Your Needs</p>
+                      <h2 className="display-title text-2xl md:text-3xl">
+                        <InlineEditable
+                          value={content.usesHeading}
+                          fieldName="usesHeading"
+                          onChange={(val) => updateField('usesHeading', val)}
+                          isEditMode={isEditMode}
+                          as="span"
+                        />
+                      </h2>
+                      <div className="rust-rule-centered" />
+                    </div>
+                    <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                       {content.uses.map((use, index) => (
                         <div
                           key={index}
-                          className="flex items-center gap-3 bg-card p-4 rounded-lg border border-border/50"
+                          className="flex items-center gap-3 bg-white p-4 rounded-[10px] border border-rule shadow-sm"
                         >
-                          <Check className="w-5 h-5 text-secondary flex-shrink-0" />
-                          <span className="text-foreground font-medium">
+                          <span className="w-7 h-7 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0">
+                            <Check className="w-4 h-4" />
+                          </span>
+                          <span className="text-navy font-semibold text-sm">
                             <InlineEditable
                               value={use}
                               fieldName={`use${index}`}
@@ -499,26 +528,30 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
 
               {/* Color Options Section */}
               {content.sidingCategories.length > 0 && (
-                <section className="section-padding bg-background">
+                <section className="section-padding section-sky border-y border-rule">
                   <div className="container-custom">
-                    <div className="flex items-center justify-between mb-8">
-                      <h2 className="font-heading text-3xl md:text-4xl font-bold text-secondary">
-                        <InlineEditable
-                          value={content.colorHeading}
-                          fieldName="colorHeading"
-                          onChange={(val) => updateField('colorHeading', val)}
-                          isEditMode={isEditMode}
-                          as="span"
-                        />
-                      </h2>
+                    <div className="flex items-start justify-between gap-4 mb-8">
+                      <div>
+                        <p className="eyebrow mb-2">Finish &amp; Color Palette</p>
+                        <h2 className="display-title text-3xl md:text-4xl">
+                          <InlineEditable
+                            value={content.colorHeading}
+                            fieldName="colorHeading"
+                            onChange={(val) => updateField('colorHeading', val)}
+                            isEditMode={isEditMode}
+                            as="span"
+                          />
+                        </h2>
+                        <div className="rust-rule mb-0" />
+                      </div>
                       {isEditMode && (
-                        <span className="text-xs text-muted-foreground bg-muted px-3 py-1 rounded-full">
+                        <span className="text-xs text-ink-muted bg-white border border-rule px-3 py-1 rounded-full">
                           Colors edited via database
                         </span>
                       )}
                     </div>
 
-                    <div className="bg-card rounded-lg border border-border overflow-hidden">
+                    <div className="bg-white rounded-[12px] border-[1.25px] border-navy shadow-sm overflow-hidden">
                       <Accordion
                         type="single"
                         collapsible
@@ -531,12 +564,12 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                             value={category.id}
                             className={
                               index < content.sidingCategories.length - 1
-                                ? 'border-b border-border'
+                                ? 'border-b border-rule'
                                 : 'border-none'
                             }
                           >
                             <AccordionTrigger className="px-6 py-4 hover:no-underline">
-                              <span className="font-heading text-lg font-bold text-secondary uppercase">
+                              <span className="font-heading text-lg font-extrabold text-navy uppercase tracking-wide">
                                 {category.title}
                               </span>
                             </AccordionTrigger>
@@ -562,10 +595,10 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
 
               {/* Important Notes */}
               {content.importantNote && (
-                <section className="py-8 bg-muted/30">
+                <section className="py-10 bg-white border-t border-rule">
                   <div className="container-custom">
                     <div className="max-w-3xl mx-auto text-center">
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-ink-muted">
                         <InlineEditable
                           value={content.importantNote}
                           fieldName="importantNote"
@@ -581,9 +614,15 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
               )}
 
               {/* CTA Section */}
-              <section className="section-padding bg-gradient-to-r from-secondary to-primary">
-                <div className="container-custom text-center">
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
+              <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust relative overflow-hidden">
+                <div className="pointer-events-none absolute bottom-0 right-6 text-white opacity-[0.08]">
+                  <MountainSilhouetteSVG className="w-[340px] h-[82px]" />
+                </div>
+                <div className="container-custom text-center max-w-3xl mx-auto relative z-10">
+                  <p className="font-heading font-extrabold text-xs uppercase tracking-[0.14em] text-[#F07B5B] mb-2">
+                    Get Started Today
+                  </p>
+                  <h2 className="font-heading font-black uppercase tracking-tight text-3xl md:text-4xl text-white mb-4">
                     <InlineEditable
                       value={content.ctaHeading || 'Ready to Get Started?'}
                       fieldName="ctaHeading"
@@ -592,7 +631,8 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                       as="span"
                     />
                   </h2>
-                  <p className="text-primary-foreground/90 text-lg mb-8 max-w-2xl mx-auto">
+                  <div className="rust-rule-centered" />
+                  <p className="text-white/85 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
                     <InlineEditable
                       value={content.ctaDescription || 'Contact us today for a free quote.'}
                       fieldName="ctaDescription"
@@ -616,15 +656,10 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                         href={content.designButtonLink || 'https://custom3dbuilder.legacybuildings.us/?dealer=SummitPortableBuildings'}
                         target={content.designButtonOpenInNewTab ? '_blank' : undefined}
                         rel={content.designButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                        className="btn-brochure-rust px-8 py-4"
                       >
-                        <Button
-                          variant="heroOutline"
-                          size="xl"
-                          className="bg-primary-foreground text-foreground hover:bg-primary-foreground/90"
-                        >
-                          {content.designButtonText || 'Design Your Carport in 3D'}
-                          <ArrowRight className="w-5 h-5" />
-                        </Button>
+                        {content.designButtonText || 'Design Your Carport in 3D'}
+                        <ArrowRight className="w-4 h-4" />
                       </a>
                     </InlineEditableButton>
                     <InlineEditableButton
@@ -640,11 +675,10 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                         href={content.ctaPrimaryButtonLink || 'https://summitportablebuildings.shedsuite.com/821'}
                         target={content.ctaPrimaryButtonOpenInNewTab ? '_blank' : undefined}
                         rel={content.ctaPrimaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                        className="btn-brochure-outline-white px-8 py-4"
                       >
-                        <Button variant="heroOutline" size="xl">
-                          {content.ctaPrimaryButton || 'Browse Our Inventory'}
-                          <ArrowRight className="w-5 h-5" />
-                        </Button>
+                        {content.ctaPrimaryButton || 'Browse Our Inventory'}
+                        <ArrowRight className="w-4 h-4" />
                       </a>
                     </InlineEditableButton>
                     <InlineEditableButton
@@ -660,18 +694,15 @@ export default function CarportsEditable({ initialContent }: CarportsEditablePro
                         href={content.ctaSecondaryButtonLink || '/types'}
                         target={content.ctaSecondaryButtonOpenInNewTab ? '_blank' : undefined}
                         rel={content.ctaSecondaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                        className="btn-brochure-outline-white px-8 py-4"
                       >
-                        <Button variant="heroOutline" size="xl">
-                          {content.ctaSecondaryButton || 'See More Models'}
-                        </Button>
+                        {content.ctaSecondaryButton || 'See More Models'}
                       </a>
                     </InlineEditableButton>
                   </div>
                 </div>
               </section>
-            </main>
           </div>
-        </>
       )}
     </EditablePageWrapper>
   );

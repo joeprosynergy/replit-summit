@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/accordion';
 import GallerySection from '@/components/GallerySection';
 import ProductHero from '@/components/ProductHero';
+import { MountainSilhouetteSVG } from '@/components/MountainBand';
 import { useBackPath } from '@/hooks/useBackPath';
 
 // Admin imports
@@ -29,7 +30,7 @@ import { SimpleColorSwatch } from '@/components/ui/GlobalColorSwatch';
 
 // Icon mapping for "Why" reasons
 const WhyIcon = ({ type }: { type: WhyReason['iconType'] }) => {
-  const iconProps = { className: 'w-6 h-6 text-secondary' };
+  const iconProps = { className: 'w-6 h-6 text-rust' };
   switch (type) {
     case 'home':
       return <Home {...iconProps} />;
@@ -57,8 +58,7 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
       defaultContent={initialContent}
     >
       {({ content, isEditMode, updateField }) => (
-        <>
-          <main className="pt-20">
+          <div className="bg-white">
             {/* Hero Section */}
             <div className="relative">
               <ProductHero
@@ -134,8 +134,13 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
 
             {/* Gallery Section */}
             {content.galleryImages.length > 0 && (
-              <section className="section-padding bg-background">
+              <section className="section-padding section-paper border-b border-rule">
                 <div className="container-custom">
+                  <div className="flanked-heading mb-9">
+                    <span className="font-heading font-black text-lg sm:text-xl uppercase tracking-[0.06em] text-navy">
+                      Photo Gallery
+                    </span>
+                  </div>
                   {isEditMode ? (
                     <>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -201,34 +206,40 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
             )}
 
             {/* Features Section */}
-            <section className="section-padding bg-muted/30">
+            <section className="section-padding bg-white">
               <div className="container-custom">
-                <div className="max-w-4xl mx-auto">
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4 text-center">
-                    <InlineEditable
-                      value={content.featuresHeading}
-                      fieldName="featuresHeading"
-                      onChange={(val) => updateField('featuresHeading', val)}
-                      isEditMode={isEditMode}
-                      as="span"
-                    />
-                  </h2>
-                  <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                    <InlineEditable
-                      value={content.featuresDescription}
-                      fieldName="featuresDescription"
-                      type="textarea"
-                      onChange={(val) => updateField('featuresDescription', val)}
-                      isEditMode={isEditMode}
-                      as="span"
-                    />
-                  </p>
+                <div className="max-w-5xl mx-auto">
+                  <div className="text-center mb-10">
+                    <p className="eyebrow mb-2">Standard Specifications</p>
+                    <h2 className="display-title text-3xl md:text-4xl">
+                      <InlineEditable
+                        value={content.featuresHeading}
+                        fieldName="featuresHeading"
+                        onChange={(val) => updateField('featuresHeading', val)}
+                        isEditMode={isEditMode}
+                        as="span"
+                      />
+                    </h2>
+                    <div className="rust-rule-centered" />
+                    <p className="text-ink-muted max-w-2xl mx-auto">
+                      <InlineEditable
+                        value={content.featuresDescription}
+                        fieldName="featuresDescription"
+                        type="textarea"
+                        onChange={(val) => updateField('featuresDescription', val)}
+                        isEditMode={isEditMode}
+                        as="span"
+                      />
+                    </p>
+                  </div>
 
-                  <div className="bg-card rounded-xl p-8 border border-border shadow-lg">
+                  <div className="bg-white rounded-[12px] p-7 sm:p-8 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
                     <div className="grid sm:grid-cols-2 gap-4">
                       {content.features.map((feature, index) => (
-                        <div key={index} className="flex items-center gap-3 text-foreground">
-                          <Check className="w-5 h-5 text-secondary flex-shrink-0" />
+                        <div key={index} className="flex items-start gap-3 text-ink text-[15px]">
+                          <span className="w-5 h-5 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0 mt-0.5">
+                            <Check className="w-3.5 h-3.5" />
+                          </span>
                           <span>
                             <InlineEditable
                               value={feature}
@@ -251,10 +262,11 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
             </section>
 
             {/* Why Modern Style Section */}
-            <section className="section-padding bg-background">
+            <section className="section-padding section-paper border-y border-rule">
               <div className="container-custom">
-                <div className="flex items-center justify-between mb-12">
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground text-center flex-1">
+                <div className="text-center mb-10">
+                  <p className="eyebrow mb-2">Architectural Advantages</p>
+                  <h2 className="display-title text-3xl md:text-4xl">
                     <InlineEditable
                       value={content.whyHeading}
                       fieldName="whyHeading"
@@ -263,8 +275,9 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                       as="span"
                     />
                   </h2>
+                  <div className="rust-rule-centered" />
                   {isEditMode && (
-                    <span className="text-xs text-muted-foreground bg-muted px-3 py-1 rounded-full">
+                    <span className="inline-block text-xs text-ink-muted bg-white border border-rule px-3 py-1 rounded-full">
                       Cards edited via database
                     </span>
                   )}
@@ -274,15 +287,15 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                   {content.whyReasons.map((reason) => (
                     <div
                       key={reason.id}
-                      className="bg-card rounded-xl p-6 border border-border shadow-sm hover:shadow-md transition-shadow"
+                      className="bg-white rounded-[12px] p-6 border border-rule border-t-[3px] border-t-rust shadow-sm"
                     >
-                      <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                      <div className="w-12 h-12 bg-rust/10 rounded-[10px] flex items-center justify-center mb-4">
                         <WhyIcon type={reason.iconType} />
                       </div>
-                      <h3 className="font-heading text-lg font-bold text-foreground mb-2">
+                      <h3 className="font-heading text-base font-black uppercase tracking-[0.03em] text-navy mb-2">
                         {reason.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-ink-muted leading-relaxed">
                         {reason.description}
                       </p>
                     </div>
@@ -292,10 +305,11 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
             </section>
 
             {/* Ideal Uses Section */}
-            <section className="section-padding bg-muted/30">
+            <section className="section-padding bg-white">
               <div className="container-custom">
-                <div className="flex items-center justify-between mb-12">
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground text-center flex-1">
+                <div className="text-center mb-10">
+                  <p className="eyebrow mb-2">Built For Your Needs</p>
+                  <h2 className="display-title text-3xl md:text-4xl">
                     <InlineEditable
                       value={content.usesHeading}
                       fieldName="usesHeading"
@@ -304,8 +318,9 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                       as="span"
                     />
                   </h2>
+                  <div className="rust-rule-centered" />
                   {isEditMode && (
-                    <span className="text-xs text-muted-foreground bg-muted px-3 py-1 rounded-full">
+                    <span className="inline-block text-xs text-ink-muted bg-white border border-rule px-3 py-1 rounded-full">
                       Use cases edited via database
                     </span>
                   )}
@@ -315,12 +330,12 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                   {content.useCases.map((useCase) => (
                     <div
                       key={useCase.id}
-                      className="bg-card rounded-xl p-6 border border-border shadow-sm"
+                      className="bg-white rounded-[12px] p-6 border border-rule border-t-[3px] border-t-rust shadow-sm"
                     >
-                      <h3 className="font-heading text-lg font-bold text-foreground mb-2">
+                      <h3 className="font-heading text-base font-black uppercase tracking-[0.03em] text-navy mb-2">
                         {useCase.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-ink-muted leading-relaxed">
                         {useCase.description}
                       </p>
                     </div>
@@ -330,10 +345,11 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
             </section>
 
             {/* Color & Material Options */}
-            <section className="section-padding bg-background">
+            <section className="section-padding section-sky border-y border-rule">
               <div className="container-custom">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground text-center flex-1">
+                <div className="text-center mb-10">
+                  <p className="eyebrow mb-2">Finish &amp; Color Palette</p>
+                  <h2 className="display-title text-3xl md:text-4xl">
                     <InlineEditable
                       value={content.colorHeading}
                       fieldName="colorHeading"
@@ -342,24 +358,25 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                       as="span"
                     />
                   </h2>
+                  <div className="rust-rule-centered" />
+                  <p className="text-ink-muted max-w-2xl mx-auto">
+                    <InlineEditable
+                      value={content.colorDescription}
+                      fieldName="colorDescription"
+                      type="textarea"
+                      onChange={(val) => updateField('colorDescription', val)}
+                      isEditMode={isEditMode}
+                      as="span"
+                    />
+                  </p>
                   {isEditMode && (
-                    <span className="text-xs text-muted-foreground bg-muted px-3 py-1 rounded-full">
+                    <span className="inline-block mt-3 text-xs text-ink-muted bg-white border border-rule px-3 py-1 rounded-full">
                       Colors edited via database
                     </span>
                   )}
                 </div>
-                <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                  <InlineEditable
-                    value={content.colorDescription}
-                    fieldName="colorDescription"
-                    type="textarea"
-                    onChange={(val) => updateField('colorDescription', val)}
-                    isEditMode={isEditMode}
-                    as="span"
-                  />
-                </p>
 
-                <div className="bg-card rounded-lg border border-border overflow-hidden max-w-4xl mx-auto">
+                <div className="bg-white rounded-[12px] border-[1.25px] border-navy shadow-sm overflow-hidden max-w-4xl mx-auto">
                   <Accordion
                     type="single"
                     collapsible
@@ -372,12 +389,12 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                         value={category.id}
                         className={
                           index < content.sidingCategories.length - 1
-                            ? 'border-b border-border'
+                            ? 'border-b border-rule'
                             : 'border-none'
                         }
                       >
                         <AccordionTrigger className="px-6 py-4 hover:no-underline">
-                          <span className="font-heading text-lg font-bold text-secondary uppercase">
+                          <span className="font-heading text-lg font-extrabold text-navy uppercase tracking-wide">
                             {category.title}
                           </span>
                         </AccordionTrigger>
@@ -402,10 +419,11 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
             </section>
 
             {/* Upgrades Section */}
-            <section className="section-padding bg-muted/30">
+            <section className="section-padding bg-white">
               <div className="container-custom">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground text-center flex-1">
+                <div className="text-center mb-10">
+                  <p className="eyebrow mb-2">Customize Your Building</p>
+                  <h2 className="display-title text-3xl md:text-4xl">
                     <InlineEditable
                       value={content.upgradeHeading}
                       fieldName="upgradeHeading"
@@ -414,40 +432,41 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                       as="span"
                     />
                   </h2>
+                  <div className="rust-rule-centered" />
+                  <p className="text-ink-muted max-w-2xl mx-auto">
+                    <InlineEditable
+                      value={content.upgradeDescription}
+                      fieldName="upgradeDescription"
+                      type="textarea"
+                      onChange={(val) => updateField('upgradeDescription', val)}
+                      isEditMode={isEditMode}
+                      as="span"
+                    />
+                  </p>
                   {isEditMode && (
-                    <span className="text-xs text-muted-foreground bg-muted px-3 py-1 rounded-full">
+                    <span className="inline-block mt-3 text-xs text-ink-muted bg-white border border-rule px-3 py-1 rounded-full">
                       Upgrades edited via database
                     </span>
                   )}
                 </div>
-                <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                  <InlineEditable
-                    value={content.upgradeDescription}
-                    fieldName="upgradeDescription"
-                    type="textarea"
-                    onChange={(val) => updateField('upgradeDescription', val)}
-                    isEditMode={isEditMode}
-                    as="span"
-                  />
-                </p>
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
                   {content.upgradeCategories.map((category) => (
                     <div
                       key={category.id}
-                      className="bg-card rounded-xl p-6 border border-border/50"
+                      className="bg-white rounded-[12px] p-6 border border-rule border-t-[3px] border-t-rust shadow-sm"
                     >
-                      <h3 className="font-heading text-lg font-bold text-foreground mb-4">
+                      <h3 className="font-heading text-base font-black uppercase tracking-[0.04em] text-navy mb-4 pb-2.5 border-b border-rule">
                         {category.category}
                       </h3>
                       <ul className="space-y-2">
                         {category.items.map((item, index) => (
                           <li
                             key={index}
-                            className="text-sm text-muted-foreground flex items-start gap-2"
+                            className="text-sm text-ink-muted flex items-start gap-2"
                           >
-                            <Check className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
-                            {item}
+                            <Check className="w-4 h-4 text-rust flex-shrink-0 mt-0.5" />
+                            <span>{item}</span>
                           </li>
                         ))}
                       </ul>
@@ -458,9 +477,15 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
             </section>
 
             {/* CTA Section */}
-            <section className="section-padding bg-primary">
-              <div className="container-custom text-center">
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
+            <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust relative overflow-hidden">
+              <div className="pointer-events-none absolute bottom-0 right-6 text-white opacity-[0.08]">
+                <MountainSilhouetteSVG className="w-[340px] h-[82px]" />
+              </div>
+              <div className="container-custom text-center max-w-2xl mx-auto relative z-10">
+                <p className="font-heading font-extrabold text-xs uppercase tracking-[0.14em] text-[#F07B5B] mb-2">
+                  Get Started Today
+                </p>
+                <h2 className="font-heading font-black uppercase tracking-tight text-3xl md:text-4xl text-white mb-4">
                   <InlineEditable
                     value={content.ctaHeading || 'Ready to Design Your Modern Shed?'}
                     fieldName="ctaHeading"
@@ -469,7 +494,8 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                     as="span"
                   />
                 </h2>
-                <p className="text-primary-foreground/80 text-lg mb-8 max-w-2xl mx-auto">
+                <div className="rust-rule-centered" />
+                <p className="text-white/85 text-lg mb-8 leading-relaxed">
                   <InlineEditable
                     value={content.ctaDescription || 'Use our online configurator to customize your perfect Modern Shed.'}
                     fieldName="ctaDescription"
@@ -493,11 +519,10 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                       href={content.ctaPrimaryButtonLink || 'https://summitbuildings.shedpro.co/'}
                       target={content.ctaPrimaryButtonOpenInNewTab ? '_blank' : undefined}
                       rel={content.ctaPrimaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                      className="btn-brochure-rust px-8 py-4"
                     >
-                      <Button variant="hero" size="xl">
-                        {content.ctaPrimaryButton || 'Design Your Building'}
-                        <ExternalLink className="w-5 h-5" />
-                      </Button>
+                      {content.ctaPrimaryButton || 'Design Your Building'}
+                      <ExternalLink className="w-4 h-4" />
                     </a>
                   </InlineEditableButton>
                   <InlineEditableButton
@@ -513,17 +538,15 @@ export default function ModernShedEditable({ initialContent }: ModernShedEditabl
                       href={content.ctaSecondaryButtonLink || '/contact-us'}
                       target={content.ctaSecondaryButtonOpenInNewTab ? '_blank' : undefined}
                       rel={content.ctaSecondaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                      className="btn-brochure-outline-white px-8 py-4"
                     >
-                      <Button variant="heroOutline" size="xl">
-                        {content.ctaSecondaryButton || 'Contact Us'}
-                      </Button>
+                      {content.ctaSecondaryButton || 'Contact Us'}
                     </a>
                   </InlineEditableButton>
                 </div>
               </div>
             </section>
-          </main>
-        </>
+          </div>
       )}
     </EditablePageWrapper>
   );

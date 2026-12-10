@@ -6,14 +6,14 @@
  * Used by both public users and as preview for admins
  */
 
-import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
 import GallerySection from '@/components/GallerySection';
 import ProductHero from '@/components/ProductHero';
 import BrochureColorsSection from '@/components/BrochureColorsSection';
+import { MountainSilhouetteSVG } from '@/components/MountainBand';
 import { useBackPath } from '@/hooks/useBackPath';
 import { EconomyShedContent } from '@/data/defaults/economyShedDefaults';
-import { filterValidGalleryImages, sanitizeImageSrc } from '@/lib/resolveImageSrc';
+import { filterValidGalleryImages } from '@/lib/resolveImageSrc';
 import { getCatalogHeroImage } from '@/lib/catalogImages';
 
 interface EconomyShedViewProps {
@@ -67,9 +67,7 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
   ].filter(Boolean);
 
   return (
-    <>
-      <div className="min-h-screen">
-        <main>
+    <div className="bg-white">
           <ProductHero
             backPath={backPath}
             title={content.title}
@@ -98,45 +96,58 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
           />
 
           {/* Image Gallery */}
-          <section className="section-padding bg-background">
-            <div className="container-custom">
-              <GallerySection images={galleryImages} />
-            </div>
-          </section>
+          {galleryImages.length > 0 && (
+            <section className="section-padding section-paper border-b border-rule">
+              <div className="container-custom">
+                <div className="flanked-heading mb-9">
+                  <span className="font-heading font-black text-lg sm:text-xl uppercase tracking-[0.06em] text-navy">
+                    Photo Gallery
+                  </span>
+                </div>
+                <GallerySection images={galleryImages} />
+              </div>
+            </section>
+          )}
 
           {/* Two Style Options Section */}
-          <section className="section-padding bg-muted/30">
+          <section className="section-padding bg-white">
             <div className="container-custom">
               <div className="max-w-5xl mx-auto">
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4 text-center">
-                  {content.sectionHeading}
-                </h2>
-                <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                  {content.sectionSubheading}
-                </p>
-                
+                <div className="text-center mb-10">
+                  <p className="eyebrow mb-2">Choose Your Style</p>
+                  <h2 className="display-title text-3xl md:text-4xl">
+                    {content.sectionHeading}
+                  </h2>
+                  <div className="rust-rule-centered" />
+                  <p className="text-ink-muted max-w-2xl mx-auto">
+                    {content.sectionSubheading}
+                  </p>
+                </div>
+
                 <div className="grid md:grid-cols-2 gap-8">
                   {/* Economy Shed Card */}
-                  <div className="bg-card rounded-xl overflow-hidden border border-border shadow-lg">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  <div className="bg-white rounded-[12px] overflow-hidden border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule">
                       <img
                         src={content.card1Image}
                         alt={content.card1ImageAlt}
                         className="w-full h-full object-contain object-center"
                       />
                     </div>
-                    <div className="p-6">
-                      <h3 className="font-heading text-2xl font-bold text-foreground mb-4">
+                    <div className="p-7 sm:p-8">
+                      <h3 className="font-heading font-black uppercase tracking-[0.03em] text-xl text-navy mb-3 pb-3 border-b border-rule">
                         {content.card1Title}
                       </h3>
-                      <p className="text-muted-foreground text-sm mb-4">
+                      <p className="text-ink-muted text-sm mb-5 leading-relaxed">
                         {content.card1Description}
                       </p>
                       <div className="space-y-3">
                         {card1Features.map((feature, index) => (
-                          <div key={index} className="flex items-center gap-3 text-foreground">
-                            <Check className="w-5 h-5 text-secondary flex-shrink-0" />
-                            <span className="text-sm">{feature}</span>
+                          <div key={index} className="flex items-start gap-3 text-ink text-[15px]">
+                            <span className="w-5 h-5 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0 mt-0.5">
+                              <Check className="w-3.5 h-3.5" />
+                            </span>
+                            <span>{feature}</span>
                           </div>
                         ))}
                       </div>
@@ -144,26 +155,28 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
                   </div>
 
                   {/* Lofted Economy Shed Card */}
-                  <div className="bg-card rounded-xl overflow-hidden border border-border shadow-lg">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  <div className="bg-white rounded-[12px] overflow-hidden border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule">
                       <img
                         src={content.card2Image}
                         alt={content.card2ImageAlt}
                         className="w-full h-full object-contain object-center"
                       />
                     </div>
-                    <div className="p-6">
-                      <h3 className="font-heading text-2xl font-bold text-foreground mb-4">
+                    <div className="p-7 sm:p-8">
+                      <h3 className="font-heading font-black uppercase tracking-[0.03em] text-xl text-navy mb-3 pb-3 border-b border-rule">
                         {content.card2Title}
                       </h3>
-                      <p className="text-muted-foreground text-sm mb-4">
+                      <p className="text-ink-muted text-sm mb-5 leading-relaxed">
                         {content.card2Description}
                       </p>
                       <div className="space-y-3">
                         {card2Features.map((feature, index) => (
-                          <div key={index} className="flex items-center gap-3 text-foreground">
-                            <Check className="w-5 h-5 text-secondary flex-shrink-0" />
-                            <span className="text-sm">{feature}</span>
+                          <div key={index} className="flex items-start gap-3 text-ink text-[15px]">
+                            <span className="w-5 h-5 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0 mt-0.5">
+                              <Check className="w-3.5 h-3.5" />
+                            </span>
+                            <span>{feature}</span>
                           </div>
                         ))}
                       </div>
@@ -171,16 +184,15 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
                   </div>
                 </div>
 
-                <div className="mt-8 text-center">
+                <div className="mt-10 text-center">
                   <a
                     href={content.designButtonLink}
                     target={content.designButtonOpenInNewTab ? '_blank' : undefined}
                     rel={content.designButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                    className="btn-brochure-rust px-8 py-4"
                   >
-                    <Button variant="hero" size="xl">
-                      {content.designButtonText}
-                      <ArrowRight className="w-5 h-5" />
-                    </Button>
+                    {content.designButtonText}
+                    <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
               </div>
@@ -188,25 +200,33 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
           </section>
 
           {/* Value Proposition Section */}
-          <section className="section-padding bg-background">
+          <section className="section-padding section-paper border-y border-rule">
             <div className="container-custom">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-6 text-center">
-                  {content.valueHeading}
-                </h2>
-                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+              <div className="max-w-5xl mx-auto">
+                <div className="text-center mb-10">
+                  <p className="eyebrow mb-2">Built For Value</p>
+                  <h2 className="display-title text-2xl md:text-3xl">
+                    {content.valueHeading}
+                  </h2>
+                  <div className="rust-rule-centered" />
+                </div>
+                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                   {benefits.map((benefit, index) => (
-                    <div key={index} className="flex items-center gap-3 bg-card p-4 rounded-lg border border-border/50">
-                      <Check className="w-5 h-5 text-secondary flex-shrink-0" />
-                      <span className="text-foreground font-medium">{benefit}</span>
+                    <div key={index} className="flex items-center gap-3 bg-white p-4 rounded-[10px] border border-rule shadow-sm">
+                      <span className="w-7 h-7 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0">
+                        <Check className="w-4 h-4" />
+                      </span>
+                      <span className="text-navy font-semibold text-sm">{benefit}</span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-8 p-6 bg-secondary/10 rounded-xl border border-secondary/20">
-                  <p className="text-center text-muted-foreground">
-                    {content.valueNote}
-                  </p>
-                </div>
+                {content.valueNote && (
+                  <div className="mt-8 p-4 rounded-md bg-sky-mid border-l-4 border-l-rust text-center">
+                    <p className="text-xs sm:text-sm text-ink-muted">
+                      {content.valueNote}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </section>
@@ -223,7 +243,7 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
           />
 
           {/* Important Notes */}
-          <section className="py-8 bg-white border-t border-rule">
+          <section className="py-10 bg-white border-t border-rule">
             <div className="container-custom">
               <div className="max-w-3xl mx-auto text-center">
                 <p className="text-sm text-ink-muted">
@@ -234,15 +254,19 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
           </section>
 
           {/* CTA */}
-          <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust">
-            <div className="container-custom text-center max-w-2xl mx-auto">
+          <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust relative overflow-hidden">
+            <div className="pointer-events-none absolute bottom-0 right-6 text-white opacity-[0.08]">
+              <MountainSilhouetteSVG className="w-[340px] h-[82px]" />
+            </div>
+            <div className="container-custom text-center max-w-2xl mx-auto relative z-10">
               <p className="font-heading font-extrabold text-xs uppercase tracking-[0.14em] text-[#F07B5B] mb-2">
                 Customize Online In 3D
               </p>
               <h2 className="font-heading font-black uppercase tracking-tight text-3xl md:text-4xl text-white mb-4">
                 {content.ctaHeading}
               </h2>
-              <p className="text-white/80 text-lg mb-8 leading-relaxed">
+              <div className="rust-rule-centered" />
+              <p className="text-white/85 text-lg mb-8 leading-relaxed">
                 {content.ctaDescription}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -250,7 +274,7 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
                   href={content.ctaPrimaryButtonLink}
                   target={content.ctaPrimaryButtonOpenInNewTab ? '_blank' : undefined}
                   rel={content.ctaPrimaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
-                  className="btn-brochure-rust"
+                  className="btn-brochure-rust px-8 py-4"
                 >
                   {content.ctaPrimaryButton}
                   <ArrowRight className="w-4 h-4" />
@@ -259,15 +283,13 @@ export function EconomyShedView({ content }: EconomyShedViewProps) {
                   href={content.ctaSecondaryButtonLink}
                   target={content.ctaSecondaryButtonOpenInNewTab ? '_blank' : undefined}
                   rel={content.ctaSecondaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
-                  className="btn-brochure-outline-white"
+                  className="btn-brochure-outline-white px-8 py-4"
                 >
                   {content.ctaSecondaryButton}
                 </a>
               </div>
             </div>
           </section>
-        </main>
-      </div>
-    </>
+    </div>
   );
 }

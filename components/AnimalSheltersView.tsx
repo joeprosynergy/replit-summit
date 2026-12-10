@@ -8,10 +8,10 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/button';
 import { Check, ArrowRight } from 'lucide-react';
 import ProductHero from '@/components/ProductHero';
 import BrochureColorsSection from '@/components/BrochureColorsSection';
+import { MountainSilhouetteSVG } from '@/components/MountainBand';
 import { AnimalSheltersContent } from '@/data/defaults/animalSheltersDefaults';
 import { getCatalogHeroImage } from '@/lib/catalogImages';
 import { sanitizeImageSrc } from '@/lib/resolveImageSrc';
@@ -37,9 +37,7 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
   }, [pathname]);
 
   return (
-    <>
-      <div className="min-h-screen">
-        <main>
+    <div className="bg-white">
           {/* Hero Section */}
           <ProductHero
             backPath={content.backPath}
@@ -68,14 +66,14 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
           />
 
           {/* Quick Nav */}
-          <section className="py-8 bg-muted/50 border-b border-border">
+          <section className="py-5 bg-paper border-b border-rule">
             <div className="container-custom">
-              <div className="flex flex-wrap justify-center gap-4">
+              <div className="flex flex-wrap justify-center gap-3">
                 {content.shelters.map((shelter) => (
                   <a
                     key={shelter.id}
                     href={`#${shelter.id}`}
-                    className="px-6 py-3 bg-card rounded-lg border border-border hover:border-secondary hover:bg-secondary/10 transition-all font-medium text-foreground"
+                    className="px-5 py-2.5 bg-chip-bg text-navy border border-rule hover:border-navy hover:bg-sky-mid rounded-[6px] font-heading font-bold text-xs uppercase tracking-wider transition-all"
                   >
                     {shelter.name}
                   </a>
@@ -89,38 +87,41 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
             <section
               key={shelter.id}
               id={shelter.id}
-              className={`section-padding ${index % 2 === 0 ? 'bg-background' : 'bg-muted/30'}`}
+              className={`section-padding scroll-mt-24 ${index % 2 === 0 ? 'bg-white' : 'section-paper border-y border-rule'}`}
             >
               <div className="container-custom">
                 <div className="max-w-6xl mx-auto">
-                  <div className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? '' : ''}`}>
+                  <div className="grid lg:grid-cols-2 gap-12 items-center">
                     <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
-                      <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-2">
-                        {shelter.name}
-                      </h2>
-                      <p className="text-secondary font-heading text-lg mb-4">
+                      <p className="eyebrow mb-2">
                         {shelter.tagline}
                       </p>
-                      <p className="text-muted-foreground mb-6">
+                      <h2 className="display-title text-3xl md:text-4xl">
+                        {shelter.name}
+                      </h2>
+                      <div className="rust-rule" />
+                      <p className="text-ink-muted mb-6 leading-relaxed">
                         {shelter.description}
                       </p>
 
-                      <div className="bg-card rounded-xl p-6 border border-border shadow-sm mb-6">
-                        <h3 className="font-heading text-xl font-bold text-foreground mb-4">
+                      <div className="bg-white rounded-[12px] p-7 sm:p-8 border-[1.25px] border-navy border-t-4 border-t-rust shadow-md mb-6">
+                        <h3 className="font-heading font-black uppercase tracking-[0.03em] text-xl text-navy mb-5 pb-3 border-b border-rule">
                           Standard Features
                         </h3>
-                        <div className="space-y-2">
+                        <div className="space-y-3">
                           {shelter.features.map((feature, idx) => (
-                            <div key={idx} className="flex items-center gap-3 text-foreground">
-                              <Check className="w-5 h-5 text-secondary flex-shrink-0" />
+                            <div key={idx} className="flex items-start gap-3 text-ink text-[15px]">
+                              <span className="w-5 h-5 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0 mt-0.5">
+                                <Check className="w-3.5 h-3.5" />
+                              </span>
                               <span>{feature}</span>
                             </div>
                           ))}
                         </div>
                         {shelter.note && (
-                          <p className="text-xs text-muted-foreground italic mt-4">
+                          <div className="mt-5 p-3.5 rounded-md bg-sky-mid border-l-4 border-l-rust text-xs sm:text-sm text-ink-muted">
                             {shelter.note}
-                          </p>
+                          </div>
                         )}
                       </div>
 
@@ -128,16 +129,15 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
                         href={shelter.buttonLink}
                         target={shelter.buttonOpenInNewTab ? '_blank' : undefined}
                         rel={shelter.buttonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                        className="btn-brochure-rust"
                       >
-                        <Button variant="hero">
-                          {shelter.buttonText}
-                          <ArrowRight className="w-4 h-4" />
-                        </Button>
+                        {shelter.buttonText}
+                        <ArrowRight className="w-4 h-4" />
                       </a>
                     </div>
 
                     <div className={`grid grid-cols-2 gap-4 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                      <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-muted">
+                      <div className="aspect-[4/3] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-md">
                         <img
                           src={sanitizeImageSrc(shelter.image1, '/images/redesign/catalog-animal-shelter.jpg')}
                           alt={shelter.image1Alt}
@@ -151,7 +151,7 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
                           className="w-full h-full object-contain object-center"
                         />
                       </div>
-                      <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-lg bg-muted">
+                      <div className="aspect-[4/3] rounded-[12px] overflow-hidden border-[1.5px] border-navy bg-sky-top shadow-md">
                         <img
                           src={sanitizeImageSrc(shelter.image2, '/images/redesign/catalog-animal-shelter.jpg')}
                           alt={shelter.image2Alt}
@@ -181,12 +181,19 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
           )}
 
           {/* CTA Section */}
-          <section className="section-padding bg-navy text-center">
-            <div className="container-custom max-w-3xl">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground mb-6">
+          <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust relative overflow-hidden">
+            <div className="pointer-events-none absolute bottom-0 right-6 text-white opacity-[0.08]">
+              <MountainSilhouetteSVG className="w-[340px] h-[82px]" />
+            </div>
+            <div className="container-custom text-center max-w-3xl mx-auto relative z-10">
+              <p className="font-heading font-extrabold text-xs uppercase tracking-[0.14em] text-[#F07B5B] mb-2">
+                Get Started Today
+              </p>
+              <h2 className="font-heading font-black uppercase tracking-tight text-3xl md:text-4xl text-white mb-4">
                 {content.ctaHeading || 'Ready to House Your Animals?'}
               </h2>
-              <p className="text-primary-foreground/80 text-lg mb-8">
+              <div className="rust-rule-centered" />
+              <p className="text-white/85 text-lg mb-8 leading-relaxed">
                 {content.ctaDescription || 'Design your perfect animal shelter today or call us to discuss your needs.'}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -194,27 +201,23 @@ export function AnimalSheltersView({ content }: AnimalSheltersViewProps) {
                   href={content.ctaPrimaryButtonLink || 'https://summitbuildings.shedpro.co/'}
                   target={content.ctaPrimaryButtonOpenInNewTab ? '_blank' : undefined}
                   rel={content.ctaPrimaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                  className="btn-brochure-rust px-8 py-4"
                 >
-                  <Button variant="hero" size="xl">
-                    {content.ctaPrimaryButton || 'Design Your Shelter'}
-                    <ArrowRight className="w-5 h-5" />
-                  </Button>
+                  {content.ctaPrimaryButton || 'Design Your Shelter'}
+                  <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href={content.ctaSecondaryButtonLink || 'tel:5737474700'}
                   target={content.ctaSecondaryButtonOpenInNewTab ? '_blank' : undefined}
                   rel={content.ctaSecondaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                  className="btn-brochure-outline-white px-8 py-4"
                 >
-                  <Button variant="heroOutline" size="xl">
-                    {content.ctaSecondaryButton || 'Call 573-747-4700'}
-                  </Button>
+                  {content.ctaSecondaryButton || 'Call 573-747-4700'}
                 </a>
               </div>
             </div>
           </section>
-        </main>
-      </div>
-    </>
+    </div>
   );
 }
 

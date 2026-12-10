@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/accordion";
 import GallerySection from '@/components/GallerySection';
 import ProductHero from '@/components/ProductHero';
+import { MountainSilhouetteSVG } from '@/components/MountainBand';
 import { useBackPath } from '@/hooks/useBackPath';
 
 // ADMIN IMPORTS - Only loaded for admins
@@ -62,10 +63,10 @@ const sidingOptions = {
 const ColorSwatch = ({ name, color }: { name: string; color: string }) => (
   <div className="flex flex-col items-center gap-2">
     <div 
-      className="w-16 h-16 rounded-full border-4 border-card shadow-md"
+      className="w-16 h-16 rounded-full border-4 border-white shadow-md ring-1 ring-rule"
       style={{ backgroundColor: color }}
     />
-    <span className="text-xs text-muted-foreground text-center leading-tight max-w-[70px]">
+    <span className="text-xs text-ink-muted text-center leading-tight max-w-[70px]">
       {name}
     </span>
   </div>
@@ -144,9 +145,7 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
         ];
 
         return (
-          <div className="min-h-screen">
-        
-        <main>
+          <div className="bg-white">
           <div className="relative">
             <ProductHero
               backPath={backPath}
@@ -233,8 +232,13 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
           </div>
 
           {/* Image Gallery */}
-          <section className="section-padding bg-background">
+          <section className="section-padding section-paper border-b border-rule">
             <div className="container-custom">
+              <div className="flanked-heading mb-9">
+                <span className="font-heading font-black text-lg sm:text-xl uppercase tracking-[0.06em] text-navy">
+                  Photo Gallery
+                </span>
+              </div>
               {isEditMode ? (
                 <>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -285,43 +289,47 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
           </section>
 
           {/* Two Style Options Section */}
-          <section className="section-padding bg-muted/30">
+          <section className="section-padding bg-white">
             <div className="container-custom">
               <div className="max-w-5xl mx-auto">
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4 text-center">
-                  <InlineEditable
-                    value={content.sectionHeading as string}
-                    fieldName="sectionHeading"
-                    onChange={(val) => updateField('sectionHeading', val)}
-                    isEditMode={isEditMode}
-                    as="span"
-                  />
-                </h2>
-                <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-                  <InlineEditable
-                    value={content.sectionSubheading as string}
-                    fieldName="sectionSubheading"
-                    type="textarea"
-                    onChange={(val) => updateField('sectionSubheading', val)}
-                    isEditMode={isEditMode}
-                    as="span"
-                  />
-                </p>
-                
+                <div className="text-center mb-10">
+                  <p className="eyebrow mb-2">Choose Your Style</p>
+                  <h2 className="display-title text-3xl md:text-4xl">
+                    <InlineEditable
+                      value={content.sectionHeading as string}
+                      fieldName="sectionHeading"
+                      onChange={(val) => updateField('sectionHeading', val)}
+                      isEditMode={isEditMode}
+                      as="span"
+                    />
+                  </h2>
+                  <div className="rust-rule-centered" />
+                  <p className="text-ink-muted max-w-2xl mx-auto">
+                    <InlineEditable
+                      value={content.sectionSubheading as string}
+                      fieldName="sectionSubheading"
+                      type="textarea"
+                      onChange={(val) => updateField('sectionSubheading', val)}
+                      isEditMode={isEditMode}
+                      as="span"
+                    />
+                  </p>
+                </div>
+
                 <div className="grid md:grid-cols-2 gap-8">
                   {/* Economy Shed Card */}
-                  <div className="bg-card rounded-xl overflow-hidden border border-border shadow-lg">
-                    <div className="relative">
+                  <div className="bg-white rounded-[12px] overflow-hidden border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule">
                       <InlineEditableImage
                         src={content.card1Image as string}
                         alt={content.card1ImageAlt as string}
                         onImageChange={(url) => updateField('card1Image', url)}
                         isEditMode={isEditMode}
-                        className="w-full aspect-video object-cover"
+                        className="w-full h-full object-contain object-center"
                       />
                     </div>
-                    <div className="p-6">
-                      <h3 className="font-heading text-2xl font-bold text-foreground mb-4">
+                    <div className="p-7 sm:p-8">
+                      <h3 className="font-heading font-black uppercase tracking-[0.03em] text-xl text-navy mb-3 pb-3 border-b border-rule">
                         <InlineEditable
                           value={content.card1Title as string}
                           fieldName="card1Title"
@@ -330,7 +338,7 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                           as="span"
                         />
                       </h3>
-                      <p className="text-muted-foreground text-sm mb-4">
+                      <p className="text-ink-muted text-sm mb-5 leading-relaxed">
                         <InlineEditable
                           value={content.card1Description as string}
                           fieldName="card1Description"
@@ -342,9 +350,11 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                       </p>
                       <div className="space-y-3">
                         {card1Features.map((feature, index) => (
-                          <div key={index} className="flex items-center gap-3 text-foreground">
-                            <Check className="w-5 h-5 text-secondary flex-shrink-0" />
-                            <span className="text-sm">
+                          <div key={index} className="flex items-start gap-3 text-ink text-[15px]">
+                            <span className="w-5 h-5 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0 mt-0.5">
+                              <Check className="w-3.5 h-3.5" />
+                            </span>
+                            <span>
                               <InlineEditable
                                 value={feature}
                                 fieldName={`card1Feature${index + 1}`}
@@ -360,18 +370,18 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                   </div>
 
                   {/* Lofted Economy Shed Card */}
-                  <div className="bg-card rounded-xl overflow-hidden border border-border shadow-lg">
-                    <div className="relative">
+                  <div className="bg-white rounded-[12px] overflow-hidden border-[1.25px] border-navy border-t-4 border-t-rust shadow-md">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-sky-top border-b border-rule">
                       <InlineEditableImage
                         src={content.card2Image as string}
                         alt={content.card2ImageAlt as string}
                         onImageChange={(url) => updateField('card2Image', url)}
                         isEditMode={isEditMode}
-                        className="w-full aspect-video object-cover"
+                        className="w-full h-full object-contain object-center"
                       />
                     </div>
-                    <div className="p-6">
-                      <h3 className="font-heading text-2xl font-bold text-foreground mb-4">
+                    <div className="p-7 sm:p-8">
+                      <h3 className="font-heading font-black uppercase tracking-[0.03em] text-xl text-navy mb-3 pb-3 border-b border-rule">
                         <InlineEditable
                           value={content.card2Title as string}
                           fieldName="card2Title"
@@ -380,7 +390,7 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                           as="span"
                         />
                       </h3>
-                      <p className="text-muted-foreground text-sm mb-4">
+                      <p className="text-ink-muted text-sm mb-5 leading-relaxed">
                         <InlineEditable
                           value={content.card2Description as string}
                           fieldName="card2Description"
@@ -392,9 +402,11 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                       </p>
                       <div className="space-y-3">
                         {card2Features.map((feature, index) => (
-                          <div key={index} className="flex items-center gap-3 text-foreground">
-                            <Check className="w-5 h-5 text-secondary flex-shrink-0" />
-                            <span className="text-sm">
+                          <div key={index} className="flex items-start gap-3 text-ink text-[15px]">
+                            <span className="w-5 h-5 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0 mt-0.5">
+                              <Check className="w-3.5 h-3.5" />
+                            </span>
+                            <span>
                               <InlineEditable
                                 value={feature}
                                 fieldName={`card2Feature${index + 1}`}
@@ -410,7 +422,7 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                   </div>
                 </div>
 
-                <div className="mt-8 text-center">
+                <div className="mt-10 text-center">
                   <InlineEditableButton
                     text={content.designButtonText as string}
                     href={content.designButtonLink as string}
@@ -424,11 +436,10 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                       href={content.designButtonLink as string}
                       target={content.designButtonOpenInNewTab ? '_blank' : undefined}
                       rel={content.designButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                      className="btn-brochure-rust px-8 py-4"
                     >
-                      <Button variant="hero" size="xl">
-                        {content.designButtonText}
-                        <ArrowRight className="w-5 h-5" />
-                      </Button>
+                      {content.designButtonText}
+                      <ArrowRight className="w-4 h-4" />
                     </a>
                   </InlineEditableButton>
                 </div>
@@ -437,23 +448,29 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
           </section>
 
           {/* Value Proposition Section */}
-          <section className="section-padding bg-background">
+          <section className="section-padding section-paper border-y border-rule">
             <div className="container-custom">
-              <div className="max-w-4xl mx-auto">
-                <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-6 text-center">
-                  <InlineEditable
-                    value={content.valueHeading as string}
-                    fieldName="valueHeading"
-                    onChange={(val) => updateField('valueHeading', val)}
-                    isEditMode={isEditMode}
-                    as="span"
-                  />
-                </h2>
-                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+              <div className="max-w-5xl mx-auto">
+                <div className="text-center mb-10">
+                  <p className="eyebrow mb-2">Built For Value</p>
+                  <h2 className="display-title text-2xl md:text-3xl">
+                    <InlineEditable
+                      value={content.valueHeading as string}
+                      fieldName="valueHeading"
+                      onChange={(val) => updateField('valueHeading', val)}
+                      isEditMode={isEditMode}
+                      as="span"
+                    />
+                  </h2>
+                  <div className="rust-rule-centered" />
+                </div>
+                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                   {benefits.map((benefit) => (
-                    <div key={benefit.key} className="flex items-center gap-3 bg-card p-4 rounded-lg border border-border/50">
-                      <Check className="w-5 h-5 text-secondary flex-shrink-0" />
-                      <span className="text-foreground font-medium">
+                    <div key={benefit.key} className="flex items-center gap-3 bg-white p-4 rounded-[10px] border border-rule shadow-sm">
+                      <span className="w-7 h-7 rounded-full bg-rust/10 text-rust flex items-center justify-center shrink-0">
+                        <Check className="w-4 h-4" />
+                      </span>
+                      <span className="text-navy font-semibold text-sm">
                         <InlineEditable
                           value={benefit.value}
                           fieldName={benefit.key}
@@ -465,8 +482,8 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                     </div>
                   ))}
                 </div>
-                <div className="mt-8 p-6 bg-secondary/10 rounded-xl border border-secondary/20">
-                  <p className="text-center text-muted-foreground">
+                <div className="mt-8 p-4 rounded-md bg-sky-mid border-l-4 border-l-rust text-center">
+                  <p className="text-xs sm:text-sm text-ink-muted">
                     <InlineEditable
                       value={content.valueNote as string}
                       fieldName="valueNote"
@@ -482,23 +499,27 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
           </section>
 
           {/* Color & Material Options */}
-          <section className="section-padding bg-muted/30">
+          <section className="section-padding section-sky border-b border-rule">
             <div className="container-custom">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-secondary mb-8">
-                <InlineEditable
-                  value={content.colorHeading as string}
-                  fieldName="colorHeading"
-                  onChange={(val) => updateField('colorHeading', val)}
-                  isEditMode={isEditMode}
-                  as="span"
-                />
-              </h2>
-              
-              <div className="bg-card rounded-lg border border-border overflow-hidden">
+              <div className="mb-8">
+                <p className="eyebrow mb-2">Finish &amp; Color Palette</p>
+                <h2 className="display-title text-3xl md:text-4xl">
+                  <InlineEditable
+                    value={content.colorHeading as string}
+                    fieldName="colorHeading"
+                    onChange={(val) => updateField('colorHeading', val)}
+                    isEditMode={isEditMode}
+                    as="span"
+                  />
+                </h2>
+                <div className="rust-rule mb-0" />
+              </div>
+
+              <div className="bg-white rounded-[12px] border-[1.25px] border-navy shadow-sm overflow-hidden">
                 <Accordion type="single" collapsible defaultValue="metal" className="w-full">
                   <AccordionItem value="metal" className="border-none">
                     <AccordionTrigger className="px-6 py-4 hover:no-underline">
-                      <span className="font-heading text-lg font-bold text-secondary uppercase">
+                      <span className="font-heading text-lg font-extrabold text-navy uppercase tracking-wide">
                         <InlineEditable
                           value={content.colorAccordionTitle as string}
                           fieldName="colorAccordionTitle"
@@ -522,10 +543,10 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
           </section>
 
           {/* Important Notes */}
-          <section className="py-8 bg-background">
+          <section className="py-10 bg-white border-t border-rule">
             <div className="container-custom">
               <div className="max-w-3xl mx-auto text-center">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-ink-muted">
                   <InlineEditable
                     value={content.importantNote as string}
                     fieldName="importantNote"
@@ -540,9 +561,15 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
           </section>
 
           {/* CTA */}
-          <section className="section-padding bg-gradient-to-r from-secondary to-primary">
-            <div className="container-custom text-center">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
+          <section className="section-navy py-16 md:py-20 border-t-[3px] border-t-rust relative overflow-hidden">
+            <div className="pointer-events-none absolute bottom-0 right-6 text-white opacity-[0.08]">
+              <MountainSilhouetteSVG className="w-[340px] h-[82px]" />
+            </div>
+            <div className="container-custom text-center max-w-2xl mx-auto relative z-10">
+              <p className="font-heading font-extrabold text-xs uppercase tracking-[0.14em] text-[#F07B5B] mb-2">
+                Customize Online In 3D
+              </p>
+              <h2 className="font-heading font-black uppercase tracking-tight text-3xl md:text-4xl text-white mb-4">
                 <InlineEditable
                   value={content.ctaHeading as string}
                   fieldName="ctaHeading"
@@ -551,7 +578,8 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                   as="span"
                 />
               </h2>
-              <p className="text-primary-foreground/90 text-lg mb-8 max-w-2xl mx-auto">
+              <div className="rust-rule-centered" />
+              <p className="text-white/85 text-lg mb-8 leading-relaxed">
                 <InlineEditable
                   value={content.ctaDescription as string}
                   fieldName="ctaDescription"
@@ -575,11 +603,10 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                     href={content.ctaPrimaryButtonLink as string}
                     target={content.ctaPrimaryButtonOpenInNewTab ? '_blank' : undefined}
                     rel={content.ctaPrimaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                    className="btn-brochure-rust px-8 py-4"
                   >
-                    <Button variant="heroOutline" size="xl" className="bg-primary-foreground text-foreground hover:bg-primary-foreground/90">
-                      {content.ctaPrimaryButton}
-                      <ArrowRight className="w-5 h-5" />
-                    </Button>
+                    {content.ctaPrimaryButton}
+                    <ArrowRight className="w-4 h-4" />
                   </a>
                 </InlineEditableButton>
                 <InlineEditableButton
@@ -595,16 +622,14 @@ export default function EconomyShedEditable({ initialContent }: EconomyShedEdita
                     href={content.ctaSecondaryButtonLink as string}
                     target={content.ctaSecondaryButtonOpenInNewTab ? '_blank' : undefined}
                     rel={content.ctaSecondaryButtonOpenInNewTab ? 'noopener noreferrer' : undefined}
+                    className="btn-brochure-outline-white px-8 py-4"
                   >
-                    <Button variant="heroOutline" size="xl">
-                      {content.ctaSecondaryButton}
-                    </Button>
+                    {content.ctaSecondaryButton}
                   </a>
                 </InlineEditableButton>
               </div>
             </div>
           </section>
-        </main>
           </div>
         );
       }}
