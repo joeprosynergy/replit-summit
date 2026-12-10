@@ -35,8 +35,7 @@ const SUMMIT_AI_WEBHOOK_URL = process.env.NEXT_PUBLIC_SUMMIT_AI_URL
 
 const ACCESS_STORAGE_KEY = "summitCatalogAccess";
 const DISMISSED_SESSION_KEY = "summitCatalogPopupDismissedSession";
-const HOMEPAGE_AUTO_OPEN_DELAY_MS = 1_500;
-const EXIT_INTENT_MIN_TIME_MS = 3_000;
+const SCROLL_TRIGGER_PX = 80;
 
 const CATALOG_PDF_URL = "/downloads/summit-product-catalog.pdf";
 const CATALOG_DOWNLOAD_FILENAME = "Summit-Portable-Buildings-Catalog.pdf";
@@ -97,15 +96,12 @@ export function CatalogPopup() {
   const [utmParams, setUtmParams] = useState<Record<string, string>>({});
   const landingUrlRef = useRef("");
   const hasAutoTriggeredRef = useRef(false);
-  const mountedAtRef = useRef<number>(Date.now());
   const cachedPdfBlobRef = useRef<Blob | null>(null);
   const downloadInFlightRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const minimizeTimerRef = useRef<number | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const { toast } = useToast();
-
-  const isHomepage = pathname === "/";
 
   // Routes where auto-popup should stay quiet (buyers-guide has its own modal; admin is internal)
   const isSuppressedRoute =
@@ -245,34 +241,22 @@ export function CatalogPopup() {
 
   useEffect(() => {
     if (isSuppressedRoute) return;
-    mountedAtRef.current = Date.now();
 
-    let timer: number | undefined;
-    if (isHomepage) {
-      timer = window.setTimeout(() => {
-        if (shouldAutoOpen()) {
-          hasAutoTriggeredRef.current = true;
-          setIsOpen(true);
-        }
-      }, HOMEPAGE_AUTO_OPEN_DELAY_MS);
-    }
-
-    const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY > 0) return;
-      if (Date.now() - mountedAtRef.current < EXIT_INTENT_MIN_TIME_MS) return;
+    const handleScroll = () => {
+      if (window.scrollY < SCROLL_TRIGGER_PX) return;
       if (shouldAutoOpen()) {
         hasAutoTriggeredRef.current = true;
         setIsOpen(true);
       }
+      window.removeEventListener("scroll", handleScroll);
     };
 
-    document.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      if (timer !== undefined) window.clearTimeout(timer);
-      document.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("scroll", handleScroll);
     };
-  }, [isHomepage, isSuppressedRoute, shouldAutoOpen]);
+  }, [isSuppressedRoute, shouldAutoOpen]);
 
   const handleOpenChange = (open: boolean) => {
     setIsOpen(open);
